@@ -1,0 +1,3 @@
+# Byte-exact data files: never convert line endings (sizes and hashes are pinned in code).
+core-network/src/main/resources/** -text
+core-network/src/test/resources/** -text

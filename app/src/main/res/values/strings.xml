@@ -1,0 +1,2374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Stable UI messages for typed core failures. Diagnostic developer copy remains on ErrorInfo. -->
+    <string name="err_unknown">The operation failed.</string>
+    <string name="err_host_blank">Enter a host name or IP address.</string>
+    <string name="err_host_invalid">The host name or IP address %1$s is invalid.</string>
+    <string name="err_count_out_of_range">The count must be between %1$d and %2$d.</string>
+    <string name="err_concurrency_out_of_range">Concurrency must be between %1$d and %2$d.</string>
+    <string name="err_query_blank">Enter a query.</string>
+    <string name="err_domain_too_long">The domain name must not exceed %1$d characters.</string>
+    <string name="err_custom_dns_blank">Enter a DNS server address.</string>
+    <string name="err_custom_dns_invalid">The DNS server address is invalid.</string>
+    <string name="err_url_blank">Enter a URL.</string>
+    <string name="err_url_invalid">The URL is invalid.</string>
+    <string name="err_url_malformed">The URL could not be parsed.</string>
+    <string name="err_url_scheme_unsupported">This URL scheme is not supported.</string>
+    <string name="err_https_downgrade_blocked">The HTTPS redirect to an insecure connection was blocked.</string>
+    <string name="err_timeout_out_of_range">The timeout must be between %1$d and %2$d milliseconds.</string>
+    <string name="err_response_size_out_of_range">The response size limit must be between %1$d and %2$d bytes.</string>
+    <string name="err_http_response_headers_too_large">The response headers exceed the supported size.</string>
+    <string name="err_port_out_of_range">Port %1$d must be between %2$d and %3$d.</string>
+    <string name="err_port_range_inverted">Start port %1$d must not exceed end port %2$d.</string>
+    <string name="err_port_range_too_large">The range contains %2$d ports; the maximum is %1$d.</string>
+    <string name="err_port_selection_empty">Select at least one port.</string>
+    <string name="err_max_hops_out_of_range">The maximum hop count must be between %1$d and %2$d.</string>
+    <string name="err_probes_out_of_range">The probe count must be between %1$d and %2$d.</string>
+    <string name="err_packet_size_out_of_range">Packet size %1$d must be 0 or between %2$d and %3$d bytes.</string>
+    <string name="err_payload_out_of_range">Payload size must be between %1$d and %2$d bytes.</string>
+    <string name="err_ttl_out_of_range">TTL must be between %1$d and %2$d.</string>
+    <string name="err_interval_out_of_range">The interval must be between %1$d and %2$d milliseconds.</string>
+    <string name="err_retries_out_of_range">The retry count must be between %1$d and %2$d.</string>
+    <string name="err_operation_deadline_exceeded">The operation took too long and was stopped.</string>
+    <string name="err_snmp_community_blank">Enter an SNMP community string.</string>
+    <string name="err_snmp_v3_user_blank">Enter the SNMPv3 user name.</string>
+    <string name="err_snmp_v3_priv_without_auth">SNMPv3 privacy requires authentication.</string>
+    <string name="err_snmp_v3_auth_password_blank">Enter the SNMPv3 authentication password.</string>
+    <string name="err_snmp_v3_priv_password_blank">Enter the SNMPv3 privacy password.</string>
+    <string name="err_mac_blank">Enter a MAC address.</string>
+    <string name="err_broadcast_blank">Enter a broadcast address.</string>
+    <string name="err_dns_no_system_resolver">No system DNS resolver is available.</string>
+    <string name="err_dns_invalid_name">The DNS name is invalid.</string>
+    <string name="err_dns_lookup_failed">The DNS lookup failed.</string>
+    <string name="err_dns_no_result">The DNS lookup returned no results.</string>
+    <string name="err_network_timeout">The network request timed out.</string>
+    <string name="err_network_request_failed">The network request failed.</string>
+    <string name="err_network_connection_refused">The server refused the connection.</string>
+    <string name="err_whois_invalid_query">The WHOIS query is invalid.</string>
+    <string name="err_whois_iana_failed">The IANA registry lookup failed.</string>
+    <string name="err_whois_response_too_large">The WHOIS response is too large.</string>
+    <string name="err_whois_referral_refused">The WHOIS referral could not be followed.</string>
+    <string name="err_whois_unavailable">The WHOIS service is unavailable.</string>
+    <string name="err_whois_no_result">The WHOIS lookup returned no result.</string>
+    <string name="err_whois_lookup_failed">The WHOIS lookup failed.</string>
+    <string name="err_http_redirect_invalid">The redirect target is invalid.</string>
+    <string name="err_http_redirect_malformed">The redirect response is malformed.</string>
+    <string name="err_http_redirect_unsupported">This redirect cannot be followed.</string>
+    <string name="err_http_redirect_unsupported_scheme">The redirect uses an unsupported URL scheme.</string>
+    <string name="err_http_insecure_downgrade">The redirect to an insecure connection was blocked.</string>
+    <string name="err_http_redirect_limit">The redirect limit was reached.</string>
+    <string name="err_http_redirect_approval_required">This redirect requires your approval.</string>
+    <string name="err_http_redirect_replay_rejected">The redirect request could not be replayed safely.</string>
+    <string name="err_http_too_many_redirects">Too many redirects were received.</string>
+    <string name="err_http_network_error">The HTTP request failed.</string>
+    <string name="err_tls_inspection_failed">TLS inspection failed.</string>
+    <string name="err_tls_handshake_failed">The TLS handshake failed.</string>
+    <string name="err_tls_pin_invalid">The certificate pin is invalid.</string>
+    <string name="err_mac_invalid">The MAC address is invalid.</string>
+    <string name="err_local_network_permission_denied">Local network access is not available.</string>
+    <string name="err_wol_send_failed">The Wake-on-LAN packet could not be sent.</string>
+    <string name="err_wol_no_network">No Wi-Fi or Ethernet network is available for this packet. Connect to the target\'s network and try again.</string>
+    <string name="err_broadcast_invalid">The broadcast address must be an IPv4 address such as 192.168.1.255.</string>
+    <string name="err_subnet_blank">Enter a subnet.</string>
+    <string name="err_subnet_invalid">The subnet is invalid.</string>
+    <string name="err_subnet_range_invalid">The subnet range is invalid.</string>
+    <string name="err_subnet_range_inverted">The minimum IP must be lower than or equal to the maximum IP.</string>
+    <string name="err_subnet_address_invalid">%1$s is not a valid IPv4 address. Use four numbers from 0 to 255, such as 192.168.1.0.</string>
+    <string name="err_subnet_prefix_missing">Enter a prefix length after the slash, for example /24.</string>
+    <string name="err_subnet_prefix_invalid">/%1$s is not a valid prefix. Use a number from 0 to 32, such as /24.</string>
+    <string name="err_subnet_leading_zero">%1$s has a leading zero. Remove it, for example 8 instead of 08.</string>
+    <string name="err_subnet_mask_non_contiguous">That subnet mask is not contiguous, so it is not a valid mask.</string>
+    <string name="err_subnet_ipv6_unsupported">IPv6 is not supported yet. Enter an IPv4 address or subnet.</string>
+    <string name="err_subnet_split_prefix_invalid">The new prefix must be longer than the current one and no longer than /32.</string>
+    <string name="err_subnet_split_count_invalid">Choose between 1 and %1$s subnets for this network.</string>
+    <string name="err_no_response">No response was received.</string>
+    <string name="err_network_io">A network error occurred.</string>
+
+    <string name="app_name">NetLab 360</string>
+    <string name="app_name_full">NetLab 360</string>
+
+    <!-- Home Screen -->
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_more">More</string>
+
+    <!-- Tool catalog: Home cards, More sheet, and pinned navigation -->
+    <string name="tool_ping_label">Ping</string>
+    <string name="tool_ping_short_label">Ping</string>
+    <string name="tool_ping_description">Reachability and round-trip latency</string>
+    <string name="tool_traceroute_label">Traceroute</string>
+    <string name="tool_traceroute_short_label">Trace</string>
+    <string name="tool_traceroute_description">Network path hop analysis</string>
+    <string name="tool_ports_label">Port Scanner</string>
+    <string name="tool_ports_short_label">Ports</string>
+    <string name="tool_ports_description">TCP port reachability</string>
+    <string name="tool_lan_label">LAN Scanner</string>
+    <string name="tool_lan_short_label">LAN</string>
+    <string name="tool_lan_description">Local device discovery</string>
+    <string name="tool_dns_label">DNS Lookup</string>
+    <string name="tool_dns_short_label">DNS</string>
+    <string name="tool_dns_description">Resolve hostnames &amp; records</string>
+    <string name="tool_wifi_label">Wi-Fi Scanner</string>
+    <string name="tool_wifi_short_label">Wi-Fi</string>
+    <string name="tool_wifi_description">Scan channels &amp; access points</string>
+    <string name="tool_topology_label">Network Topology</string>
+    <string name="tool_topology_short_label">Topology</string>
+    <string name="tool_topology_description">SNMP switch &amp; neighbour discovery</string>
+    <string name="tool_tls_label">TLS Inspector</string>
+    <string name="tool_tls_short_label">TLS</string>
+    <string name="tool_tls_description">SSL/TLS certificate chain inspector</string>
+    <string name="tool_whois_label">WHOIS Lookup</string>
+    <string name="tool_whois_short_label">WHOIS</string>
+    <string name="tool_whois_description">Domain and IP registration lookup</string>
+    <string name="tool_httprobe_label">HTTP Probe</string>
+    <string name="tool_httprobe_short_label">HTTP</string>
+    <string name="tool_httprobe_description">HTTP and HTTPS request tester with security header analysis</string>
+    <string name="tool_subnet_label">Subnet Calculator</string>
+    <string name="tool_subnet_short_label">Subnet</string>
+    <string name="tool_subnet_description">IPv4 subnet calculator with binary breakdown and notation conversion</string>
+    <string name="tool_mdns_label">mDNS Browser</string>
+    <string name="tool_mdns_short_label">mDNS</string>
+    <string name="tool_mdns_description">Discover LAN services via multicast DNS</string>
+    <string name="tool_speedtest_label">Speed Test</string>
+    <string name="tool_speedtest_short_label">Speed</string>
+    <string name="tool_speedtest_description">Download, upload speed and latency via Cloudflare</string>
+    <string name="tool_wol_label">Wake-on-LAN</string>
+    <string name="tool_wol_short_label">WOL</string>
+    <string name="tool_wol_description">Wake sleeping devices with a magic packet</string>
+
+    <!-- Generic action content descriptions (used on standalone icon-only buttons) -->
+    <string name="action_expand">Expand</string>
+    <string name="action_collapse">Collapse</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
+
+    <!-- More Tools Sheet -->
+    <string name="more_sheet_title">All Tools</string>
+    <plurals name="more_sheet_subtitle">
+        <item quantity="one">Pin up to %1$d tool to the navigation bar</item>
+        <item quantity="other">Pin up to %1$d tools to the navigation bar</item>
+    </plurals>
+    <string name="more_pin_description">Pin %1$s</string>
+    <string name="more_unpin_description">Unpin %1$s</string>
+    <string name="more_section_diagnostics">Diagnostics</string>
+    <string name="more_section_wifi_lan">Wi-Fi &amp; LAN</string>
+    <string name="more_section_security">Security</string>
+    <string name="more_section_utilities">Utilities</string>
+    <plurals name="more_pin_limit_reached">
+        <item quantity="one">Max %1$d tool pinned - unpin one first</item>
+        <item quantity="other">Max %1$d tools pinned - unpin one first</item>
+    </plurals>
+
+    <!-- DNS Screen -->
+    <string name="dns_screen_title">DNS Lookup</string>
+    <string name="dns_screen_subtitle">Query DNS records for any domain</string>
+
+    <!-- DNS Input -->
+    <string name="dns_domain_label">Domain or IP address</string>
+    <string name="dns_domain_placeholder">e.g. example.com or 8.8.8.8</string>
+    <string name="dns_record_type_label">Record type</string>
+    <string name="dns_record_types_scroll_hint">Show more record types</string>
+    <string name="dns_server_label">DNS server</string>
+    <string name="dns_server_custom">Custom server…</string>
+    <string name="dns_server_system_name">System DNS</string>
+    <string name="dns_server_system_description">Uses the DNS server configured on your device</string>
+    <string name="dns_server_google_name">Google DNS</string>
+    <string name="dns_server_google_description">Google Public DNS at 8.8.8.8</string>
+    <string name="dns_server_cloudflare_name">Cloudflare DNS</string>
+    <string name="dns_server_cloudflare_description">Cloudflare public resolver at 1.1.1.1</string>
+    <string name="dns_server_opendns_name">OpenDNS</string>
+    <string name="dns_server_opendns_description">Cisco OpenDNS at 208.67.222.222</string>
+    <string name="dns_server_quad9_name">Quad9</string>
+    <string name="dns_server_quad9_description">Quad9 public resolver at 9.9.9.9</string>
+    <string name="dns_server_custom_name">Custom</string>
+    <string name="dns_share_server">Server: %1$s</string>
+    <string name="dns_custom_server_placeholder">e.g. 192.168.1.1</string>
+    <string name="dns_lookup_button">Look up</string>
+    <string name="clear">Clear</string>
+    <string name="error_no_details">No additional details were provided.</string>
+    <string name="action_back">Back</string>
+
+    <!-- DNS States -->
+    <string name="dns_idle_title">Enter a domain to look up</string>
+    <string name="dns_ttl_badge">TTL %1$s</string>
+    <string name="dns_querying">Querying DNS…</string>
+    <string name="dns_querying_subtitle">Sending query to DNS server</string>
+    <string name="dns_canceling">Stopping DNS lookup…</string>
+    <string name="dns_canceled">DNS lookup canceled</string>
+    <string name="dns_canceled_subtitle">The lookup stopped and cleanup has finished.</string>
+    <string name="dns_error_title">Lookup failed</string>
+    <string name="dns_retry">Retry</string>
+    <string name="dns_use_cloudflare">Use Cloudflare</string>
+
+    <!-- DNS Results -->
+    <string name="dns_record_singular">record</string>
+    <string name="dns_record_plural">records</string>
+    <string name="dns_ms">ms</string>
+    <string name="dns_copy_value">Copy value</string>
+    <string name="dns_copy_raw">Copy raw response</string>
+    <string name="dns_raw_response">Raw DNS response</string>
+    <string name="dns_no_records_title">No records found</string>
+    <string name="dns_no_records_subtitle">No %1$s records were returned.</string>
+    <string name="dns_nxdomain_title">Domain not found</string>
+    <string name="dns_nxdomain_subtitle">The DNS server reports that the name does not exist.</string>
+    <string name="dns_reverse_lookup_hint">This is an IP address, so it has no %1$s records of its own. A reverse lookup (PTR) finds the hostname for an address.</string>
+    <string name="dns_reverse_lookup_action">Look up PTR</string>
+    <string name="dns_rcode_error_title">DNS lookup was not completed</string>
+    <string name="dns_rcode_error_subtitle">The DNS server returned %1$s.</string>
+    <string name="dns_rcode">RCODE: %1$s</string>
+    <string name="dns_flags">Flags: %1$s</string>
+    <string name="dns_server_used">Server used: %1$s</string>
+    <string name="dns_private_notice">Private DNS is active%1$s. Plain DNS queries may be handled differently by the device.</string>
+    <string name="dns_authority_section">Authority</string>
+    <string name="dns_additional_section">Additional</string>
+    <string name="dns_answer_section">Answer</string>
+    <string name="dns_name_whitespace">Domain names cannot contain spaces</string>
+    <string name="dns_name_idn">This name has characters that cannot be converted to a DNS name. Check for unusual punctuation or symbols.</string>
+    <string name="dns_name_ipv6_needs_ptr">IPv6 addresses can only be looked up with the PTR record type</string>
+    <string name="dns_name_invalid">Enter a valid domain name, IPv4 address or IPv6 address</string>
+    <string name="dns_null_mx_note">Null MX: this domain does not accept mail</string>
+
+    <!-- Ping Screen -->
+    <string name="ping_screen_title">Ping</string>
+    <string name="ping_screen_subtitle">Measure round-trip time and packet loss to any host</string>
+    <string name="ping_source_lan">Prefilled from LAN Scanner</string>
+    <string name="ping_source_mdns">Prefilled from mDNS Browser</string>
+    <string name="ping_invalid_handoff">The supplied destination could not be verified. Enter a host to continue.</string>
+
+    <!-- Ping Input -->
+    <string name="ping_host_label">Host or IP address</string>
+    <string name="ping_host_placeholder">e.g. google.com or 8.8.8.8</string>
+    <string name="ping_count_label">Count</string>
+    <string name="ping_timeout_label">Timeout</string>
+    <string name="ping_advanced_options">Advanced options</string>
+    <string name="ping_payload_label">Payload size: %1$d bytes</string>
+    <string name="ping_ttl_label">TTL: %1$d</string>
+    <string name="ping_interval_label">Interval: %1$d ms</string>
+    <string name="ping_start_button">Start Ping</string>
+    <string name="ping_stop_button">Stop</string>
+    <string name="ping_retry">Retry</string>
+
+    <!-- Ping Continuous Mode -->
+    <string name="ping_continuous_label">Continuous</string>
+    <string name="ping_pings_sent">Pings sent: %1$d</string>
+    <string name="ping_share_summary">Continuous ping CSV for %1$s: sent %2$d, received %3$d, %4$.1f%% loss.</string>
+    <string name="ping_continuous_running_title">Pinging continuously…</string>
+    <string name="ping_continuous_log_unavailable">Continuous ping could not create its session log. Free up storage and try again.</string>
+
+    <!-- Ping States -->
+    <string name="ping_idle_title">Enter a host to ping</string>
+    <string name="ping_idle_subtitle">Supports hostnames and IPv4 addresses</string>
+    <string name="ping_idle_ready_title">Ready to ping</string>
+    <string name="ping_idle_ready_subtitle">Press Start Ping to run it</string>
+    <string name="ping_running_title">Pinging…</string>
+    <string name="ping_error_title">Ping failed</string>
+    <string name="ping_error_generic">Ping could not complete. Try again.</string>
+    <string name="ping_error_no_response">No response from %1$s. Check the host and your network, then try again.</string>
+    <string name="ping_error_no_route">No network connection. Connect to a network, then try again.</string>
+    <string name="ping_error_local_permission">Local network permission is denied. Allow it in system settings, then try again.</string>
+    <string name="ping_error_unavailable">Network operation is unavailable right now.</string>
+    <string name="ping_error_connectivity_unvalidated">Continuous ping needs a network with validated connectivity.</string>
+
+    <!-- Ping Results -->
+    <string name="ping_result_header">Ping Results</string>
+    <string name="ping_showing_recent">Showing the most recent %1$d of %2$d pings</string>
+    <string name="ping_interrupted_banner">Stopped early after %1$d probes. Statistics cover only the probes that were sent.</string>
+    <string name="ping_stale_result">Showing the previous result for %1$s. Run again to update it for the new host.</string>
+    <string name="ping_start_disabled_hint">Enter a host to enable Start Ping.</string>
+    <string name="ping_unresolved_message">Could not find an address for %1$s. Check the name, then try again.</string>
+    <string name="ping_reset_advanced">Reset to defaults</string>
+    <string name="ping_stats_header">Statistics</string>
+    <string name="ping_engine_icmp">Measured with ICMP echo requests.</string>
+    <string name="ping_engine_reachability">Measured with reachability checks (ICMP or TCP fallback). Payload size and TTL were not applied.</string>
+    <string name="ping_packets_sent">Sent</string>
+    <string name="ping_packets_received">Received</string>
+    <string name="ping_packet_loss">Loss</string>
+    <string name="ping_rtt_min">Min</string>
+    <string name="ping_rtt_avg">Avg</string>
+    <string name="ping_rtt_max">Max</string>
+    <string name="ping_rtt_jitter">Jitter</string>
+    <string name="ping_ms_suffix">ms</string>
+    <string name="ping_timeout_label_result">Timeout</string>
+    <string name="ping_unreachable_label_result">Destination unreachable</string>
+    <string name="ping_error_label_result">Error</string>
+    <string name="ping_raw_output">Raw Output</string>
+    <string name="ping_copy_raw">Copy raw output</string>
+    <string name="ping_export_csv_label">Copy and Share send the results as CSV.</string>
+    <string name="ping_chart_title">RTT Chart</string>
+    <string name="ping_chart_window">Last %1$d packets</string>
+    <string name="ping_chart_a11y">RTT chart: successful sample count %1$d; axis from %2$d to %3$d ms; %4$s %5$d ms, %6$s %7$.1f ms, %8$s %9$d ms; %10$s</string>
+    <plurals name="ping_chart_failed_markers">
+        <item quantity="one">%1$d failed probe marker at the 0 ms baseline</item>
+        <item quantity="other">%1$d failed probe markers at the 0 ms baseline</item>
+    </plurals>
+    <string name="ping_progress_format">%1$d / %2$d</string>
+
+    <!-- Port Scanner Screen -->
+    <string name="ports_screen_title">Port Scanner</string>
+    <string name="ports_screen_subtitle">Probe TCP ports and identify running services</string>
+    <string name="ports_source_lan">Prefilled from LAN Scanner</string>
+    <string name="ports_invalid_handoff">The supplied destination could not be verified. Enter a host to continue.</string>
+
+    <!-- Port Scanner Input -->
+    <string name="ports_host_label">Host or IP address</string>
+    <string name="ports_host_placeholder">e.g. example.com or 192.168.1.1</string>
+    <string name="ports_host_url_error">Enter a host name or IP address without http:// or a path</string>
+    <string name="ports_preset_label">Port preset</string>
+    <string name="ports_preset_common_services">Common services</string>
+    <string name="ports_preset_well_known">Well-known (1 to 1024)</string>
+    <string name="ports_preset_web_services">Web services</string>
+    <string name="ports_preset_databases">Databases</string>
+    <string name="ports_preset_mail_services">Mail services</string>
+    <string name="ports_preset_remote_access">Remote access</string>
+    <string name="ports_preset_custom_range">Custom range</string>
+    <string name="ports_start_port_label">Start port</string>
+    <string name="ports_end_port_label">End port</string>
+    <string name="ports_range_error">Enter a port from 1 to 65535</string>
+    <string name="ports_range_order_error">Start port must be ≤ end port</string>
+    <string name="ports_range_too_large_error">Custom range must not exceed 10,000 ports</string>
+    <plurals name="ports_selection_preset">
+        <item quantity="one">Scans %1$d port</item>
+        <item quantity="other">Scans %1$d ports</item>
+    </plurals>
+    <plurals name="ports_selection_custom">
+        <item quantity="one">Scans %1$d port, port %2$d</item>
+        <item quantity="other">Scans %1$d ports, ports %2$d to %3$d</item>
+    </plurals>
+    <string name="ports_plan_within_limit">Worst case %1$d min, within the 15 minute limit.</string>
+    <string name="ports_plan_over_limit">Scan is disabled. Worst case %1$d min is over the 15 minute limit. Raise concurrency, or shorten the timeout or port range.</string>
+    <string name="ports_timeout_label">Timeout: %1$d ms</string>
+    <string name="ports_concurrency_label">Concurrency</string>
+    <string name="ports_concurrency_high_warning">High concurrency may overwhelm devices on the local network</string>
+    <string name="ports_aggressive_probes_label">Protocol greetings and TLS subject</string>
+    <string name="ports_aggressive_probes_description">Send a bounded greeting or TLS probe to open services; turn off for passive banners only.</string>
+    <string name="ports_aggressive_probes_a11y_label">Active service probes</string>
+    <string name="ports_aggressive_probes_enabled_a11y">Enabled. Sends bounded HTTP or SMTP greetings and TLS handshakes to open ports.</string>
+    <string name="ports_aggressive_probes_disabled_a11y">Disabled. Reads passive service banners only.</string>
+    <string name="ports_tls_subject">TLS subject CN: %1$s</string>
+    <string name="ports_scan_button">Scan Ports</string>
+    <string name="ports_stop_button">Stop Scan</string>
+    <string name="ports_clear_button">Clear</string>
+    <string name="ports_retry_button">Retry</string>
+
+    <!-- Port Scanner States -->
+    <string name="ports_idle_title">Enter a host to scan</string>
+    <string name="ports_idle_subtitle">Supports hostnames and IPv4/IPv6 addresses</string>
+    <string name="ports_scanning_title">Scanning ports…</string>
+    <string name="ports_error_title">Scan failed</string>
+
+    <!-- Port Scanner Results -->
+    <string name="ports_result_header">Scan Results</string>
+    <string name="ports_open_ports">Open</string>
+    <string name="ports_closed_ports">Closed</string>
+    <string name="ports_filtered_ports">Filtered</string>
+    <string name="ports_total_scanned">Scanned</string>
+    <string name="ports_duration_label">Duration</string>
+    <string name="ports_host_label_result">Host</string>
+    <plurals name="ports_progress_format">
+        <item quantity="one">%1$d / %2$d port</item>
+        <item quantity="other">%1$d / %2$d ports</item>
+    </plurals>
+    <plurals name="ports_open_found_so_far">
+        <item quantity="one">%1$d open port found so far</item>
+        <item quantity="other">%1$d open ports found so far</item>
+    </plurals>
+    <string name="ports_ms_suffix">ms</string>
+    <string name="ports_no_reply">No reply</string>
+    <string name="ports_banner_truncated_content_description">Banner truncated: %1$s</string>
+    <string name="ports_no_open_ports">No open ports found</string>
+    <string name="ports_open_label">OPEN</string>
+    <string name="ports_closed_label">CLOSED</string>
+    <string name="ports_filtered_label">FILTERED</string>
+    <string name="ports_section_open">Open Ports</string>
+    <string name="ports_section_closed_filtered">Closed and filtered</string>
+    <string name="ports_show_results">Show</string>
+    <string name="ports_hide_results">Hide</string>
+    <string name="ports_resolved_ip">Resolved IP: %1$s</string>
+
+    <!-- LAN Scanner Screen -->
+    <string name="lan_screen_title">LAN Scanner</string>
+    <string name="lan_screen_subtitle">Discover devices on your local network</string>
+
+    <!-- LAN Config -->
+    <string name="lan_config_title">Scan Configuration</string>
+    <string name="lan_subnet_label">Subnet (CIDR)</string>
+    <string name="lan_subnet_placeholder">e.g. 192.168.1.0/24</string>
+    <string name="lan_detect_subnet">Detect current subnet</string>
+    <string name="lan_timeout_label">Timeout: %1$d ms</string>
+    <string name="lan_concurrency_label">Concurrency: %1$d</string>
+    <string name="lan_concurrency_raised_hint">Raised from your saved %1$d so this subnet can be scanned within 10 minutes.</string>
+    <string name="lan_edit_settings">Edit</string>
+    <string name="lan_copy_host_action">Copy host information</string>
+    <string name="lan_copy_ip">Copy IP address</string>
+    <string name="lan_copy_mac">Copy MAC address</string>
+    <string name="lan_copy_hostname">Copy hostname</string>
+    <string name="lan_copied">Copied to clipboard</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="lan_scan_button">Scan Network</string>
+    <string name="lan_stop_button">Stop Scan</string>
+    <string name="lan_rescan_button">Re-scan</string>
+    <string name="lan_clear_button">Clear</string>
+    <string name="lan_retry_button">Retry</string>
+
+    <!-- LAN States -->
+    <string name="lan_idle_title">Enter a subnet to scan</string>
+    <string name="lan_idle_ready_title">Press Scan Network to find devices on %1$s</string>
+    <string name="lan_idle_detecting_title">Detecting this network\'s subnet…</string>
+    <string name="lan_idle_subtitle">Discovers devices, MAC addresses, vendors and open ports</string>
+    <string name="lan_scanning_title">Scanning…</string>
+    <string name="lan_canceling_title">Stopping scan…</string>
+    <string name="lan_scan_complete_title">Scan Complete</string>
+    <string name="lan_scan_paused_title">Scan paused</string>
+    <string name="lan_scan_paused_subtitle">These are partial results from the scan paused when you left this screen.</string>
+    <string name="lan_scan_canceled_title">Scan stopped</string>
+    <string name="lan_scan_canceled_subtitle">These are partial results from the stopped scan.</string>
+    <string name="lan_error_title">Scan failed</string>
+    <string name="lan_error_unexpected">The scan stopped because of an unexpected error. Try again.</string>
+
+    <!-- LAN Results -->
+    <string name="lan_progress_format">%1$d / %2$d</string>
+    <plurals name="lan_hosts_found_format">
+        <item quantity="one">%1$d device found so far</item>
+        <item quantity="other">%1$d devices found so far</item>
+    </plurals>
+    <string name="lan_devices_header">Devices</string>
+    <string name="lan_devices_filtered_count">%1$d of %2$d</string>
+    <string name="lan_empty_body">No devices responded in this scan. Check the subnet, then raise the Timeout slider and scan again.</string>
+    <plurals name="lan_summary_headline_format">
+        <item quantity="one">%1$d device found</item>
+        <item quantity="other">%1$d devices found</item>
+    </plurals>
+    <plurals name="lan_addresses_count">
+        <item quantity="one">%1$d address</item>
+        <item quantity="other">%1$d addresses</item>
+    </plurals>
+    <string name="lan_uncertain_probes_title">Uncertain probes</string>
+    <string name="lan_share_facts_format">%1$s · %2$s</string>
+    <string name="lan_share_latency_format">%d ms</string>
+    <string name="lan_share_ports_format">ports:%s</string>
+    <plurals name="lan_uncertain_probes_count">
+        <item quantity="one">%1$d uncertain probe</item>
+        <item quantity="other">%1$d uncertain probes</item>
+    </plurals>
+    <string name="lan_uncertain_probes_body">Addresses that gave no proof of a device: no reply to either ping, no TCP connection on any of %1$d common ports, and no NetBIOS or mDNS reply. They are not counted as devices. Each line shows the first TCP result.</string>
+    <string name="lan_diagnostic_entry">%1$s: %2$s%3$s</string>
+    <string name="lan_diagnostic_port">, port %1$d</string>
+    <string name="lan_diagnostic_tcp_refused">TCP connection refusal reported</string>
+    <string name="lan_diagnostic_tcp_timed_out">TCP probe timed out</string>
+    <string name="lan_diagnostic_tcp_unreachable">TCP route unreachable</string>
+    <string name="lan_diagnostic_tcp_policy_denied">TCP probe denied by policy</string>
+    <string name="lan_diagnostic_tcp_unknown">TCP probe failed (unknown cause)</string>
+    <string name="lan_diagnostics_truncated">Showing %1$d of %2$d uncertain probe details.</string>
+    <string name="duration_milliseconds_format">%1$d ms</string>
+    <string name="duration_seconds_format">%1$.1f s</string>
+    <string name="duration_minutes_format">%1$d min</string>
+    <string name="duration_minutes_seconds_format">%1$d min %2$d s</string>
+    <string name="lan_ping_status_format">Latency %1$d ms</string>
+    <string name="lan_ping_under_1ms">Latency under 1 ms</string>
+    <string name="lan_ping_unavailable">No ping reply</string>
+    <plurals name="lan_open_ports_count">
+        <item quantity="one">%1$d port</item>
+        <item quantity="other">%1$d ports</item>
+    </plurals>
+    <string name="lan_unknown_device">Unknown device</string>
+    <string name="lan_gateway_badge">GW</string>
+    <string name="lan_gateway_label">Gateway</string>
+    <string name="lan_this_device_label">This device</string>
+
+    <!-- LAN Topology -->
+    <string name="lan_topology_title">Subnet overview</string>
+    <string name="lan_topology_hint">Tap a device to open its details in the list.</string>
+    <string name="lan_view_list">List</string>
+    <string name="lan_view_map">Map</string>
+    <string name="lan_more_devices">more…</string>
+    <string name="lan_map_more_count">+%1$d</string>
+    <string name="lan_map_more_action">Show more devices on the map</string>
+    <string name="lan_map_node_action">Show %1$s in the device list</string>
+
+    <!-- LAN Host Details -->
+    <string name="lan_detail_ip">IP Address</string>
+    <string name="lan_detail_hostname">Hostname</string>
+    <string name="lan_detail_mac">MAC Address</string>
+    <string name="lan_detail_vendor">Vendor</string>
+    <string name="lan_detail_found_by">Found by</string>
+    <string name="lan_mac_unavailable_api29">Not available on Android 10+ (ARP is restricted)</string>
+    <string name="lan_action_scan_ports">Scan ports</string>
+    <string name="lan_action_ping">Ping host</string>
+    <string name="lan_action_probe_http_port">Probe HTTP (port %1$d)</string>
+    <string name="lan_action_inspect_tls_port">Inspect TLS on open port %1$d</string>
+    <string name="lan_action_wake_device">Wake device</string>
+    <string name="lan_discovery_icmp">Ping reply</string>
+    <string name="lan_discovery_tcp_open">Open TCP port</string>
+    <string name="lan_discovery_tcp_refused">TCP refused</string>
+    <string name="lan_discovery_netbios">NetBIOS reply</string>
+    <string name="lan_discovery_mdns">mDNS reply</string>
+    <string name="lan_discovery_rdns">rDNS</string>
+    <string name="lan_open_ports_title">Open Ports (%1$d)</string>
+    <string name="lan_no_open_ports">No open ports among the %1$d common ports checked</string>
+
+    <!-- LAN Search / Filter -->
+    <string name="lan_search_placeholder">Search IP, hostname, vendor…</string>
+    <string name="lan_filter_all">All</string>
+    <string name="lan_filter_gateway">Gateway</string>
+    <string name="lan_filter_has_ports">Has Ports</string>
+    <string name="lan_sort_by">Sort by</string>
+    <string name="lan_sort_ip">IP</string>
+    <string name="lan_sort_latency">Latency</string>
+    <string name="lan_sort_hostname">Hostname</string>
+    <string name="lan_sort_vendor">Vendor</string>
+    <string name="lan_sort_open_ports">Port count</string>
+    <string name="lan_no_search_results">No devices match your search</string>
+    <string name="lan_recent_remove">Remove recent subnet</string>
+    <string name="lan_recent_clear">Clear recent subnets</string>
+    <string name="lan_no_filter_results">No devices match this filter</string>
+    <string name="lan_no_search_filter_results">No devices match your search and filter</string>
+    <string name="lan_show_all_devices">Show all devices</string>
+
+    <!-- Debug Log Screen -->
+    <string name="debug_log_title">Debug Logs</string>
+    <string name="debug_log_subtitle">Internal app diagnostics and crash traces</string>
+    <string name="debug_log_refresh">Refresh</string>
+    <string name="debug_log_copy">Copy</string>
+    <string name="debug_log_clear">Clear</string>
+    <string name="debug_log_clear_confirm_title">Clear all logs?</string>
+    <string name="debug_log_clear_confirm_body">This will permanently delete the debug log file. This action cannot be undone.</string>
+    <string name="debug_log_cancel">Cancel</string>
+
+    <!-- Crash Dialog -->
+    <string name="crash_title">App Crashed</string>
+    <string name="crash_subtitle">Something went wrong. The details below can help diagnose the issue.</string>
+    <string name="crash_summary_header">Crash Summary</string>
+    <string name="crash_stack_trace_header">Stack Trace</string>
+    <string name="crash_label_time">Time</string>
+    <string name="crash_label_thread">Thread</string>
+    <string name="crash_label_exception">Exception</string>
+    <string name="crash_label_message">Message</string>
+    <string name="crash_copy">Copy</string>
+    <string name="crash_share">Share</string>
+    <string name="crash_restart">Restart App</string>
+    <string name="crash_copied">Crash report copied to clipboard</string>
+    <string name="crash_share_subject">NetLab 360 – Crash Report</string>
+    <string name="crash_share_title">Share crash report via…</string>
+
+    <!-- Wi-Fi Scanner Screen -->
+    <string name="wifi_screen_title">Wi-Fi Scanner</string>
+    <string name="wifi_search_label">Search SSID, BSSID or vendor</string>
+    <string name="wifi_search_no_match">No networks match \"%1$s\"</string>
+    <string name="wifi_search_clear">Clear search</string>
+    <string name="wifi_scan_button">Scan</string>
+    <string name="wifi_no_permission_title">Location Permission Required</string>
+    <string name="wifi_no_permission_body">Android requires Location permission to scan for nearby Wi-Fi networks. Your location is not sent anywhere.</string>
+    <string name="wifi_grant_permission">Grant Permission</string>
+    <string name="wifi_location_disabled_title">Location Services are Off</string>
+    <string name="wifi_location_disabled_body">Android requires Location Services to be enabled before Wi-Fi scan results can be read. Your location is not recorded or sent anywhere.</string>
+    <string name="wifi_open_location_settings">Open Location Settings</string>
+    <string name="wifi_disabled_title">Wi-Fi is Off</string>
+    <string name="wifi_disabled_body">Enable Wi-Fi in your device settings, then scan again.</string>
+    <string name="wifi_not_supported_title">Wi-Fi Not Available</string>
+    <string name="wifi_not_supported_body">This device does not have Wi-Fi hardware.</string>
+    <string name="wifi_error_title">Scan Failed</string>
+    <string name="wifi_scan_cancelled_title">Scan cancelled</string>
+    <string name="wifi_scan_cancelled_body">The scan was stopped. Retry to scan for nearby networks.</string>
+    <string name="wifi_scan_paused_title">Scan paused</string>
+    <string name="wifi_scan_paused_body">The scan stopped when Wi-Fi Scanner left the foreground. Retry when you are ready.</string>
+    <string name="wifi_retry">Retry</string>
+    <string name="wifi_ap_disappeared">This network is no longer in range</string>
+    <string name="wifi_value_unavailable">N/A</string>
+    <string name="wifi_sort_label">Sort:</string>
+    <string name="wifi_refresh_interval_label">Auto-refresh interval</string>
+    <string name="wifi_refresh_interval_off">Off</string>
+    <string name="wifi_refresh_interval_15s">15 s</string>
+    <string name="wifi_refresh_interval_30s">30 s</string>
+    <string name="wifi_refresh_interval_60s">60 s</string>
+    <plurals name="wifi_results_age">
+        <item quantity="one">Updated %1$d second ago</item>
+        <item quantity="other">Updated %1$d seconds ago</item>
+    </plurals>
+    <string name="wifi_results_age_unknown">Result age unavailable</string>
+    <string name="wifi_scan_not_updated">Scan completed without new results</string>
+    <string name="wifi_scan_timed_out">Scan timed out; showing cached results</string>
+    <string name="wifi_scan_rejected">Android rejected the scan request</string>
+    <string name="wifi_scan_failed_cached">Scan failed; showing cached results</string>
+    <string name="wifi_scan_permission_denied_cached">Scan permission unavailable; showing cached results</string>
+    <string name="wifi_connected_badge">Connected</string>
+    <string name="wifi_detail_band">Band</string>
+    <string name="wifi_detail_channel">Channel</string>
+    <string name="wifi_detail_width">Width</string>
+    <string name="wifi_detail_standard">Standard</string>
+    <string name="wifi_detail_max_speed">Standard max (theoretical)</string>
+    <string name="wifi_max_rate_at_width">Up to %1$s at %2$d MHz</string>
+    <string name="wifi_max_rate_at_width_streams">Up to %1$s at %2$d MHz with %3$d spatial streams</string>
+    <string name="wifi_max_rate_ceiling">Up to %1$s (theoretical ceiling)</string>
+    <string name="wifi_detail_vendor">Vendor</string>
+    <string name="wifi_detail_security">Security</string>
+    <string name="wifi_security_unknown">Security type unknown</string>
+    <string name="wifi_detail_ip">IP Address</string>
+    <string name="wifi_detail_ipv6">IPv6 Addresses</string>
+    <string name="wifi_detail_gateway">Gateway</string>
+    <string name="wifi_detail_dns">DNS Servers</string>
+    <string name="wifi_detail_link_speed">Link Speed</string>
+    <string name="wifi_detail_tx_speed">TX Speed</string>
+    <string name="wifi_detail_rx_speed">RX Speed</string>
+    <string name="wifi_detail_signal">Signal</string>
+    <string name="wifi_connected_network_header">Currently Connected</string>
+    <string name="wifi_rssi_dbm">%1$d dBm</string>
+    <string name="wifi_network_info_header">Network Information</string>
+    <string name="wifi_spectrum_title">Spectrum Analyser</string>
+    <plurals name="wifi_spectrum_band_label">
+        <item quantity="one">%1$s band: %2$d access point plotted</item>
+        <item quantity="other">%1$s band: %2$d access points plotted</item>
+    </plurals>
+    <string name="wifi_spectrum_band_choice">%1$s (%2$d)</string>
+    <string name="wifi_spectrum_a11y">Wi-Fi spectrum on %2$s: access point count %1$d, strongest access point %3$s at %4$d dBm</string>
+    <string name="wifi_signal_level_excellent">Excellent</string>
+    <string name="wifi_signal_level_good">Good</string>
+    <string name="wifi_signal_level_fair">Fair</string>
+    <string name="wifi_signal_level_weak">Weak</string>
+    <string name="wifi_signal_level_poor">Poor</string>
+    <string name="wifi_unknown_network">unknown network</string>
+    <string name="wifi_best_channel_title">Best Channel</string>
+    <string name="wifi_best_channel_body">Channel %1$d has the least congestion on 2.4 GHz</string>
+    <plurals name="wifi_networks_count">
+        <item quantity="one">%1$d network</item>
+        <item quantity="other">%1$d networks</item>
+    </plurals>
+    <plurals name="wifi_aps_count">
+        <item quantity="one">%1$d AP</item>
+        <item quantity="other">%1$d APs</item>
+    </plurals>
+    <plurals name="wifi_aps_of_total">
+        <item quantity="one">%1$d of %2$d AP</item>
+        <item quantity="other">%1$d of %2$d APs</item>
+    </plurals>
+    <string name="wifi_sort_signal">Signal</string>
+    <string name="wifi_sort_name">Name</string>
+    <string name="wifi_sort_channel">Channel</string>
+    <string name="wifi_band_all">All</string>
+    <string name="wifi_error_generic">Something went wrong during the Wi-Fi scan. Try again.</string>
+    <string name="wifi_scan_timed_out_error">Wi-Fi scan timed out</string>
+    <string name="wifi_spectrum_show">Show spectrum</string>
+    <string name="wifi_spectrum_hide">Hide spectrum</string>
+    <string name="wifi_spectrum_axis_unit">dBm</string>
+    <string name="wifi_connected_to_ssid">Connected to %1$s</string>
+    <string name="wifi_detail_bssid">BSSID</string>
+    <string name="wifi_detail_band_channel">Band and channel</string>
+    <string name="wifi_band_channel_value">%1$s GHz, channel %2$d</string>
+    <string name="wifi_link_speed_value">%1$d Mbps</string>
+    <string name="wifi_rssi_with_level">%1$d dBm, %2$s</string>
+    <string name="wifi_channel_badge">Channel %1$d</string>
+    <string name="wifi_detail_center_freq_0">Center frequency (first)</string>
+    <string name="wifi_detail_center_freq_1">Center frequency (second)</string>
+    <string name="wifi_center_freq_value">%1$d MHz</string>
+    <string name="wifi_center_freq_80_80_value">%1$d MHz (80+80)</string>
+    <plurals name="wifi_share_access_points">
+        <item quantity="one">%1$d access point</item>
+        <item quantity="other">%1$d access points</item>
+    </plurals>
+    <string name="wifi_share_freshness">Freshness: %1$s</string>
+    <string name="wifi_share_fresh">Fresh</string>
+    <string name="wifi_share_cached">Cached</string>
+    <string name="wifi_share_sample_age">Sample age: %1$s</string>
+    <string name="wifi_share_age_ms">%1$d ms</string>
+    <string name="wifi_share_unknown">unknown</string>
+    <string name="wifi_share_refresh_status">Refresh status: %1$s</string>
+    <string name="wifi_share_status_not_requested">Not requested</string>
+    <string name="wifi_share_status_updated">Updated</string>
+    <string name="wifi_share_sample_time">Sample time: %1$s</string>
+    <string name="wifi_share_wifi_disabled">Wi-Fi is off</string>
+    <string name="wifi_share_location_disabled">Location services are off</string>
+
+    <!-- Traceroute Screen -->
+    <string name="traceroute_screen_title">Traceroute</string>
+    <string name="traceroute_screen_subtitle">Trace the network path hop by hop to any host</string>
+
+    <!-- Traceroute Input -->
+    <string name="traceroute_config_title">Trace configuration</string>
+    <string name="traceroute_host_label">Host or IP address</string>
+    <string name="traceroute_host_placeholder">e.g. google.com or 8.8.8.8</string>
+    <string name="traceroute_max_hops_label">Max hops</string>
+    <string name="traceroute_timeout_label">Timeout per hop</string>
+    <string name="traceroute_probe_type_label">Probe protocol</string>
+    <string name="traceroute_probe_icmp">ICMP</string>
+    <string name="traceroute_probe_udp">UDP</string>
+    <string name="traceroute_probes_per_hop_label">Probes per hop</string>
+    <string name="traceroute_mtu_discovery_label">MTU discovery (auto packet size)</string>
+    <string name="traceroute_packet_size_label">Packet size</string>
+    <string name="traceroute_packet_size_value">%1$d B</string>
+    <string name="traceroute_timeout_value">%1$.1f s</string>
+    <string name="traceroute_start_button">Start trace</string>
+    <string name="traceroute_start_disabled_hint">Enter a host to enable Start trace.</string>
+    <string name="traceroute_stop_button">Stop</string>
+    <string name="traceroute_canceling_button">Stopping…</string>
+    <string name="traceroute_retry_button">Retry</string>
+    <string name="traceroute_clear_button">Clear</string>
+
+    <!-- Traceroute States -->
+    <string name="traceroute_idle_title">Enter a host to trace</string>
+    <string name="traceroute_idle_subtitle">Supports hostnames and IPv4 addresses. Shows each hop that replies, where it is when its location is known, and the route on a map.</string>
+    <string name="traceroute_running_title">Tracing to %1$s…</string>
+    <string name="traceroute_canceling_title">Stopping trace…</string>
+    <string name="traceroute_canceling_subtitle">Waiting for probe cleanup. Any hops found will be kept.</string>
+    <plurals name="traceroute_canceled_partial_status">
+        <item quantity="one">Trace canceled. %1$d hop retained as a partial result.</item>
+        <item quantity="other">Trace canceled. %1$d hops retained as partial results.</item>
+    </plurals>
+    <plurals name="traceroute_stopped_when_left_status">
+        <item quantity="one">Trace stopped when you left the screen. %1$d hop kept as a partial result.</item>
+        <item quantity="other">Trace stopped when you left the screen. %1$d hops kept as partial results.</item>
+    </plurals>
+    <string name="traceroute_settings_summary">%1$d hops · %2$s · %3$d ms timeout · %4$s · %5$s</string>
+    <string name="traceroute_settings_summary_mtu">MTU discovery</string>
+    <plurals name="traceroute_probes_per_hop">
+        <item quantity="one">%1$d probe per hop</item>
+        <item quantity="other">%1$d probes per hop</item>
+    </plurals>
+    <string name="traceroute_settings_show">Show settings</string>
+    <string name="traceroute_settings_hide">Hide settings</string>
+    <plurals name="traceroute_running_subtitle">
+        <item quantity="one">%1$d hop discovered so far</item>
+        <item quantity="other">%1$d hops discovered so far</item>
+    </plurals>
+    <string name="traceroute_error_title">Trace failed</string>
+    <string name="traceroute_error_no_route">No network is available. Connect to a network, then try again.</string>
+    <string name="traceroute_error_local_permission">Traceroute needs the local network permission to send probes.</string>
+    <string name="traceroute_error_unavailable">Traceroute cannot run on this network right now.</string>
+    <string name="traceroute_error_too_long">This trace could take more than 20 minutes. Lower max hops, probes per hop or the timeout.</string>
+    <string name="traceroute_error_host_not_found">Could not find an address for %1$s. Check the name, then try again.</string>
+    <string name="traceroute_error_lookup_timeout">Looking up %1$s took too long. Try again.</string>
+    <string name="traceroute_error_engine_unavailable">The probe engine could not start on this device.</string>
+    <string name="traceroute_error_generic">The trace could not be completed.</string>
+    <string name="traceroute_error_timed_out">The trace timed out.</string>
+    <string name="traceroute_error_interrupted">The trace was interrupted.</string>
+    <string name="traceroute_error_no_hops">No hop replied on the way to %1$s.</string>
+
+    <!-- Traceroute Results -->
+    <string name="traceroute_result_header">Trace results</string>
+    <string name="traceroute_summary_destination_rtt">Destination RTT: %1$d ms (%2$s) at hop %3$d</string>
+    <string name="traceroute_summary_last_reply">Last reply: hop %1$d, %2$d ms (%3$s)</string>
+    <plurals name="traceroute_rtt_basis">
+        <item quantity="one">%1$d reply</item>
+        <item quantity="other">median of %1$d</item>
+    </plurals>
+    <string name="traceroute_summary_silent_after">No replies after hop %1$d. Hops %2$d to %3$d were probed and did not answer.</string>
+    <string name="traceroute_summary_silent_after_one">No reply after hop %1$d. Hop %2$d was probed and did not answer.</string>
+    <plurals name="traceroute_summary_none_replied">
+        <item quantity="one">No hop replied. Hop %1$d was probed.</item>
+        <item quantity="other">No hop replied. Hops 1 to %1$d were probed.</item>
+    </plurals>
+    <string name="traceroute_run_one">Hop %1$d</string>
+    <string name="traceroute_run_range">Hops %1$d to %2$d</string>
+    <plurals name="traceroute_run_no_reply">
+        <item quantity="one">No reply from this hop</item>
+        <item quantity="other">No reply from any of these %1$d hops</item>
+    </plurals>
+    <string name="traceroute_run_after_last_reply">No reply. Probed after the last hop that answered, so these may not be on the route.</string>
+    <!-- Traceroute route geography -->
+    <string name="traceroute_stats_title">Route geography</string>
+    <string name="traceroute_stats_distance">Distance</string>
+    <string name="traceroute_stats_countries">Countries</string>
+    <string name="traceroute_stats_isps">Networks</string>
+    <string name="traceroute_stats_country_path">Route: %1$s</string>
+    <string name="traceroute_stats_geo_approximate">Locations come from GeoIP data and are approximate. Anycast and cloud addresses can be placed in the wrong country.</string>
+    <string name="traceroute_stats_geo_conflict">Some hop locations conflict with the measured round-trip times, so distance, route and speed are hidden.</string>
+    <string name="traceroute_stats_no_geo">No hop has a public address with a known location, so there is no route geography to show.</string>
+    <string name="traceroute_tab_hops">Hop details</string>
+    <string name="traceroute_tab_raw">Raw output</string>
+    <string name="traceroute_tab_map">Map</string>
+    <!-- Traceroute route map -->
+    <string name="traceroute_map_starts_at">The route starts at hop %1$d, the first hop with a known location. Your device\'s own location is not shown.</string>
+    <string name="traceroute_map_gesture_hint">Tap a marker or a line for details. Pinch, double tap or use the buttons to zoom; once zoomed in, drag to move the map.</string>
+    <string name="traceroute_map_reset">Reset map view</string>
+    <string name="traceroute_map_description">Route map, in hop order: %1$s</string>
+    <string name="traceroute_map_stop_description">hop %1$s, %2$s, %3$s</string>
+    <string name="traceroute_map_disputed_description">Location disputed, joined by hop order only, with no distance or speed: %1$s</string>
+    <string name="traceroute_map_callout_hop">Hop %1$d</string>
+    <string name="traceroute_map_callout_replies">Replies: %1$d of %2$d probes</string>
+    <string name="traceroute_map_callout_jitter">Jitter: %1$d ms</string>
+    <string name="traceroute_map_callout_disputed">Location disputed (possibly anycast): the measured RTT rules this place out, so grey dashes join this hop in hop order only and it is left out of distances and speeds.</string>
+    <string name="traceroute_map_legend_colour">Colour: median RTT of the hop each line arrives at</string>
+    <string name="traceroute_map_band_under">Under %1$d ms</string>
+    <string name="traceroute_map_band_range">%1$d to %2$d ms</string>
+    <string name="traceroute_map_band_over">%1$d ms or more</string>
+    <string name="traceroute_map_legend_width">Width: distance covered per ms of added RTT, compared with light in fibre</string>
+    <string name="traceroute_map_width_fast">Thick: %1$d%% of light speed or more</string>
+    <string name="traceroute_map_width_medium">Medium: %1$d to %2$d%%, or not measurable (under %3$d km, or no RTT increase)</string>
+    <string name="traceroute_map_width_slow">Thin: under %1$d%%</string>
+    <string name="traceroute_map_legend_line">Line pattern: one meaning each</string>
+    <string name="traceroute_map_line_solid">Solid: every probe answered and jitter was low</string>
+    <string name="traceroute_map_line_dotted">Dotted: a probe was lost, or jitter was %1$d ms or more and at least %2$d%% of the median RTT</string>
+    <string name="traceroute_map_line_dash_dot">Dash and dot: stability not measured, because one probe was sent or the trace stopped before every reply was in</string>
+    <string name="traceroute_map_line_dashed">Grey dashes: hops in between sent no reply or have no location. The path, latency and speed here are unknown.</string>
+    <string name="traceroute_map_line_disputed">Grey dashes to or from a hollow marker: that hop\'s location is disputed, so the line only shows the order of the hops. It has no distance, latency or speed.</string>
+    <string name="traceroute_map_stability_needs_probes">Stability needs 2 or more probes per hop. This trace sent 1.</string>
+    <string name="traceroute_map_marker_head">Pulsing ring: the newest located hop while the trace runs</string>
+    <string name="traceroute_map_waiting">No hop located yet. Hops with a public address appear here as their locations arrive.</string>
+    <plurals name="traceroute_map_off_no_reply">
+        <item quantity="one">Hop %1$s sent no reply.</item>
+        <item quantity="other">Hops %1$s sent no reply.</item>
+    </plurals>
+    <plurals name="traceroute_map_off_not_located">
+        <item quantity="one">Hop %1$s has no known location.</item>
+        <item quantity="other">Hops %1$s have no known location.</item>
+    </plurals>
+    <plurals name="traceroute_map_off_not_located_yet">
+        <item quantity="one">Hop %1$s is not located yet.</item>
+        <item quantity="other">Hops %1$s are not located yet.</item>
+    </plurals>
+    <plurals name="traceroute_map_off_disputed">
+        <item quantity="one">Hop %1$s has a disputed location. Grey dashes join it in hop order only; it is left out of distances and speeds.</item>
+        <item quantity="other">Hops %1$s have disputed locations. Grey dashes join them in hop order only; they are left out of distances and speeds.</item>
+    </plurals>
+    <string name="traceroute_map_hop_range">%1$d to %2$d</string>
+    <string name="traceroute_map_list_and">%1$s and %2$s</string>
+    <string name="traceroute_map_list_comma">", "</string>
+    <string name="traceroute_map_segment_places">%1$s to %2$s</string>
+    <string name="traceroute_map_zoom_in">Zoom in</string>
+    <string name="traceroute_map_zoom_out">Zoom out</string>
+    <string name="traceroute_map_legend_title">Legend</string>
+    <string name="traceroute_map_legend_show">Show legend</string>
+    <string name="traceroute_map_legend_hide">Hide legend</string>
+    <string name="traceroute_map_segment_title">Hop %1$s to hop %2$s</string>
+    <string name="traceroute_map_segment_rtt">RTT at hop %1$s: %2$d ms (%3$s)</string>
+    <string name="traceroute_map_segment_added_rtt">Added RTT: %1$d ms</string>
+    <string name="traceroute_map_segment_rtt_drop">RTT fell by %1$d ms, so the speed is not measurable</string>
+    <string name="traceroute_map_segment_distance">Distance: %1$d km</string>
+    <string name="traceroute_map_segment_speed">Speed: %1$d%% of light in fibre</string>
+    <string name="traceroute_map_segment_speed_unknown">Speed: cannot be measured on this arc</string>
+    <string name="traceroute_map_segment_steady">Replies were steady: every probe answered and the times varied little.</string>
+    <string name="traceroute_map_segment_unsteady_loss">Replies were unsteady: %1$d of %2$d probes answered.</string>
+    <string name="traceroute_map_segment_unsteady_jitter">Replies were unsteady: the times varied by %1$d ms.</string>
+    <string name="traceroute_map_segment_not_measured">Steadiness not measured: too few probes reported for this hop.</string>
+    <plurals name="traceroute_map_segment_unknown">
+        <item quantity="one">Path unknown: hop %1$s in between sent no reply or has no location, so latency and speed are not shown.</item>
+        <item quantity="other">Path unknown: hops %1$s in between sent no reply or have no location, so latency and speed are not shown.</item>
+    </plurals>
+    <plurals name="traceroute_map_segment_disputed">
+        <item quantity="one">Location disputed: hop %1$s has a GeoIP location its RTT rules out. This line only shows the order of the hops, so it has no distance, latency or speed.</item>
+        <item quantity="other">Locations disputed: hops %1$s have GeoIP locations their RTTs rule out. This line only shows the order of the hops, so it has no distance, latency or speed.</item>
+    </plurals>
+    <string name="traceroute_map_live_description">Trace running</string>
+    <string name="traceroute_map_live_head">newest located hop %1$s</string>
+    <string name="traceroute_map_marker_destination">Double ring: the destination answered here</string>
+    <string name="traceroute_map_marker_disputed">Hollow marker: GeoIP location contradicted by the measured RTT; joined by grey dashes and left out of distances and speeds</string>
+    <string name="traceroute_map_marker_selected">Highlighted ring or outline: the hop or line you tapped. Tap it again to clear.</string>
+    <string name="traceroute_map_attribution">Base map: Natural Earth (public domain)</string>
+    <string name="traceroute_map_attribution_title">Traceroute map: Natural Earth</string>
+    <string name="traceroute_map_attribution_body">The Traceroute route map draws land from Natural Earth 1:110m data, which is in the public domain. The map ships with the app and works offline; no map tiles are downloaded.</string>
+    <string name="traceroute_raw_title">Raw trace output</string>
+    <string name="traceroute_stat_replied">Hops replied</string>
+    <string name="traceroute_stat_replied_value">%1$d of %2$d</string>
+    <string name="traceroute_stat_time">Time</string>
+    <string name="traceroute_stat_time_unknown">Not measured</string>
+    <string name="traceroute_stat_reached">Reached</string>
+    <string name="traceroute_stat_yes">Yes</string>
+    <string name="traceroute_stat_no">No</string>
+    <string name="traceroute_resolved_ip">Resolved IP: %1$s</string>
+    <string name="traceroute_hop_timeout">No reply</string>
+    <string name="traceroute_hop_detail_ip">IP address</string>
+    <string name="traceroute_hop_detail_hostname">Hostname</string>
+    <string name="traceroute_hop_detail_rtt">RTT</string>
+    <string name="traceroute_hop_probe_rtts">Probes:</string>
+    <string name="traceroute_hop_rtt_stats">Min %1$d ms · Avg %2$.1f ms · Max %3$d ms</string>
+    <string name="traceroute_probe_rtt_value">%1$d ms</string>
+    <string name="traceroute_probe_no_reply">no reply</string>
+    <string name="traceroute_probe_success_description">Probe %1$d succeeded: %2$d ms</string>
+    <string name="traceroute_probe_no_reply_description">Probe %1$d received no reply</string>
+    <string name="traceroute_list_separator"> · </string>
+    <string name="traceroute_hop_detail_status">Status</string>
+    <string name="traceroute_hop_detail_status_success">Responded</string>
+    <string name="traceroute_hop_detail_status_timeout">Timed out</string>
+    <string name="traceroute_hop_detail_status_error">Error</string>
+    <string name="traceroute_hop_detail_location">Location</string>
+    <string name="traceroute_hop_detail_isp">ISP</string>
+    <string name="traceroute_hop_detail_asn">ASN</string>
+    <string name="traceroute_hop_detail_coordinates">Coordinates</string>
+
+    <!-- Topology Discovery Screen -->
+    <string name="topology_screen_title">Network Topology</string>
+    <string name="topology_screen_subtitle">SNMP-based switch and neighbour discovery</string>
+    <string name="topology_target_ip_label">Target IP (seed switch/router)</string>
+    <string name="topology_snmp_version_label">SNMP Version</string>
+    <string name="topology_community_label">Community String</string>
+    <string name="topology_v3_username_label">Username</string>
+    <string name="topology_v3_auth_proto_label">Auth Protocol</string>
+    <string name="topology_v3_auth_none">None</string>
+    <string name="topology_v3_auth_md5">MD5</string>
+    <string name="topology_v3_auth_sha1">SHA-1</string>
+    <string name="topology_v3_auth_sha256">SHA-256</string>
+    <string name="topology_v3_auth_sha512">SHA-512</string>
+    <string name="topology_v3_auth_password_label">Auth Password</string>
+    <string name="topology_v3_priv_proto_label">Priv Protocol</string>
+    <string name="topology_v3_priv_none">None</string>
+    <string name="topology_v3_priv_des">DES</string>
+    <string name="topology_v3_priv_aes128">AES-128</string>
+    <string name="topology_v3_priv_aes192">AES-192</string>
+    <string name="topology_v3_priv_aes256">AES-256</string>
+    <string name="topology_v3_priv_password_label">Priv Password</string>
+    <string name="topology_v3_priv_requires_auth">Privacy requires an authentication protocol.</string>
+    <string name="topology_community_blank">Enter a community string for SNMP v1 or v2c.</string>
+    <string name="topology_v3_username_blank">Enter a username for SNMP v3.</string>
+    <string name="topology_v3_auth_password_blank">Enter the authentication password.</string>
+    <string name="topology_v3_priv_password_blank">Enter the privacy password.</string>
+    <string name="topology_max_hops_label">Max Hops: %1$d</string>
+    <string name="topology_query_neighbors_label">Query advertised LLDP/CDP neighbors</string>
+    <string name="topology_query_neighbors_description">Off by default. Turn on to send SNMP queries using this profile to IP addresses advertised by discovered LLDP/CDP devices. Reported links remain visible when off.</string>
+    <string name="topology_reported_neighbor_label">Reported neighbor: %1$s</string>
+    <string name="topology_reported_only">Reported only; device not queried</string>
+    <string name="topology_discover_button">Discover Topology</string>
+    <string name="topology_discover_disabled_target">Enter a target IP to enable Discover Topology.</string>
+    <string name="topology_discover_disabled_v3">Choose the SNMPv3 authentication and privacy settings to enable Discover Topology.</string>
+    <string name="topology_discover_disabled_credentials">Fill in the highlighted SNMP fields to enable Discover Topology.</string>
+    <string name="topology_cancel_button">Cancel discovery</string>
+    <string name="topology_canceling_button">Canceling…</string>
+    <string name="topology_canceling_status">Canceling discovery. Keeping discovered nodes until cleanup finishes.</string>
+    <string name="topology_clear_partial_results">Clear results</string>
+    <plurals name="topology_canceled_partial_status">
+        <item quantity="one">Discovery canceled. %1$d discovered node retained as a partial result.</item>
+        <item quantity="other">Discovery canceled. %1$d discovered nodes retained as partial results.</item>
+    </plurals>
+    <string name="topology_idle_tagline">Discover your network topology</string>
+    <plurals name="topology_scanning_badge">
+        <item quantity="one">Scanning… %1$d node found</item>
+        <item quantity="other">Scanning… %1$d nodes found</item>
+    </plurals>
+    <string name="topology_node_detail_system">System</string>
+    <string name="topology_node_detail_interfaces">Interfaces</string>
+    <string name="topology_interfaces_all">All</string>
+    <string name="topology_interfaces_up">Up</string>
+    <string name="topology_interfaces_down">Down</string>
+    <string name="topology_interface_unknown">Unknown</string>
+    <string name="topology_node_detail_vlans">VLANs</string>
+    <string name="topology_node_detail_neighbours">Neighbours</string>
+    <string name="topology_error_retry">Retry</string>
+    <string name="topology_error_title">Discovery Failed</string>
+    <string name="topology_fit_button_cd">Fit graph to screen</string>
+    <string name="topology_search_nodes">Search nodes</string>
+    <string name="topology_partial_results">Partial results. Some details were omitted because of resource limits or SNMP errors.</string>
+    <string name="topology_vlan_label">%1$d: %2$s</string>
+    <string name="topology_config_title">SNMP configuration</string>
+    <string name="topology_idle_hint">Enter a seed IP and configure SNMP settings above</string>
+    <string name="topology_no_nodes_yet">No nodes discovered yet</string>
+    <string name="topology_legend_queried">Queried device</string>
+    <string name="topology_legend_reported">Reported neighbour, not queried</string>
+    <string name="topology_legend_unreachable">SNMP not responding</string>
+    <string name="topology_failure_generic">Topology discovery failed.</string>
+    <string name="topology_failure_no_result">Topology discovery ended without a result.</string>
+    <string name="topology_failure_interrupted">Topology discovery was interrupted.</string>
+    <string name="topology_report_status_running">Discovery in progress; partial results.</string>
+    <string name="topology_report_status_stopping">Discovery stopping; partial results.</string>
+    <string name="topology_report_status_canceled">Discovery canceled; partial results.</string>
+    <string name="topology_report_status_time_limit">Discovery time limit reached; partial results.</string>
+    <string name="topology_report_title">Network topology · %1$s</string>
+    <string name="topology_report_queried">Queried: %1$s</string>
+    <string name="topology_report_counts">Nodes: %1$d · Links: %2$d</string>
+    <string name="topology_report_truncated">Truncated: %1$s</string>
+    <string name="topology_report_snmp_errors">Some SNMP tables returned errors.</string>
+    <string name="topology_report_vendor">Vendor: %1$s</string>
+    <string name="topology_report_model">Model: %1$s</string>
+    <string name="topology_report_snmp">SNMP: %1$s</string>
+    <string name="topology_report_reachable">reachable</string>
+    <string name="topology_report_unavailable">unavailable</string>
+    <string name="topology_report_interface">Interface %1$s: %2$s</string>
+    <string name="topology_report_vlan">VLAN %1$s: %2$s</string>
+    <string name="topology_node_detail_vendor">Vendor</string>
+    <string name="topology_node_detail_model">Model</string>
+    <string name="topology_node_detail_firmware">Firmware</string>
+    <string name="topology_node_detail_location">Location</string>
+    <string name="topology_node_detail_uptime">Uptime</string>
+    <string name="topology_node_snmp_unreachable">SNMP not reachable</string>
+    <string name="topology_neighbour_ports">%1$s to %2$s</string>
+    <string name="topology_neighbour_local_port">Local: %1$s</string>
+    <string name="topology_neighbour_remote_port">Remote: %1$s</string>
+
+    <!-- TLS Inspector Screen -->
+    <string name="tls_screen_title">TLS Inspector</string>
+    <string name="tls_screen_subtitle">SSL/TLS certificate chain inspector</string>
+    <string name="tls_source_lan">Prefilled from LAN Scanner</string>
+    <string name="tls_invalid_handoff">The supplied destination could not be verified. Enter a host and valid port to continue.</string>
+
+    <!-- TLS Input -->
+    <string name="tls_host_label">Host or IP address</string>
+    <string name="tls_host_placeholder">e.g. example.com or 192.168.1.1</string>
+    <string name="tls_port_label">Port (default 443)</string>
+    <string name="tls_probe_protocols_label">Probe older TLS versions</string>
+    <string name="tls_probe_protocols_help">Try supported protocol versions separately; this adds connection attempts.</string>
+    <string name="tls_expected_pin_label">Expected SHA-256 certificate pin (optional)</string>
+    <string name="tls_expected_pin_placeholder">64 hexadecimal characters</string>
+    <string name="tls_expected_pin_help">Compare against the leaf certificate fingerprint. Colons are optional.</string>
+    <string name="tls_pin_invalid">Enter a valid 64-character SHA-256 certificate pin.</string>
+    <string name="tls_port_invalid">Enter a port number from 1 to 65535.</string>
+    <string name="tls_share_pem">Share PEM</string>
+    <string name="tls_share_pem_subject">TLS certificate PEM for %1$s:%2$d</string>
+    <string name="error_invalid_port">Port must be a number from 1 to 65535</string>
+    <string name="tls_inspect_button">Inspect</string>
+    <string name="tls_inspecting">Inspecting…</string>
+    <string name="tls_cancel_inspection">Cancel</string>
+    <string name="tls_stopping">Stopping…</string>
+
+    <!-- TLS States -->
+    <string name="tls_idle_title">Enter a host to inspect</string>
+    <string name="tls_idle_subtitle">Connects via TLS and returns the full certificate chain, including expired or self-signed certificates</string>
+    <string name="tls_error_title">Inspection failed</string>
+    <string name="tls_retry">Retry</string>
+    <string name="tls_inspection_canceled">Inspection canceled</string>
+    <string name="tls_inspection_canceled_body">The inspection stopped before it finished. Retry to check the server again.</string>
+
+    <!-- TLS Connection Card -->
+    <string name="tls_connection_header">Connection</string>
+    <string name="tls_trusted">Trusted</string>
+    <string name="tls_untrusted">Untrusted</string>
+    <string name="tls_verdict_trusted">Chain, hostname and expiry checks passed.</string>
+    <string name="tls_verdict_trusted_pinned">Chain, hostname, expiry and expected pin checks passed.</string>
+    <string name="tls_verdict_untrusted_findings">Failed checks are listed under Certificate findings.</string>
+    <string name="tls_verdict_untrusted_generic">The connection failed a trust check.</string>
+    <string name="tls_version">TLS Version</string>
+    <string name="tls_cipher_suite">Cipher Suite</string>
+    <string name="tls_handshake_time">Handshake</string>
+    <string name="tls_ms_format">%1$d ms</string>
+    <string name="tls_connect_time">Connect time</string>
+    <string name="tls_alpn">ALPN</string>
+    <string name="tls_supported">Supported</string>
+    <string name="tls_not_supported">Not supported</string>
+    <string name="tls_probe_unknown">Could not determine</string>
+    <string name="tls_probe_not_testable">Not offered by this Android version</string>
+    <string name="tls_legacy_protocol_advisory">TLS 1.0 and 1.1 are deprecated. This server accepts them, so ask its operator to turn them off.</string>
+    <string name="tls_error_host_scheme">Enter a host name or IP address without http:// or https://</string>
+    <string name="tls_clear_recents_title">Clear recent hosts?</string>
+    <string name="tls_clear_recents_message">All recent TLS hosts will be removed. This cannot be undone.</string>
+    <string name="tls_clear_recents_confirm">Clear</string>
+    <string name="tls_findings">Certificate findings</string>
+    <string name="tls_hostname_label">Hostname</string>
+    <string name="tls_hostname_matches">Matches the certificate</string>
+    <string name="tls_hostname_does_not_match">Does not match the certificate</string>
+    <string name="tls_finding_blocking">Fails check</string>
+    <string name="tls_finding_advisory">Advisory</string>
+    <string name="tls_issue_expired">A certificate has expired</string>
+    <string name="tls_issue_not_yet_valid">A certificate is not yet valid</string>
+    <string name="tls_issue_expires_soon">A certificate expires soon</string>
+    <string name="tls_issue_self_signed">The chain contains a self-signed certificate</string>
+    <string name="tls_issue_untrusted">The certificate chain is not trusted by this device\'s certificate store</string>
+    <string name="tls_issue_untrusted_root">This device\'s trust store does not include the issuing root (%1$s)</string>
+    <string name="tls_issue_pin_mismatch">The certificate does not match the expected SHA-256 pin</string>
+    <string name="tls_verdict_capture_only">This device\'s TLS stack could not negotiate with the server, so other apps here will likely fail too. The certificates were read with a compatibility probe; the handshake was not completed, so this cannot be called trusted.</string>
+    <string name="tls_handshake_rejected">The server refused the TLS handshake and its certificate could not be read. It may need a hostname (SNI) instead of an IP address, or share no protocol or cipher with this device.</string>
+    <string name="tls_protocol_unsupported">The server and this device share no TLS version, and the certificate could not be read. The server may only offer SSL 3.0 or older, which this device cannot use.</string>
+    <string name="tls_not_tls_port">This port answered with plain text, not TLS. Check the port, or use HTTP Probe for a plain-HTTP service.</string>
+    <string name="tls_issue_hostname_mismatch">The certificate does not match this hostname</string>
+    <string name="tls_issue_weak_signature">A weak signature algorithm was found</string>
+    <string name="tls_issue_weak_key">A weak public key was found</string>
+    <string name="tls_issue_incomplete_chain">The supplied certificate chain appears incomplete</string>
+
+    <!-- TLS Certificate Labels -->
+    <string name="tls_cert_leaf">Leaf</string>
+    <string name="tls_cert_intermediate">Intermediate</string>
+    <string name="tls_cert_root">Root</string>
+    <string name="tls_expand">Expand certificate</string>
+    <string name="tls_collapse">Collapse certificate</string>
+
+    <!-- TLS Expiry Badges -->
+    <string name="tls_expired">Expired</string>
+    <plurals name="tls_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+
+    <!-- TLS Certificate Detail Fields -->
+    <string name="tls_subject_org">Subject Org</string>
+    <string name="tls_issuer_cn">Issuer CN</string>
+    <string name="tls_issuer_org">Issuer Org</string>
+    <string name="tls_valid_from">Valid From</string>
+    <string name="tls_valid_to">Valid To</string>
+    <string name="tls_not_yet_valid">Not yet valid</string>
+    <string name="tls_ca_certificate">Certificate Authority</string>
+    <string name="tls_key_usage">Key Usage</string>
+    <string name="tls_self_signed">Self-Signed</string>
+    <string name="tls_sans_label">Subject Alternative Names</string>
+    <string name="tls_serial">Serial Number</string>
+    <string name="tls_sig_algo">Signature Algorithm</string>
+    <string name="tls_key_algo">Public Key</string>
+    <string name="tls_key_algo_bits">%1$s %2$d-bit</string>
+    <string name="tls_fingerprint_label">SHA-256 Fingerprint</string>
+    <string name="tls_unknown_cn">(unknown)</string>
+
+    <!-- WHOIS Screen -->
+    <string name="whois_screen_title">WHOIS Lookup</string>
+    <string name="whois_screen_subtitle">Domain and IP registration lookup</string>
+    <string name="whois_query_label">Domain, IP, or ASN</string>
+    <string name="whois_query_placeholder">e.g. example.com, 8.8.8.8, AS15169</string>
+    <string name="whois_query_invalid">Enter a domain, an IP address or an ASN such as AS15169.</string>
+    <string name="whois_protocol_label">Lookup protocol</string>
+    <string name="whois_protocol_auto">Auto</string>
+    <string name="whois_protocol_rdap">RDAP</string>
+    <string name="whois_protocol_whois">WHOIS</string>
+    <string name="whois_protocol_help">Auto tries RDAP first and falls back to WHOIS. The other options use only the selected source.</string>
+    <string name="whois_lookup_button">Look up</string>
+    <string name="whois_stop_button">Stop lookup</string>
+    <string name="whois_canceling_button">Canceling…</string>
+    <string name="whois_canceling_status">Stopping this lookup…</string>
+    <string name="whois_canceled_title">Lookup canceled</string>
+    <string name="whois_canceled_message">The lookup stopped. Any servers already checked are kept above. You can try again when ready.</string>
+    <string name="whois_lifecycle_paused_message">The lookup stopped when WHOIS left the foreground. Retry when ready.</string>
+    <string name="ports_scan_budget_exceeded">This scan may exceed the 15-minute limit. Increase concurrency or reduce the port range or timeout.</string>
+    <string name="ports_scan_deadline_partial">The 15-minute time limit was reached. Showing the results completed so far.</string>
+    <string name="ports_scanned_of">%1$d of %2$d</string>
+    <string name="ports_scan_stopped_early">Scan stopped early. Showing the results collected so far.</string>
+    <string name="traceroute_time_limit_reached">Time limit reached. Showing hops found so far.</string>
+    <string name="traceroute_unreachable_from_device">Host unreachable from this network (no route / destination host unreachable)</string>
+    <string name="lan_scan_estimate_too_large">Estimated scan time exceeds the 10-minute limit. Use a smaller subnet, increase concurrency, or lower the probe timeout.</string>
+    <string name="lan_subnet_narrowed_hint">Your network (%1$s) is too large to scan within 10 minutes, so the range around this device is filled in. Edit it to scan another part.</string>
+    <string name="lan_scan_suggested_button">Scan %1$s</string>
+    <string name="lan_scan_time_limit_subtitle">The scan reached its time limit. These are partial results.</string>
+    <string name="topology_budget_exceeded">Topology discovery would exceed the 10-minute limit. Turn off neighbour queries and try again.</string>
+    <string name="topology_time_limit_partial_status">Time limit reached. Showing the devices and links discovered so far.</string>
+    <string name="whois_idle_title">Enter a domain or IP to look up</string>
+    <string name="whois_error_title">Lookup failed</string>
+    <string name="whois_retry">Retry</string>
+    <string name="whois_relay_chain">Query Chain</string>
+    <string name="whois_hop_latency_ms">%1$d ms</string>
+    <string name="whois_raw_responses">Raw RDAP/WHOIS Responses</string>
+    <string name="whois_rdap_fallback_note">RDAP could not answer (%1$s), so WHOIS answered instead.</string>
+    <string name="whois_lifecycle">Lifecycle</string>
+    <string name="whois_registered">Registered</string>
+    <string name="whois_updated">Updated</string>
+    <string name="whois_expires">Expires</string>
+    <string name="whois_date_unknown">Not reported</string>
+    <string name="whois_domain_status">Domain Status</string>
+    <string name="whois_name_servers">Name Servers</string>
+    <string name="whois_dnssec">DNSSEC</string>
+    <string name="whois_dnssec_signed">Signed</string>
+    <string name="whois_dnssec_unsigned">Unsigned</string>
+    <string name="whois_role_iana">IANA</string>
+    <string name="whois_role_registry">Registry</string>
+    <string name="whois_role_registrar">Registrar</string>
+    <string name="whois_role_rir">RIR</string>
+    <string name="whois_role_rdap">RDAP</string>
+    <string name="whois_registrant">Registrant</string>
+    <string name="whois_net_range">Network Range</string>
+    <string name="whois_org">Organization</string>
+    <string name="whois_not_registered_title">No registration found</string>
+    <string name="whois_not_registered_body">The registry has no record of %1$s.</string>
+    <string name="whois_country">Country</string>
+    <string name="whois_example_chip_domain">Domain</string>
+    <string name="whois_example_chip_ip">IP Address</string>
+    <string name="whois_example_chip_asn">ASN</string>
+
+    <!-- HTTP Probe Screen -->
+    <string name="httprobe_screen_title">HTTP Probe</string>
+    <string name="httprobe_screen_subtitle">Test HTTP and HTTPS requests with full header and security analysis.</string>
+
+    <!-- HTTP Probe Input -->
+    <string name="httprobe_url_label">URL</string>
+    <string name="httprobe_url_placeholder">https://example.com/api</string>
+    <string name="httprobe_method_label">HTTP Method</string>
+    <string name="httprobe_custom_headers_label">Custom Headers</string>
+    <string name="httprobe_add_header">Add header</string>
+    <string name="httprobe_remove_header">Remove header</string>
+    <string name="httprobe_header_key">Name</string>
+    <string name="httprobe_header_value">Value</string>
+    <string name="httprobe_body_label">Request Body</string>
+    <string name="httprobe_body_placeholder">{"key": "value"}</string>
+    <string name="httprobe_follow_redirects_label">Follow Redirects</string>
+    <string name="httprobe_follow_redirects_sub">Automatically follow HTTP 3xx responses</string>
+    <string name="httprobe_cross_origin_replay_title">Confirm request body redirect</string>
+    <string name="httprobe_cross_origin_replay_message">HTTP %1$d changes origin and will resend the %2$s request body to:</string>
+    <string name="httprobe_cross_origin_replay_approve">Send body</string>
+    <string name="httprobe_cross_origin_replay_deny">Cancel redirect</string>
+    <string name="httprobe_send_button">Send Request</string>
+    <string name="httprobe_sending">Sending…</string>
+    <string name="httprobe_cancel_request">Cancel</string>
+    <string name="httprobe_stopping">Stopping…</string>
+
+    <!-- HTTP Probe States -->
+    <string name="httprobe_idle_title">Enter a URL to probe</string>
+    <string name="httprobe_idle_subtitle">Sends the request and reports status, timings, headers and a security header check.</string>
+    <string name="httprobe_error_title">Request failed</string>
+    <string name="httprobe_blocked_redirect_title">Insecure redirect blocked</string>
+    <string name="httprobe_blocked_redirect_message">The HTTPS server returned HTTP %1$d and pointed to an insecure HTTP address. The destination was not contacted.</string>
+    <string name="httprobe_blocked_redirect_source">Source: %1$s</string>
+    <string name="httprobe_blocked_redirect_destination">Resolved destination: %1$s</string>
+    <string name="httprobe_blocked_redirect_location">Location header: %1$s</string>
+    <string name="httprobe_retry">Retry</string>
+    <string name="httprobe_request_canceled">Request canceled</string>
+
+    <!-- HTTP Probe Tabs -->
+    <string name="httprobe_tab_overview">Overview</string>
+    <string name="httprobe_tab_headers">Headers</string>
+    <string name="httprobe_tab_body">Body</string>
+    <string name="httprobe_tab_security">Security</string>
+
+    <!-- HTTP Probe Results -->
+    <string name="httprobe_response_time_label">Response time</string>
+    <plurals name="httprobe_redirects_label">
+        <item quantity="one">%1$d redirect</item>
+        <item quantity="other">%1$d redirects</item>
+    </plurals>
+    <string name="httprobe_protocol_label">Protocol</string>
+    <string name="httprobe_response_size">Body size</string>
+    <string name="httprobe_content_type">Content-Type</string>
+    <string name="httprobe_redirect_chain">Redirect chain</string>
+    <string name="httprobe_request_headers">Request Headers</string>
+    <string name="httprobe_response_headers">Response Headers</string>
+    <string name="httprobe_no_headers">No headers</string>
+    <string name="httprobe_response_body">Response Body</string>
+    <string name="httprobe_copy_body">Copy body</string>
+    <string name="httprobe_body_truncated">Showing first %1$s of the response body</string>
+    <string name="httprobe_response_size_at_least">≥ %1$s</string>
+    <string name="httprobe_empty_body">Empty body (HEAD or no content)</string>
+    <string name="httprobe_copy_curl">Copy as cURL</string>
+    <string name="httprobe_curl_copied">cURL command copied to clipboard</string>
+    <string name="httprobe_curl_redirect_safety">The copied cURL command sends only the initial request. It does not follow redirects, so custom headers, the body and the method are never resent to another host.</string>
+    <string name="httprobe_pretty_json">Pretty JSON</string>
+    <string name="httprobe_json_valid">Valid JSON</string>
+    <string name="httprobe_json_invalid">Not valid JSON</string>
+    <string name="httprobe_json_incomplete">JSON validity unavailable because the response was truncated.</string>
+    <string name="httprobe_json_checking">Checking JSON…</string>
+    <string name="httprobe_request_details_not_kept">Request details are not kept after leaving this screen. Send again to see them.</string>
+    <string name="httprobe_redirect_address_omitted">[redirect address omitted]</string>
+    <string name="httprobe_path_omitted">[path omitted]</string>
+    <string name="httprobe_query_omitted">[query omitted]</string>
+    <string name="httprobe_sec_document_header_not_applicable">Browsers apply this header to HTML documents, so it has no effect on this response.</string>
+    <string name="httprobe_timing_breakdown">Timing breakdown</string>
+    <string name="httprobe_timing_dns">DNS</string>
+    <string name="httprobe_timing_connect">Connect</string>
+    <string name="httprobe_timing_tls">TLS</string>
+    <string name="httprobe_timing_ttfb">Time to first byte</string>
+    <string name="httprobe_timing_server_wait">Server and headers</string>
+    <string name="httprobe_timing_transfer">Transfer</string>
+    <string name="httprobe_timing_final_hop_note">Phases cover the final request only. Response time includes every redirect hop.</string>
+    <string name="httprobe_timing_unavailable">Timing details are unavailable.</string>
+    <string name="httprobe_timing_value_ms">%1$d ms</string>
+    <string name="httprobe_sec_hsts_pass_strong">HSTS max-age is at least one year.</string>
+    <string name="httprobe_sec_hsts_short">HSTS max-age is shorter than one year.</string>
+    <string name="httprobe_sec_hsts_invalid">HSTS does not contain a valid max-age directive.</string>
+    <string name="httprobe_sec_hsts_ignored_http">Browsers ignore HSTS received over HTTP.</string>
+    <string name="httprobe_sec_csp_unsafe_inline">CSP permits unsafe inline or evaluated script content.</string>
+    <string name="httprobe_sec_csp_ambiguous">Conflicting or malformed CSP values were received.</string>
+    <string name="httprobe_sec_csp_report_only">Only a report-only CSP is set; it does not enforce restrictions.</string>
+    <string name="httprobe_sec_xfo_via_csp">CSP frame-ancestors provides clickjacking protection.</string>
+    <string name="httprobe_sec_xss_protection_absent">X-XSS-Protection is not set; modern browsers rely on Content Security Policy.</string>
+    <string name="httprobe_sec_xss_protection_deprecated">X-XSS-Protection is deprecated; use Content Security Policy instead.</string>
+    <string name="httprobe_sec_cookie_flags_complete">Cookie has Secure, HttpOnly, and a valid SameSite attribute.</string>
+    <string name="httprobe_sec_cookie_missing_secure">Cookie is missing the Secure flag on an HTTPS response.</string>
+    <string name="httprobe_sec_cookie_missing_httponly">Cookie is missing the HttpOnly flag.</string>
+    <string name="httprobe_sec_cookie_missing_secure_httponly">Cookie is missing Secure and HttpOnly flags.</string>
+    <string name="httprobe_sec_cookie_missing_samesite">Cookie is missing a valid SameSite attribute.</string>
+    <string name="httprobe_sec_cookie_samesite_none_requires_secure">SameSite=None cookies require Secure; browsers reject them without it.</string>
+    <string name="httprobe_sec_cookie_secure_from_http">Browsers reject Secure cookies received over an insecure HTTP response.</string>
+    <string name="httprobe_sec_cookie_secure_not_applicable">Cookie omits Secure on a non-HTTPS response.</string>
+    <string name="httprobe_sec_cookie_malformed">Cookie does not contain a valid name and value pair.</string>
+
+    <!-- DNS Record labels -->
+    <string name="dns_mx_priority">Priority</string>
+    <string name="dns_mx_host">Mail server</string>
+    <string name="dns_srv_priority">Priority</string>
+    <string name="dns_srv_weight">Weight</string>
+    <string name="dns_srv_port">Port</string>
+    <string name="dns_srv_target">Target</string>
+
+    <!-- Subnet Calculator -->
+    <string name="subnet_screen_title">Subnet Calculator</string>
+    <string name="subnet_screen_subtitle">IPv4 CIDR, mask, wildcard &amp; binary breakdown</string>
+    <string name="subnet_input_label">Network / Address</string>
+    <string name="subnet_input_placeholder">e.g. 192.168.1.0/24</string>
+    <string name="subnet_calculate_button">Calculate</string>
+    <string name="subnet_idle_title">Enter an IPv4 address or network</string>
+    <string name="subnet_idle_body">Supports CIDR (192.168.1.0/24), dot-decimal mask (192.168.1.0/255.255.255.0) or a bare IP (/32 assumed).</string>
+    <string name="subnet_error_title">Invalid input</string>
+    <plurals name="subnet_overview_hosts">
+        <item quantity="one">%1$s usable host</item>
+        <item quantity="other">%1$s usable hosts</item>
+    </plurals>
+    <string name="subnet_network_address">Network address</string>
+    <string name="subnet_broadcast">Broadcast</string>
+    <string name="subnet_first_host">First host</string>
+    <string name="subnet_last_host">Last host</string>
+    <string name="subnet_total_hosts">Total addresses</string>
+    <string name="subnet_usable_hosts">Usable hosts</string>
+    <string name="subnet_binary_breakdown">Binary breakdown</string>
+    <plurals name="subnet_network_bits">
+        <item quantity="one">Network: %1$d bit</item>
+        <item quantity="other">Network: %1$d bits</item>
+    </plurals>
+    <plurals name="subnet_host_bits">
+        <item quantity="one">Host: %1$d bit</item>
+        <item quantity="other">Host: %1$d bits</item>
+    </plurals>
+    <string name="subnet_binary_ip">IP address</string>
+    <string name="subnet_binary_mask">Subnet mask</string>
+    <string name="subnet_binary_network">Network address</string>
+    <string name="subnet_notations_title">Notation equivalents</string>
+    <string name="subnet_notation_cidr">CIDR</string>
+    <string name="subnet_notation_mask">Dot-decimal mask</string>
+    <string name="subnet_notation_wildcard">Wildcard mask</string>
+    <string name="subnet_notation_hex">Hex mask</string>
+    <string name="subnet_properties_title">Address properties</string>
+    <string name="subnet_ip_class">IP class</string>
+    <string name="subnet_class_label">Class %1$s</string>
+    <string name="subnet_scope">Scope</string>
+    <string name="subnet_scope_private">Private (RFC 1918)</string>
+    <string name="subnet_scope_shared">Shared (CGNAT, RFC 6598)</string>
+    <string name="subnet_scope_loopback">Loopback</string>
+    <string name="subnet_scope_link_local">Link-local</string>
+    <string name="subnet_scope_this_network">This network</string>
+    <string name="subnet_scope_documentation">Documentation only</string>
+    <string name="subnet_scope_benchmark">Benchmarking</string>
+    <string name="subnet_scope_multicast">Multicast</string>
+    <string name="subnet_scope_reserved">Reserved</string>
+    <string name="subnet_scope_public">Public</string>
+    <string name="subnet_scope_mixed">Mixed (spans several ranges)</string>
+    <!-- Mode toggle -->
+    <string name="subnet_mode_cidr">CIDR / Mask</string>
+    <string name="subnet_mode_range">IP range</string>
+    <!-- Range mode inputs -->
+    <string name="subnet_range_idle_title">Enter an IP range</string>
+    <string name="subnet_range_idle_body">Enter the smallest and largest IP addresses you need. The calculator finds the tightest subnet that covers both.</string>
+    <string name="subnet_min_ip_label">Minimum IP</string>
+    <string name="subnet_min_ip_placeholder">e.g. 10.0.70.1</string>
+    <string name="subnet_max_ip_label">Maximum IP</string>
+    <string name="subnet_max_ip_placeholder">e.g. 10.0.71.254</string>
+    <string name="subnet_range_calculate_button">Find subnet</string>
+    <!-- Alignment warning -->
+    <string name="subnet_alignment_warning_title">IP not on network boundary</string>
+    <string name="subnet_alignment_warning_body">%1$s is not a valid network address for /%2$d. The actual network starts at %3$s. Cloud providers like Azure require the exact network address in subnet definitions.</string>
+    <!-- Tooltips -->
+    <string name="subnet_explain_field">Explain %1$s</string>
+    <plurals name="subnet_describe_network_bits">
+        <item quantity="one">%1$d network bit</item>
+        <item quantity="other">%1$d network bits</item>
+    </plurals>
+    <plurals name="subnet_describe_host_bits">
+        <item quantity="one">%1$d host bit</item>
+        <item quantity="other">%1$d host bits</item>
+    </plurals>
+    <string name="subnet_binary_row_description">%1$s, %2$s, %3$s</string>
+    <string name="subnet_share_subject">Subnet %1$s</string>
+    <string name="subnet_check_title">Is this address in the subnet?</string>
+    <string name="subnet_check_label">IP address to check</string>
+    <string name="subnet_check_placeholder">e.g. 192.168.1.50</string>
+    <string name="subnet_check_idle">Type an address to see whether it belongs to this subnet.</string>
+    <string name="subnet_check_yes">Yes, %1$s is inside %2$s.</string>
+    <string name="subnet_check_no">No, %1$s is outside %2$s.</string>
+    <string name="subnet_check_reason_usable">It is a usable host address in this subnet.</string>
+    <string name="subnet_check_reason_network">It is the network address. It identifies the subnet and cannot be assigned to a device.</string>
+    <string name="subnet_check_reason_broadcast">It is the broadcast address. Packets sent to it reach every device in the subnet.</string>
+    <string name="subnet_check_reason_outside">The subnet covers %1$s to %2$s.</string>
+    <string name="subnet_split_title">Split into equal subnets</string>
+    <string name="subnet_split_by_prefix">New prefix</string>
+    <string name="subnet_split_by_count">Number of subnets</string>
+    <string name="subnet_split_prefix_label">New prefix length</string>
+    <string name="subnet_split_prefix_placeholder">e.g. 26</string>
+    <string name="subnet_split_count_label">Number of subnets</string>
+    <string name="subnet_split_count_placeholder">e.g. 4</string>
+    <string name="subnet_split_button">Split</string>
+    <plurals name="subnet_split_summary">
+        <item quantity="one">%1$s subnet of /%2$d</item>
+        <item quantity="other">%1$s subnets of /%2$d</item>
+    </plurals>
+    <string name="subnet_split_rounded">You asked for %1$s. Equal subnets come in powers of two, so the split uses %2$s.</string>
+    <string name="subnet_split_truncated">Showing the first %1$d of %2$s subnets.</string>
+    <string name="tooltip_network_address">The network address is the first address in a subnet, with all host bits set to 0. It identifies the subnet itself and cannot be assigned to any device. Example: in 192.168.1.0/24 the network address is 192.168.1.0.</string>
+    <string name="tooltip_broadcast">The broadcast address is the last address in a subnet, with all host bits set to 1. Packets sent here are delivered to every device in the subnet. Example: in 192.168.1.0/24 the broadcast is 192.168.1.255.</string>
+    <string name="tooltip_first_host">The first usable IP address, one above the network address. This is the lowest address you can assign to a device. For /31 and /32 no address is reserved, so it is the network address itself.</string>
+    <string name="tooltip_last_host">The last usable IP address, one below the broadcast address. This is the highest address you can assign to a device. For /31 and /32 no address is reserved, so it is the broadcast address itself.</string>
+    <string name="tooltip_wildcard">The wildcard mask is the bitwise inverse of the subnet mask. Bits set to 1 are "don\'t care" bits. Used in ACLs and OSPF configurations.</string>
+    <string name="tooltip_ip_class">A legacy classification of IPv4 ranges before CIDR replaced it. Class A covers 0–127, B covers 128–191, C covers 192–223. Class D is multicast, E is reserved.</string>
+    <string name="tooltip_scope">Which special-purpose block the whole subnet sits in. RFC 1918 private addresses are not routed on the internet. Shared CGNAT space (100.64.0.0/10) is used by carriers. A subnet that spans several blocks, such as 0.0.0.0/0, is labelled mixed.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_screen_title">Settings</string>
+    <string name="settings_screen_subtitle">Customise theme and tool defaults</string>
+    <string name="settings_entry_label">Settings</string>
+    <string name="settings_entry_subtitle">Theme, defaults and data management</string>
+
+    <!-- Settings – Theme -->
+    <string name="settings_theme_section">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_black">Black</string>
+
+    <!-- Settings – Defaults -->
+    <string name="settings_defaults_section">Tool defaults</string>
+    <string name="settings_ping_count_label">Default ping count: %1$d</string>
+    <string name="settings_ping_count_usage">Used by Ping.</string>
+    <string name="settings_timeout_label">Default timeout: %1$d ms</string>
+    <string name="settings_timeout_value">%1$d ms</string>
+    <string name="settings_timeout_usage">Used by Ping, Port Scanner and LAN Scanner.</string>
+    <string name="settings_concurrency_label">Default concurrency: %1$d</string>
+    <string name="settings_concurrency_usage">Used by Port Scanner and LAN Scanner.</string>
+    <string name="settings_wifi_refresh_interval_label">Wi-Fi auto-refresh interval</string>
+
+    <!-- Settings – Data -->
+    <string name="settings_data_section">Data</string>
+    <string name="settings_clear_recents_label">Clear recent hosts</string>
+    <string name="settings_clear_recents_subtitle">Remove all saved recent host entries from every tool.</string>
+    <string name="settings_clear_recents_button">Clear all recent hosts</string>
+    <string name="settings_clear_recents_confirm_title">Clear recent hosts?</string>
+    <string name="settings_clear_recents_confirm_message">This will permanently remove all saved recent host entries. This action cannot be undone.</string>
+    <string name="settings_clear_recents_confirm_button">Clear</string>
+    <string name="settings_clear_recents_done">Recent hosts cleared.</string>
+
+    <!-- Settings – About -->
+    <string name="settings_about_section">About</string>
+    <string name="settings_version_label">Version</string>
+    <string name="settings_privacy_policy_label">Privacy policy</string>
+    <string name="settings_privacy_policy_link_text">digiinn360.com/netlab360/privacy</string>
+    <string name="settings_privacy_policy_link" translatable="false">https://digiinn360.com/netlab360/privacy</string>
+
+    <!-- Settings – Data Source Attributions -->
+    <string name="settings_attributions_section">Data source attributions</string>
+    <string name="settings_attribution_speedtest_title">Speed Test: Cloudflare</string>
+    <string name="settings_attribution_speedtest_body">Speed Test contacts Cloudflare\'s public speed test service at speed.cloudflare.com to measure latency, download, and upload performance. It sends and receives synthetic measurement traffic only; it does not upload your hostnames, IP addresses, DNS results, Wi-Fi details, scan results, files, or other personal content. NetLab 360 is an independent app and is not affiliated with, sponsored by, or endorsed by Cloudflare, Inc. Cloudflare and the Cloudflare logo are trademarks of Cloudflare, Inc.</string>
+    <string name="settings_attribution_speedtest_url" translatable="false">https://speed.cloudflare.com</string>
+    <string name="settings_attribution_ipify_title">Public IP lookup: ipify</string>
+    <string name="settings_attribution_ipify_body">Network Info asks ipify for your public IPv4 and IPv6 addresses. Each request shows your public IP address to ipify.</string>
+    <string name="settings_attribution_ipify_ipv4_url" translatable="false">https://api4.ipify.org</string>
+    <string name="settings_attribution_ipify_ipv6_url" translatable="false">https://api6.ipify.org</string>
+    <string name="settings_attribution_geoip_title">IP geolocation providers</string>
+    <string name="settings_attribution_geoip_body">Traceroute and Network Info send public IP addresses to these providers to look up approximate country, city, ISP, and ASN. The app tries them in order until one responds.</string>
+    <string name="settings_attribution_ipinfo_url" translatable="false">https://ipinfo.io</string>
+    <string name="settings_attribution_ipwho_url" translatable="false">https://ipwho.is</string>
+    <string name="settings_attribution_ipapi_url" translatable="false">https://ipapi.co</string>
+    <string name="settings_attribution_whois_title">WHOIS and RDAP servers</string>
+    <string name="settings_attribution_whois_body">WHOIS Lookup sends the domain or IP address you enter to public RDAP or WHOIS servers that hold its record. The app downloads the IANA RDAP bootstrap list to choose a server.</string>
+    <string name="settings_attribution_rdap_url" translatable="false">https://rdap.org</string>
+    <string name="settings_attribution_whois_iana_url" translatable="false">https://whois.iana.org</string>
+    <string name="settings_attribution_whois_arin_url" translatable="false">https://whois.arin.net</string>
+
+    <!-- Settings – Open Source Licenses -->
+    <string name="settings_licenses_section">Open source licenses</string>
+    <string name="settings_licenses_subtitle">Third-party libraries used in this app</string>
+
+    <!-- Generic dialogs -->
+    <string name="cancel">Cancel</string>
+
+    <!-- Recent hosts (shared across all tools) -->
+    <string name="recent_hosts_label">Recent</string>
+    <string name="action_clear_recents">Clear recent hosts</string>
+    <string name="action_remove_recent">Remove from recents</string>
+
+    <!-- Share action -->
+    <string name="action_share">Share results</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share_short">Share</string>
+
+    <!-- Share subjects per tool -->
+    <string name="share_subject_ping">Ping – %1$s</string>
+    <string name="share_file_unavailable">Unable to share this file.</string>
+    <string name="share_subject_traceroute">Traceroute: %1$s</string>
+    <string name="share_subject_ports">Port scan – %1$s</string>
+    <string name="share_subject_tls">TLS: %1$s:%2$d</string>
+    <string name="share_subject_whois">WHOIS: %1$s</string>
+    <string name="share_subject_lan">LAN scan – %1$s</string>
+    <string name="share_subject_http">HTTP: %1$s</string>
+    <string name="share_subject_dns">DNS %1$s – %2$s</string>
+    <string name="share_subject_speedtest">Speed Test – %1$s</string>
+    <string name="share_subject_wol">Wake-on-LAN – %1$s</string>
+
+    <!-- mDNS Screen -->
+    <string name="mdns_screen_title">mDNS Browser</string>
+    <string name="mdns_search_label">Search services</string>
+    <string name="mdns_screen_subtitle">Discover services on your local network via multicast DNS</string>
+    <string name="mdns_stat_found">found</string>
+    <string name="mdns_stat_elapsed">elapsed</string>
+    <string name="mdns_idle_hint">Tap Scan Network to find services</string>
+    <string name="mdns_idle_body">Finds printers, Chromecasts, AirPlay, HomeKit, and more</string>
+    <string name="mdns_scanning_hint">Listening for mDNS announcements…</string>
+    <string name="mdns_error_title">Discovery failed</string>
+    <string name="mdns_error_dismiss">Dismiss</string>
+    <string name="mdns_error_general">Discovery stopped unexpectedly. Try again.</string>
+    <string name="mdns_error_permission">Local network permission was denied, so devices cannot be discovered. Grant access, then scan again.</string>
+    <string name="mdns_error_no_local_network">mDNS needs a Wi-Fi or Ethernet network. Your VPN or mobile data cannot discover local devices.</string>
+    <string name="mdns_error_network_failed">Local network traffic stopped. A VPN or a network change can block local discovery. Reconnect to Wi-Fi or Ethernet, then scan again.</string>
+    <string name="mdns_interrupted_notice">The network changed during the scan. Showing the services found before it changed.</string>
+    <string name="mdns_network_changed_notice">The network changed, so the services found on the old network were cleared. Scan again to list services on this network.</string>
+    <string name="mdns_scan_button">Scan Network</string>
+    <string name="mdns_stop_button">Stop</string>
+    <string name="mdns_canceling_button">Canceling…</string>
+    <string name="mdns_canceling_hint">Stopping discovery…</string>
+    <string name="mdns_canceled_title">Discovery canceled</string>
+    <string name="mdns_canceled_empty_body">No services were found before discovery stopped.</string>
+    <string name="mdns_canceled_partial">Discovery canceled. Showing services found so far.</string>
+    <string name="mdns_partial_results_status">Some devices reported more than we show (%1$s).</string>
+    <string name="mdns_partial_results_notice">%1$s %2$s</string>
+    <string name="mdns_showing_so_far">Showing the services found so far.</string>
+    <string name="mdns_showing_all">Showing all services found.</string>
+    <string name="mdns_limit_service_types">first %1$d service types</string>
+    <string name="mdns_limit_services">first %1$d services</string>
+    <string name="mdns_limit_addresses">first %1$d addresses per service</string>
+    <string name="mdns_limit_txt">first %1$d bytes of TXT data per service</string>
+    <string name="mdns_limit_queries">first %1$d queries</string>
+    <string name="mdns_limit_records">first %1$d records per packet</string>
+    <string name="mdns_no_match_title">No services match \"%1$s\"</string>
+    <string name="mdns_no_match_clear">Clear search</string>
+    <string name="mdns_clear_button">Clear</string>
+    <string name="mdns_empty_title">No services found</string>
+    <string name="mdns_empty_body">No mDNS services responded. Ensure devices are on the same network and try again.</string>
+    <string name="mdns_txt_records_label">TXT Records</string>
+    <string name="mdns_ping_hostname">Ping hostname</string>
+    <string name="mdns_ping_hostname_description">Ping hostname %1$s</string>
+    <string name="mdns_http_probe">Open in HTTP Probe</string>
+    <string name="mdns_http_probe_description">Open %1$s in HTTP Probe</string>
+    <string name="httprobe_source_mdns">Prefilled from mDNS Browser</string>
+    <string name="httprobe_source_lan">Prefilled from LAN Scanner</string>
+    <string name="httprobe_cleartext_warning">Plain HTTP is not encrypted. The request and the response can be read or changed by anyone on the network path. Use it for local devices you trust.</string>
+    <string name="httprobe_invalid_handoff">The supplied destination could not be verified. Enter a valid HTTP URL to continue.</string>
+    <string name="mdns_ping_address">Ping %1$s</string>
+    <string name="mdns_error_retry">Retry</string>
+    <string name="mdns_elapsed_value">%1$d s</string>
+    <plurals name="mdns_services_count">
+        <item quantity="one">%1$d service</item>
+        <item quantity="other">%1$d services</item>
+    </plurals>
+    <plurals name="mdns_services_of_total">
+        <item quantity="one">%1$d of %2$d service</item>
+        <item quantity="other">%1$d of %2$d services</item>
+    </plurals>
+    <string name="mdns_group_label">Group:</string>
+    <string name="mdns_group_by_type">By type</string>
+    <string name="mdns_group_by_device">By device</string>
+    <string name="mdns_group_expand">Expand %1$s</string>
+    <string name="mdns_group_collapse">Collapse %1$s</string>
+    <string name="mdns_txt_show_all">Show all %1$d</string>
+    <string name="mdns_txt_show_less">Show less</string>
+    <string name="mdns_type_http">Web server</string>
+    <string name="mdns_type_https">Secure web server</string>
+    <string name="mdns_type_ssh">SSH server</string>
+    <string name="mdns_type_printer">Printer</string>
+    <string name="mdns_type_cast">Chromecast</string>
+    <string name="mdns_type_airplay">AirPlay</string>
+    <string name="mdns_type_smb">File sharing</string>
+    <string name="mdns_type_workstation">Workstation</string>
+    <string name="mdns_type_generic">Network service</string>
+    <string name="mdns_share_count">mDNS services: %1$d</string>
+    <string name="mdns_share_filter">Filter: %1$s</string>
+    <string name="mdns_share_stopping">Discovery stopping; partial results.</string>
+    <string name="mdns_share_in_progress">Discovery in progress; partial results.</string>
+    <string name="mdns_share_canceled">Discovery canceled; partial results.</string>
+    <string name="mdns_share_complete">Discovery window complete.</string>
+    <string name="mdns_share_addresses">Addresses: %1$s</string>
+    <string name="mdns_share_txt">TXT %1$s=%2$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_dont_show_again">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_page_position">Page %1$d of %2$d</string>
+
+    <!-- Onboarding – Page 1: Welcome -->
+    <string name="onboarding_page1_title">Welcome to NetLab 360</string>
+    <string name="onboarding_page1_body">Diagnose, secure, and understand your network from one app. There are no accounts and no ads. Data leaves this device only when a tool contacts the target you entered or a lookup service it needs, such as a DNS or WHOIS query.</string>
+
+    <!-- Onboarding – Page 2: What you can do (framed by use case, not tool name) -->
+    <string name="onboarding_page2_title">Find the right tool for the job</string>
+
+    <!-- Onboarding – Page 3: How the app is organized -->
+    <string name="onboarding_page3_title">Your tools, your way</string>
+    <plurals name="onboarding_page3_body">
+        <item quantity="one">The Home tab lists every tool. The navigation bar keeps %1$d pinned tool one tap away. Tap More to see the rest, and pin or unpin tools whenever your needs change.</item>
+        <item quantity="other">The Home tab lists every tool. The navigation bar keeps your %1$d favorites one tap away. Tap More to see the rest, and pin or unpin tools whenever your needs change.</item>
+    </plurals>
+
+    <!-- Onboarding – Page 4: Permissions & privacy -->
+    <string name="onboarding_page4_title">A couple of permissions, explained upfront</string>
+    <string name="onboarding_page4_permission1">Wi-Fi Scanner asks for Location because Android requires it to scan for Wi-Fi networks. Location is never recorded or sent anywhere.</string>
+    <string name="onboarding_page4_permission2">On Android 13 and newer it also asks for Nearby Wi-Fi Devices. Android requires both permissions for a live Wi-Fi scan, and Location Services must be switched on.</string>
+    <string name="onboarding_page4_privacy">There are no analytics and no accounts. Diagnostic results stay on this device. Tools contact only the target you enter and the lookup services listed under Data source attributions in Settings.</string>
+
+    <!-- Settings – Guide section -->
+    <string name="settings_guide_section">Guide</string>
+    <string name="settings_reset_onboarding_label">Welcome guide</string>
+    <string name="settings_reset_onboarding_subtitle">Show the welcome guide again.</string>
+    <string name="settings_reset_onboarding_button">Reset welcome guide</string>
+    <string name="settings_reset_onboarding_confirm_title">Reset welcome guide?</string>
+    <string name="settings_reset_onboarding_confirm_message">The welcome guide opens straight away.</string>
+    <string name="settings_reset_onboarding_confirm_button">Reset</string>
+
+    <!-- Help button content description -->
+    <string name="action_help">Help</string>
+    <string name="a11y_loading">Loading</string>
+    <string name="a11y_scanning">Scanning in progress</string>
+
+    <!-- Ping help -->
+    <string name="help_ping_title">Ping</string>
+    <string name="help_ping_concept_heading">What is a "ping"?</string>
+    <string name="help_ping_concept_body">Every device on a network can be asked "are you there?" using a tiny message called an ICMP Echo Request (informally, a "ping"). The target replies immediately if it\'s reachable. The time between sending the request and receiving the reply is the round-trip time (RTT), which tells you both whether a host is alive and how far away it is, network-wise.</string>
+    <string name="help_ping_what_heading">What it does</string>
+    <string name="help_ping_what_body">Checks whether a host is reachable and measures round-trip time (RTT). The app resolves a hostname once, tries ICMP echo, and falls back to Android reachability when the ICMP socket is unavailable.</string>
+    <string name="help_ping_params_heading">Key parameters</string>
+    <string name="help_ping_results_heading">Reading the results</string>
+    <string-array name="help_ping_params_bullets">
+        <item>Count: number of ping packets to send, from 1 to 100.</item>
+        <item>Timeout: how long to wait for each reply before marking it lost.</item>
+        <item>Advanced: choose payload size (0 to 1,472 bytes), TTL (1 to 255), and interval (100 to 10,000 ms).</item>
+        <item>Continuous: pings indefinitely until you stop it manually.</item>
+    </string-array>
+    <string-array name="help_ping_results_bullets">
+        <item>Min, Avg, Max: the fastest, typical, and slowest round-trip times seen.</item>
+        <item>Jitter: the average change in RTT between consecutive replies, in ms. High jitter means an unstable connection, even if the average looks fine.</item>
+        <item>Packet loss: the percentage of pings that got no reply. Anything above 0% suggests congestion or a firewall dropping packets.</item>
+        <item>Unreachable: the network explicitly rejected the probe before the timeout. This is different from a silent timeout.</item>
+    </string-array>
+
+    <!-- Traceroute help -->
+    <string name="help_traceroute_title">Traceroute</string>
+    <string name="help_traceroute_concept_heading">What is a traceroute?</string>
+    <string name="help_traceroute_concept_body">Every packet carries a small "hop counter" (TTL, or Time To Live) that starts at a number and drops by 1 at every router it passes through. When a router sees the counter hit 0, it discards the packet and sends back a "time exceeded" message, revealing itself. Traceroute exploits this: it sends packets with the counter set to 1, then 2, then 3 and so on, so each router along the path replies in turn, mapping the route your data takes, hop by hop.</string>
+    <string name="help_traceroute_what_heading">What it does</string>
+    <string name="help_traceroute_what_body">Discovers the path packets take from your device to a destination by incrementing the IP TTL and recording each router that responds.</string>
+    <string name="help_traceroute_params_heading">Key parameters</string>
+    <string name="help_traceroute_results_heading">Reading the results</string>
+    <string-array name="help_traceroute_params_bullets">
+        <item>Max hops: the highest hop count to try before giving up.</item>
+        <item>Probe protocol: ICMP is more likely to get a reply; UDP mimics the traditional traceroute tool.</item>
+        <item>Probes per hop: how many probes to send at each hop count, 3 by default. With 2 or more, each hop shows whether its replies were steady.</item>
+        <item>Timeout per hop: how long to wait for each reply, in steps of 0.5 s.</item>
+        <item>Packet size: picked from common sizes between 28 and 1472 bytes, 56 by default. MTU discovery picks the size for you.</item>
+    </string-array>
+    <string-array name="help_traceroute_results_bullets">
+        <item>Each row is one hop count, from 1 to the destination. Rows appear as replies arrive, and stay in hop order.</item>
+        <item>\'* * *\' means that hop sent no reply. Many routers are set to ignore these probes, so this is not necessarily a problem. Runs of silent hops are shown as one row.</item>
+        <item>The summary counts the hops that replied out of the hops probed, and says where replies stopped if the destination did not answer.</item>
+        <item>Route geography: for hops with a public address, the country, network and approximate distance. Locations come from GeoIP data and can be wrong.</item>
+        <item>Map: draws the route between located hops on an offline world map, and grows while the trace runs. It starts at the first located hop, because your own location is not known.</item>
+        <item>Each hop\'s RTT is the median of its answered probes, in the hop list and on the map. The hop details also give the minimum, average and maximum.</item>
+        <item>Arc colour is the median RTT of the hop it arrives at, the same colours as the hop list. A thicker arc covered more distance per ms of added RTT.</item>
+        <item>Line patterns: solid means every probe answered with low jitter; dotted means lost probes or high jitter; dash and dot means stability was not measured, because one probe was sent or the trace was stopped first; grey dashes mean the hops in between are unknown, or an end of the line is a disputed location, with no distance, latency or speed shown.</item>
+        <item>A hollow marker is a hop whose GeoIP location the measured RTT rules out, often an anycast address. Grey dashes join it to the hops before and after it, in hop order only, and it is left out of distances and speeds.</item>
+        <item>Tap a marker, its label or a line for its details, shown under the map. Tap it again to clear them. Markers too close to label separately share one label, which splits again as you zoom in.</item>
+    </string-array>
+
+    <!-- Port Scanner help -->
+    <string name="help_portscan_title">Port Scanner</string>
+    <string name="help_portscan_concept_heading">What is a "port"?</string>
+    <string name="help_portscan_concept_body">An IP address gets your data to the right device, the way a street address gets mail to the right building. A port number then gets it to the right service on that device, the way an apartment number identifies a unit inside the building. A web server usually listens on port 80 or 443, a mail server on 25, and so on; scanning a range of ports tells you which of these "apartments" have someone answering.</string>
+    <string name="help_portscan_what_heading">What it does</string>
+    <string name="help_portscan_what_body">Attempts TCP connections to a range of ports on a host to determine which are open, closed, or filtered. Useful for auditing what services are exposed.</string>
+    <string name="help_portscan_params_heading">Key parameters</string>
+    <string name="help_portscan_results_heading">Reading the results</string>
+    <string-array name="help_portscan_params_bullets">
+        <item>Port range: use a preset (Common services, Well-known (1 to 1024), Web services, Databases, Mail services, Remote access) or Custom range, up to 10,000 ports.</item>
+        <item>Timeout: how long to wait for each port before giving up.</item>
+        <item>Concurrency: how many ports to check at the same time. Scan stays disabled when its worst case would exceed 15 minutes.</item>
+    </string-array>
+    <string-array name="help_portscan_results_bullets">
+        <item>Open: something answered; a service is listening on that port.</item>
+        <item>Closed: the port actively refused the connection; nothing is listening there.</item>
+        <item>Filtered: no response at all within the timeout, typically because a firewall is silently blocking it.</item>
+        <item>Banners: when available, the service\'s own self-identification text (e.g. server name/version).</item>
+    </string-array>
+
+    <!-- LAN Scanner help -->
+    <string name="help_lan_title">LAN Scanner</string>
+    <string name="help_lan_concept_heading">What is a subnet sweep?</string>
+    <string name="help_lan_concept_body">Devices on your home or office network share a private range of addresses, like 192.168.1.1 through 192.168.1.254. That range is written in CIDR notation as 192.168.1.0/24, where the "/24" says how many addresses are included. The scanner confirms endpoints that answer ICMP, complete a TCP connection, or return a validated local protocol reply. Failed probes remain inconclusive diagnostics.</string>
+    <string name="help_lan_what_heading">What it does</string>
+    <string name="help_lan_what_body">Checks every address in a subnet with ICMP and TCP, then uses correlated NetBIOS or mDNS replies as additional presence evidence. Confirmed devices are enriched with hostnames, open ports, and a best-effort ARP MAC/vendor lookup. Refusals, timeouts, and unreachable routes can be viewed separately without affecting the confirmed count.</string>
+    <string name="help_lan_params_heading">Key parameters</string>
+    <string name="help_lan_results_heading">Reading the results</string>
+    <string-array name="help_lan_params_bullets">
+        <item>Subnet (CIDR): for example 192.168.1.0/24. Tap the location icon in the field to fill in this device\'s subnet.</item>
+        <item>Timeout: how long each ping waits for a reply. Every address gets a second ping after the other checks, so a device that is slow to wake still has a chance to answer. TCP checks wait at most 400 ms per port, NetBIOS and mDNS at most 300 ms.</item>
+        <item>Concurrency: how many addresses are checked at the same time. A scan must finish within 10 minutes, so a saved value too low for the detected subnet is raised and the field says so.</item>
+    </string-array>
+    <string-array name="help_lan_results_bullets">
+        <item>Expand a device to see what found it: a ping reply, an open TCP port, or a NetBIOS or mDNS reply.</item>
+        <item>Latency is one ping reply measured during the scan. A single reply can be faster or slower than a later run of Ping: a Wi-Fi device that sleeps to save power answers at very different speeds, and many devices are probed at once.</item>
+        <item>Tap the uncertain probes count in the summary to see addresses that gave no proof of a device. They are not in the device list, the map, or the shared text.</item>
+        <item>MAC addresses may be unavailable on Android 10 and later because apps cannot read the ARP cache.</item>
+        <item>The gateway comes from the active network\'s default route, and this device is labelled on its own row. Tap a device for details or Scan ports.</item>
+    </string-array>
+
+    <!-- DNS help -->
+    <string name="help_dns_title">DNS Lookup</string>
+    <string name="help_dns_concept_heading">What is DNS?</string>
+    <string name="help_dns_concept_body">Every website has a numeric address (like 142.250.80.14) that computers use to find it, but people use names instead (like google.com). DNS is the internet\'s phone book: it translates the name you type into the number your device actually connects to. A record type just tells the phone book which kind of information you want back - an address, a mail server, ownership proof, and so on.</string>
+    <string name="help_dns_what_heading">What it does</string>
+    <string name="help_dns_what_body">Queries a DNS server for records associated with a domain or IP address. Supports A, AAAA, MX, TXT, CNAME, NS, SOA, PTR, SRV, and more.</string>
+    <string name="help_dns_params_heading">Key parameters</string>
+    <string name="help_dns_results_heading">Reading the results</string>
+    <string name="help_dns_record_types_heading">Record types</string>
+    <string-array name="help_dns_params_bullets">
+        <item>Domain: the hostname or IP to query.</item>
+        <item>Record type: A/AAAA return the IP address; MX returns the mail server that handles email for the domain; TXT holds arbitrary text, often used to prove domain ownership; CNAME is an alias pointing to another name; NS lists the servers authoritative for the domain; SOA holds zone administration info; PTR reverse-resolves an IP back to a hostname; SRV points to the host/port for a specific service.</item>
+        <item>DNS server: choose System, Google, Cloudflare, OpenDNS, Quad9, or enter a custom resolver IP.</item>
+    </string-array>
+    <string-array name="help_dns_results_bullets">
+        <item>TTL is the time, in seconds, minutes or hours, that other resolvers and browsers may cache this answer before asking again.</item>
+        <item>Raw DNS response is an expandable card that shows the full DNS wire-format response.</item>
+        <item>RCODE, flags, Authority, Additional, and the actual server used explain negative answers and resolver behaviour.</item>
+        <item>Private DNS is reported when Android exposes it; System DNS is never silently replaced by another resolver.</item>
+        <item>Use PTR lookups to reverse-resolve an IP address to a hostname.</item>
+    </string-array>
+    <string-array name="help_dns_record_types_bullets">
+        <item>A: maps a hostname to an IPv4 address (32-bit).</item>
+        <item>AAAA: maps a hostname to an IPv6 address (128-bit).</item>
+        <item>MX: mail servers that accept email for the domain, with a priority value where lower is preferred.</item>
+        <item>TXT: arbitrary text, used for SPF, DKIM, DMARC and domain verification.</item>
+        <item>CNAME: an alias from one hostname to another; resolvers follow it to an A or AAAA record.</item>
+        <item>NS: the authoritative name servers for a DNS zone.</item>
+        <item>SOA: zone administration data, including the primary name server, contact, serial number and timers.</item>
+        <item>PTR: maps an IP address back to a hostname for reverse lookups.</item>
+        <item>SRV: the host and port for a service, with priority and weight.</item>
+        <item>CAA: which certificate authorities may issue certificates for the domain.</item>
+    </string-array>
+
+    <!-- Wi-Fi Scanner help -->
+    <string name="help_wifi_title">Wi-Fi Scanner</string>
+    <string name="help_wifi_concept_heading">What is a Wi-Fi channel?</string>
+    <string name="help_wifi_concept_body">Wi-Fi radios talk over slices of radio frequency called channels, similar to how radio stations each get their own frequency so they don\'t talk over each other. Every network you see is a named group (SSID) that can be broadcast by one or more physical radios, each with its own hardware address (BSSID). A mesh system or dual-band router shows up as one SSID but several BSSIDs. 2.4 GHz channels travel further through walls but there are only 3 that don\'t overlap, so they get crowded; 5 GHz and 6 GHz have far more non-overlapping channels and are faster, at the cost of shorter range.</string>
+    <string name="help_wifi_what_heading">What it does</string>
+    <string name="help_wifi_what_body">Triggers a platform Wi-Fi scan, groups nearby access points by network (SSID), and displays channel utilisation on a spectrum chart. Location Services and the Android Wi-Fi scan permissions are required; your location is not recorded or sent.</string>
+    <string name="help_wifi_params_heading">Key parameters</string>
+    <string name="help_wifi_results_heading">Reading the results</string>
+    <string-array name="help_wifi_params_bullets">
+        <item>Scan: request a fresh platform scan.</item>
+        <item>Auto-refresh: choose Off, 15, 30, or 60 seconds.</item>
+        <item>If Android throttles a request, the screen shows the cached result age.</item>
+        <item>Location Services must be enabled for Android to return scan results.</item>
+        <item>Band filter: show only the networks on one detected band (2.4 GHz, 5 GHz or 6 GHz). A band gets a tab once it is seen. The band tabs and Show spectrum sit under the search box.</item>
+        <item>Sort: order by signal strength, channel, or SSID.</item>
+    </string-array>
+    <string-array name="help_wifi_results_bullets">
+        <item>Show spectrum opens a chart of AP signal curves by frequency for one band. Its label names the band plotted and how many access points it plots. On the All tab, chips under the label choose which band to plot.</item>
+        <item>Overlapping curves mean channel congestion: multiple networks competing for the same slice of spectrum.</item>
+        <item>The Best Channel callout recommends the least-congested 2.4 GHz channel.</item>
+        <item>Each network row has a coloured bar. The same colour marks that network\'s curves on the spectrum chart.</item>
+        <item>Tap a network to expand per-BSSID details; tap an AP row for full connection detail.</item>
+    </string-array>
+
+    <!-- Topology help -->
+    <string name="help_topology_title">Network Topology</string>
+    <string name="help_topology_concept_heading">What is network topology discovery?</string>
+    <string name="help_topology_concept_body">Switches and routers understand SNMP (Simple Network Management Protocol), a standard way for network gear to report its status and configuration, like each device having its own public status page a tool can read. This app asks the seed device "who are you connected to?" and shows its reported links. Neighbor queries are off by default. If you enable them, the app also queries advertised LLDP/CDP IP addresses using the same SNMP profile, extending the map hop by hop.</string>
+    <string name="help_topology_what_heading">What it does</string>
+    <string name="help_topology_what_body">Uses SNMP to query a seed switch or router and display its reported neighbor links in an interactive topology graph. Neighbor queries require you to enable the option before the app uses the same SNMP profile on advertised LLDP/CDP IP addresses.</string>
+    <string name="help_topology_params_heading">Key parameters</string>
+    <string name="help_topology_results_heading">Reading the results</string>
+    <string-array name="help_topology_params_bullets">
+        <item>Target IP: the IP of the first device to query, the starting point for the map.</item>
+        <item>SNMP version: v1, v2c, or v3; v3 adds authentication and encryption the older versions lack.</item>
+        <item>Community string: a shared password required for v1/v2c (default is \'public\', a notoriously insecure default many devices still ship with). Change it if you can.</item>
+        <item>SNMP v3 privacy requires authentication first; auth and privacy passwords are kept in memory for the scan and are never logged.</item>
+        <item>Max hops: how many device-to-device introductions to follow when neighbor queries are enabled.</item>
+        <item>Query advertised LLDP/CDP neighbors: off by default. Turn it on to use the configured SNMP profile to query advertised IP addresses. Leave it off to show reported links without querying their devices.</item>
+    </string-array>
+    <string-array name="help_topology_results_bullets">
+        <item>Filled nodes are queried devices. Outlined circles are reported neighbors that were not queried. A dashed ring marks a device whose SNMP did not respond. Lines are SNMP-reported links.</item>
+        <item>Pinch to zoom, drag to pan around the graph, and use the fit button to reset the view.</item>
+        <item>Tap a node to view its system information, interfaces, VLANs, and neighbours.</item>
+        <item>Useful for mapping an office network, spotting unexpected devices, or documenting infrastructure before troubleshooting a connectivity issue.</item>
+    </string-array>
+
+    <!-- TLS Inspector help -->
+    <string name="help_tls_title">TLS Inspector</string>
+    <string name="help_tls_concept_heading">What is TLS, and why does the certificate chain matter?</string>
+    <string name="help_tls_concept_body">TLS (the "S" in HTTPS) scrambles traffic between your device and a server so anyone else on the network can\'t read it. But encryption alone doesn\'t prove who you\'re talking to: that\'s what certificates are for: a certificate is like an ID card proving "this server really is example.com," signed by a trusted authority. The chain (leaf → intermediate → root) is the paper trail of who vouched for whom, ending at a small set of root authorities your device already trusts by default.</string>
+    <string name="help_tls_what_heading">What it does</string>
+    <string name="help_tls_what_body">Opens a TLS connection to a host and retrieves the full certificate chain, including expired, self-signed, or untrusted certificates that a browser would normally hide.</string>
+    <string name="help_tls_params_heading">Key parameters</string>
+    <string name="help_tls_results_heading">Reading the results</string>
+    <string-array name="help_tls_params_bullets">
+        <item>Host: the domain name or IP to connect to.</item>
+        <item>Port: the TLS port (default 443 for HTTPS; 8443, 993, 465 are common alternatives).</item>
+        <item>Optional checks: probe older TLS versions or compare the leaf certificate with an expected SHA-256 pin.</item>
+    </string-array>
+    <string-array name="help_tls_results_bullets">
+        <item>The connection card shows trust, hostname match, TLS version, cipher suite, connect time, and handshake time. ALPN is shown when the server agrees an application protocol and Android reports it, which needs Android 10 or newer.</item>
+        <item>Each certificate presented by the server expands to show subject, issuer, validity dates, SANs, and the SHA-256 fingerprint.</item>
+        <item>Root marks a self-signed certificate. A root that another CA has cross-signed is labelled Intermediate, because that copy was issued by the other CA.</item>
+        <item>Findings include expired or not-yet-valid certificates, hostname mismatch, incomplete chains, weak keys or signatures, and self-signed certificates.</item>
+        <item>Share PEM exports the certificates in the presented chain.</item>
+    </string-array>
+
+    <!-- WHOIS help -->
+    <string name="help_whois_title">WHOIS Lookup</string>
+    <string name="help_whois_concept_heading">What is WHOIS?</string>
+    <string name="help_whois_concept_body">WHOIS is a public registry of who owns a domain name or block of IP addresses and since when - like checking a property deed. Every domain and IP range has an owner on record somewhere, and WHOIS servers let anyone look that record up.</string>
+    <string name="help_whois_what_heading">What it does</string>
+    <string name="help_whois_what_body">Looks up registration information for domains, IP addresses, and ASNs using RDAP or the classic WHOIS protocol. Auto tries RDAP first and falls back to WHOIS.</string>
+    <string name="help_whois_params_heading">What to enter</string>
+    <string name="help_whois_results_heading">Reading the results</string>
+    <string-array name="help_whois_params_bullets">
+        <item>Domain - e.g. example.com.</item>
+        <item>IP address - e.g. 8.8.8.8.</item>
+        <item>ASN - e.g. AS15169; an Autonomous System Number identifies a large network or organization (typically an ISP) that controls a block of addresses and announces routes for them - one level above individual IP ranges.</item>
+        <item>Protocol - Auto tries RDAP first and falls back to WHOIS; RDAP and WHOIS options use only the selected source.</item>
+        <item>Use the quick-fill chips to insert an example of each type.</item>
+    </string-array>
+    <string-array name="help_whois_results_bullets">
+        <item>For domains: registrar and registrant, registration/expiry dates, name servers, DNSSEC, and status codes.</item>
+        <item>For IPs and ASNs: network range, organization, and country where the registry provides them.</item>
+        <item>The Raw section shows the unprocessed RDAP JSON or WHOIS server response.</item>
+    </string-array>
+
+    <!-- HTTP Probe help -->
+    <string name="help_httprobe_title">HTTP Probe</string>
+    <string name="help_httprobe_concept_heading">What happens when you "visit" a URL?</string>
+    <string name="help_httprobe_concept_body">When you request a URL, your device opens a connection to a server and sends a small text message describing what you want - the method, headers, maybe a body. The server replies with a status code, its own headers, and the content. This tool lets you send that request directly and inspect the entire exchange, including security-related response headers browsers check automatically but rarely show you.</string>
+    <string name="help_httprobe_what_heading">What it does</string>
+    <string name="help_httprobe_what_body">Sends an HTTP or HTTPS request to a URL and displays status, headers, body, redirect chain, timing breakdown, and security checks. Plain HTTP is allowed but not encrypted, so a warning is shown. Copy the request as cURL or pretty-print a JSON response.</string>
+    <string name="help_httprobe_params_heading">Key parameters</string>
+    <string name="help_httprobe_results_heading">Reading the results</string>
+    <string name="help_httprobe_security_heading">Security header checks</string>
+    <string-array name="help_httprobe_params_bullets">
+        <item>URL - the full address including https://</item>
+        <item>Method - GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS.</item>
+        <item>Custom headers - add Authorization, Accept, Content-Type, etc.</item>
+        <item>Request body - text or JSON for POST, PUT, and PATCH.</item>
+        <item>Follow redirects - automatically follow 3xx responses and show each hop.</item>
+        <item>HTTPS-to-HTTP redirects are blocked. Before a cross-origin redirect resends a request body, the app asks you to approve that destination.</item>
+    </string-array>
+    <string-array name="help_httprobe_results_bullets">
+        <item>Overview - status code, DNS/connect/TLS/server-wait/transfer phases, total time to first byte, HTTP protocol, and final URL after redirects.</item>
+        <item>Headers - the request headers sent with the final request, and every response header.</item>
+        <item>Body - inspect, copy, and optionally pretty-print valid JSON; size and truncation are shown when applicable.</item>
+        <item>Copy as cURL exports the configured method, headers, body, URL, and redirect behavior as a shell-safe command.</item>
+        <item>Security - header, cookie-flag, and HTTPS downgrade checks; see below.</item>
+    </string-array>
+    <string-array name="help_httprobe_security_bullets">
+        <item>HSTS - forces browsers to always use the encrypted (https) version of this site.</item>
+        <item>CSP - restricts which scripts and resources a page may load, blocking many injection attacks.</item>
+        <item>X-Frame-Options - stops other sites from embedding this page in a hidden frame to trick users into clicking it (clickjacking).</item>
+        <item>X-Content-Type-Options - stops browsers from guessing a file\'s type in a way attackers can exploit.</item>
+        <item>Referrer-Policy - controls how much of the current URL leaks to sites you click through to.</item>
+        <item>Permissions-Policy - restricts which browser features (camera, mic, location) a page can use.</item>
+        <item>Cross-Origin-Opener-Policy - isolates this tab from being manipulated by a malicious page it opened or was opened by.</item>
+        <item>Cross-Origin-Embedder-Policy - requires cross-origin resources to explicitly opt in before this page can use them, closing another cross-tab attack path.</item>
+        <item>Server - whether the response reveals software/version info attackers could use to look up known vulnerabilities.</item>
+        <item>Set-Cookie - each response cookie is checked for Secure, HttpOnly, and SameSite attributes.</item>
+        <item>X-XSS-Protection - reports the legacy header as informational because modern browsers rely on CSP.</item>
+    </string-array>
+
+    <!-- Subnet Calculator help -->
+    <string name="help_subnet_title">Subnet Calculator</string>
+    <string name="help_subnet_concept_heading">What is a subnet?</string>
+    <string name="help_subnet_concept_body">An IP address has two parts: a network part shared by every device on that local network, and a host part unique to each device - like a street name shared by a block of houses and a house number unique to each one. The subnet mask (the "/24" in CIDR notation) says how many bits belong to each part, which determines how many devices fit and where one network\'s addresses end and the next begins. Splitting a large network into smaller subnets is how organizations keep traffic organized, secure, and easier to manage.</string>
+    <string name="help_subnet_what_heading">What it does</string>
+    <string name="help_subnet_what_body">Calculates network details from a CIDR notation or dot-decimal mask input, and can find the smallest subnet that covers a given IP range. Under the result you can check whether an address is inside the subnet, split it into equal subnets, copy the result, or share it as text.</string>
+    <string name="help_subnet_params_heading">Input modes</string>
+    <string name="help_subnet_results_heading">Reading the results</string>
+    <string-array name="help_subnet_params_bullets">
+        <item>CIDR/Mask mode - enter an address like 192.168.1.0/24 or 10.0.0.0/255.255.0.0.</item>
+        <item>IP Range mode - enter the smallest and largest IPs you need; the tool finds the tightest enclosing subnet.</item>
+    </string-array>
+    <string-array name="help_subnet_results_bullets">
+        <item>Network and broadcast addresses, first/last usable hosts, and usable host count.</item>
+        <item>Binary Breakdown - shows exactly which bits are network vs host bits.</item>
+        <item>Notation Equivalents - CIDR, dot-decimal, wildcard, hex, and binary representations.</item>
+        <item>Tap the \'i\' icons for field-level explanations.</item>
+    </string-array>
+
+    <!-- mDNS Browser help -->
+    <string name="help_mdns_title">mDNS Browser</string>
+    <string name="help_mdns_concept_heading">What is mDNS?</string>
+    <string name="help_mdns_concept_body">Regular DNS relies on a central server to look up names. mDNS (also called Bonjour or Zeroconf) skips that: devices on your local network announce themselves by shouting their name and services to a special multicast address that every listening device on the network receives at once, and everyone else just listens for those announcements. That\'s how a printer or speaker can be found automatically without you ever typing its address.</string>
+    <string name="help_mdns_what_heading">What it does</string>
+    <string name="help_mdns_what_body">Listens for multicast DNS (mDNS / Bonjour / Zeroconf) announcements on your local network to discover services like printers, media servers, smart home devices, and developer tools.</string>
+    <string name="help_mdns_params_heading">Key parameters</string>
+    <string name="help_mdns_results_heading">Reading the results</string>
+    <string-array name="help_mdns_params_bullets">
+        <item>Scan: runs an 8-second discovery window. Run it again to catch devices that announce infrequently; each scan adds to the list.</item>
+        <item>Stop: ends the current scan early.</item>
+        <item>Clear: removes every result from the list. It is available when no scan is running. Results are also cleared when the network changes.</item>
+    </string-array>
+    <string-array name="help_mdns_results_bullets">
+        <item>Group switches the list between By type, which groups services by service type such as _http._tcp or _airplay._tcp, and By device, which groups them by hostname, address, or instance name.</item>
+        <item>Tap a group to expand it and see individual service instances.</item>
+        <item>Each instance shows its hostname, IP address and port. Instances that advertise TXT record properties can be expanded to show them.</item>
+        <item>Copy and Share sit above the groups and export the list as it is currently filtered. They are hidden when the filter matches nothing.</item>
+        <item>Names are shown as the device advertised them. Some devices advertise only an identifier, which then appears as the name.</item>
+    </string-array>
+
+    <!-- Speed Test help -->
+    <string name="help_speedtest_title">Speed Test</string>
+    <string name="help_speedtest_concept_heading">Latency vs. bandwidth: what\'s actually being measured?</string>
+    <string name="help_speedtest_concept_body">Latency is how long it takes a single small message to get a reply. It matters for anything interactive, like gaming or video calls. Bandwidth (or throughput) is how much data can flow per second once a connection gets going. It matters for downloads and streaming quality. Most home internet plans are asymmetric, provisioned for much faster downloads than uploads, since most everyday usage is downloading or streaming rather than sending large amounts of data out.</string>
+    <string name="help_speedtest_what_heading">What it does</string>
+    <string name="help_speedtest_what_body">Measures your connection\'s latency, download speed, and upload speed by exchanging data with Cloudflare\'s speed test service (speed.cloudflare.com).</string>
+    <string name="help_speedtest_phases_heading">Test phases</string>
+    <string name="help_speedtest_phases_body">The test runs each phase in sequence automatically.</string>
+    <string name="help_speedtest_results_heading">Reading the results</string>
+    <string-array name="help_speedtest_phases_bullets">
+        <item>Latency: sends small requests to measure round-trip time and jitter.</item>
+        <item>Latency under load: round-trip time measured while the download and upload phases run.</item>
+        <item>Download: downloads progressively larger payloads and records throughput.</item>
+        <item>Upload: uploads data to measure upload speed.</item>
+    </string-array>
+    <string-array name="help_speedtest_results_bullets">
+        <item>Average speed: the sustained throughput across the full phase.</item>
+        <item>TCP connect: the time to open a TCP connection to the test server, measured once before the latency probes.</item>
+        <item>Peak speed: the highest burst observed.</item>
+        <item>The throughput chart shows speed over time - a flat line suggests a bandwidth cap, and a jagged line suggests network instability.</item>
+    </string-array>
+
+    <!-- Speed Test -->
+    <string name="speedtest_screen_title">Speed Test</string>
+    <string name="speedtest_screen_subtitle">Measure download, upload speed and latency</string>
+    <string name="speedtest_attribution_note">Test traffic is sent to and measured by Cloudflare\'s speed.cloudflare.com service. NetLab 360 is not affiliated with, sponsored by, or endorsed by Cloudflare, Inc.</string>
+
+    <string name="speedtest_idle_title">Ready to test your connection</string>
+    <string name="speedtest_download_streams_label">Download streams</string>
+    <string name="speedtest_upload_streams_label">Upload streams</string>
+    <string name="speedtest_server_info">Edge %1$s · %2$s</string>
+    <string name="speedtest_server_global_edge">Global edge</string>
+    <string name="speedtest_server_unknown_asn">ASN unavailable</string>
+    <string name="speedtest_connect_latency">TCP connect</string>
+    <string name="speedtest_idle_latency_header">Idle latency</string>
+    <string name="speedtest_loaded_latency_download">Latency under download load</string>
+    <string name="speedtest_loaded_latency_upload">Latency under upload load</string>
+    <string name="speedtest_start_button">Start Test</string>
+    <string name="speedtest_cancel_button">Cancel</string>
+    <string name="speedtest_retry">Run again</string>
+
+    <string name="speedtest_phase_latency">Latency</string>
+    <string name="speedtest_phase_download">Download</string>
+    <string name="speedtest_phase_upload">Upload</string>
+
+    <string name="speedtest_running_latency">Measuring latency…</string>
+    <string name="speedtest_running_download">Testing download speed…</string>
+    <string name="speedtest_running_upload">Testing upload speed…</string>
+    <string name="speedtest_error_title">Speed test failed</string>
+    <string name="speedtest_error_phase">Failed during %1$s</string>
+    <string name="speedtest_error_reason_timeout">The connection stopped responding before the test finished. Try again, or move closer to your router.</string>
+    <string name="speedtest_error_reason_generic">A network error interrupted the test. Check your connection and try again.</string>
+    <string name="speedtest_canceled">Test canceled</string>
+    <string name="speedtest_partial_heading">Results so far</string>
+
+    <string name="speedtest_mbps_suffix">Mbps</string>
+    <string name="speedtest_gauge_scale">Scale: 0 to %1$d Mbps</string>
+    <string name="speedtest_ms_suffix">ms</string>
+
+    <string name="speedtest_latency_min">Min</string>
+    <string name="speedtest_latency_avg">Avg</string>
+    <string name="speedtest_latency_max">Max</string>
+    <string name="speedtest_latency_jitter">Jitter</string>
+
+    <string name="speedtest_download_header">Download</string>
+    <string name="speedtest_upload_header">Upload</string>
+    <string name="speedtest_avg_speed">Avg</string>
+    <string name="speedtest_peak_speed">Peak</string>
+    <string name="speedtest_data_transferred">Data transferred</string>
+    <string name="speedtest_chart_title">Throughput over time</string>
+    <string name="speedtest_results_header">Results</string>
+
+    <!-- Input validation -->
+    <string name="error_invalid_host">Hostname or IP cannot contain spaces</string>
+    <string name="error_host_blank">Enter a hostname or IP address</string>
+    <string name="error_host_ipv4_invalid">An IPv4 address needs four numbers from 0 to 255</string>
+    <string name="error_host_ipv6_invalid">That IPv6 address is not valid</string>
+    <string name="error_host_empty_label">A hostname cannot have an empty part between two dots</string>
+    <string name="error_host_invalid_label">Each part of a hostname must be 1 to 63 characters and cannot start or end with a hyphen</string>
+    <string name="error_host_invalid_characters">Hostnames can only contain letters, digits, hyphens and dots</string>
+    <string name="error_host_too_long">A hostname can be at most 253 characters long</string>
+    <string name="error_host_invalid">Enter a valid hostname or IP address</string>
+    <string name="error_host_url">Enter a hostname or IP address, without http:// or a path</string>
+    <string name="error_invalid_url">Enter a valid URL (e.g. https://example.com)</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wol_screen_title">Wake-on-LAN</string>
+    <string name="wol_screen_subtitle">Wake sleeping devices with a magic packet</string>
+    <string name="wol_source_lan">MAC address from LAN Scanner</string>
+    <string name="wol_invalid_handoff">The supplied MAC could not be verified. Enter a valid MAC address to continue.</string>
+    <string name="wol_mac_label">MAC address</string>
+    <string name="wol_mac_placeholder">AA:BB:CC:DD:EE:FF</string>
+    <string name="wol_mac_problem_length">A MAC address has 12 hex digits, for example AA:BB:CC:DD:EE:FF.</string>
+    <string name="wol_mac_problem_characters">A MAC address uses only the digits 0-9 and the letters A-F.</string>
+    <string name="wol_mac_problem_separators">Use one notation: AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF or AABBCCDDEEFF.</string>
+    <string name="wol_mac_problem_multicast">Multicast addresses are not devices. Use the device\'s own address, whose first octet is even.</string>
+    <string name="wol_mac_problem_broadcast">FF:FF:FF:FF:FF:FF is the broadcast address, not a device.</string>
+    <string name="wol_mac_problem_zero">00:00:00:00:00:00 is not a device address.</string>
+    <string name="wol_advanced_options">Advanced options</string>
+    <string name="wol_broadcast_label">Broadcast address</string>
+    <string name="wol_broadcast_hint">Reaches every device on the local network</string>
+    <string name="wol_broadcast_invalid">Enter an IPv4 address such as 192.168.1.255. Host names are not supported.</string>
+    <string name="wol_port_label">UDP port</string>
+    <string name="wol_port_hint">Discard port; some devices use 7</string>
+    <string name="wol_port_invalid">Enter a UDP port from 1 to 65535</string>
+    <string name="wol_send_button">Send magic packet</string>
+    <string name="wol_sending">Sending magic packet…</string>
+    <string name="wol_success_detail">Sent to %1$s via %2$s port %3$d (%4$d packets)</string>
+    <string name="wol_success_title_device">Magic packet sent to %1$s</string>
+    <plurals name="wol_send_count">
+        <item quantity="one">Sent %1$d time in this session</item>
+        <item quantity="other">Sent %1$d times in this session</item>
+    </plurals>
+    <string name="wol_success_note">Wake-on-LAN is fire-and-forget: no delivery confirmation is returned. The target needs Wake-on-LAN enabled in firmware and OS and must be on this network.</string>
+    <string name="wol_send_again">Send again</string>
+    <string name="wol_saved_title">Saved devices</string>
+    <string name="wol_saved_empty">No saved devices yet. Enter a MAC address, then save it here.</string>
+    <string name="wol_device_name_label">Device name (optional)</string>
+    <string name="wol_save_device">Save device</string>
+    <string name="wol_update_device">Update device</string>
+    <string name="wol_cancel_edit">Cancel edit</string>
+    <string name="wol_use_device">Use</string>
+    <string name="wol_wake_device">Wake</string>
+    <string name="wol_wake_device_description">Wake saved device %1$s</string>
+    <string name="wol_saved_target">Sends to %1$s, port %2$d</string>
+    <string name="wol_edit_device_description">Edit saved device %1$s</string>
+    <string name="wol_delete_device_description">Delete saved device %1$s</string>
+    <string name="wol_device_conflict">That MAC address is already saved as another device.</string>
+    <string name="wol_device_name_kept">Already saved as %1$s. The saved name was kept.</string>
+    <string name="wol_device_renamed">Already saved as %1$s. Renamed to %2$s.</string>
+    <string name="wol_delete_confirm_title">Delete saved device?</string>
+    <string name="wol_delete_confirm_body">%1$s will be removed from Saved devices. You can save it again later.</string>
+    <string name="wol_delete_confirm_action">Delete</string>
+    <string name="wol_error_title">Failed to send</string>
+    <string name="wol_retry_button">Retry</string>
+    <string name="help_wol_concept_heading">What is Wake-on-LAN?</string>
+    <string name="help_wol_concept_body">Wake-on-LAN (WOL) wakes a powered-down or sleeping computer by sending a special UDP "magic packet" containing its MAC address repeated 16 times. The network card listens for this pattern even while the machine sleeps.</string>
+    <string name="help_wol_mac_heading">Finding the MAC address</string>
+    <string name="help_wol_mac_body">Use the LAN Scanner tool to discover devices and their MAC addresses while they are awake, or check the device\'s network settings. Formats AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF and AABBCCDDEEFF are all accepted.</string>
+    <string name="help_wol_requirements_heading">Device requirements</string>
+    <string name="help_wol_requirements_body">Wake-on-LAN must be enabled in the target\'s BIOS/UEFI and operating system network adapter settings. Wired Ethernet is most reliable; Wi-Fi wake (WoWLAN) support varies by hardware.</string>
+    <string name="help_wol_broadcast_heading">Broadcast address and port</string>
+    <string name="help_wol_broadcast_body">The default 255.255.255.255 broadcasts to the whole local network. For a specific subnet use its directed broadcast address (e.g. 192.168.1.255). Port 9 is conventional; port 7 is a common alternative.</string>
+
+    <!-- DNS custom server validation -->
+    <string name="dns_custom_server_invalid">Enter a valid IPv4 or IPv6 address</string>
+
+    <!-- Settings: dynamic colour -->
+    <string name="settings_dynamic_color_label">Material You dynamic colour</string>
+    <string name="settings_dynamic_color_subtitle">Use wallpaper-based colours (Android 12+)</string>
+
+    <!-- HTTP Probe security ratings -->
+    <string name="security_rating_pass">Pass</string>
+    <string name="security_rating_warn">Warn</string>
+    <string name="security_rating_fail">Fail</string>
+    <string name="security_rating_info">Info</string>
+
+    <!-- Network state and local-network permission -->
+    <string name="network_banner_no_internet">No internet connection. This tool may not reach public hosts.</string>
+    <string name="network_banner_internet_unvalidated">Internet access is unverified. This tool may not reach public hosts.</string>
+    <string name="network_banner_no_network">No network connection. Connect to Wi-Fi, Ethernet, or the internet to run this tool.</string>
+    <string name="network_banner_route_unknown">Network type is unknown. This tool may still be able to connect.</string>
+    <string name="network_banner_no_local">No Wi-Fi or Ethernet network. LAN tools need a local network.</string>
+    <string name="network_banner_local_vpn_route_unknown">No Wi-Fi or Ethernet network is detected. VPN reachability varies by destination.</string>
+    <string name="network_banner_vpn_info">VPN active. Routing can differ by destination.</string>
+    <string name="network_error_local_permission">Local network permission was denied. Grant access, then retry.</string>
+    <string name="network_action_grant_permission">Grant</string>
+
+    <!-- Polite accessibility announcements for tool operation state changes -->
+    <string name="a11y_tool_running">%1$s is running</string>
+    <string name="a11y_tool_canceled">%1$s stopped</string>
+    <string name="a11y_tool_finished">%1$s finished</string>
+    <string name="a11y_tool_finished_detail">%1$s finished. %2$s</string>
+    <string name="a11y_tool_partial">%1$s stopped with partial results</string>
+    <string name="a11y_tool_partial_detail">%1$s stopped with partial results. %2$s</string>
+    <string name="a11y_tool_error">%1$s failed</string>
+    <string name="a11y_tool_error_detail">%1$s failed. %2$s</string>
+    <plurals name="a11y_dns_record_count">
+        <item quantity="one">%1$d record found</item>
+        <item quantity="other">%1$d records found</item>
+    </plurals>
+
+
+    <!-- Network Info (WP16) -->
+    <string name="tool_netinfo_label">Network Info</string>
+    <string name="tool_netinfo_short_label">Info</string>
+    <string name="tool_netinfo_description">Active network, IP configuration and public IP</string>
+    <string name="netinfo_screen_title">Network Info</string>
+    <string name="netinfo_screen_subtitle">Your active network, addresses, DNS and public IP</string>
+    <string name="netinfo_section_network">Active network</string>
+    <string name="netinfo_section_wifi">Wi-Fi link</string>
+    <string name="netinfo_section_ip">IP configuration</string>
+    <string name="netinfo_section_public">Public IP</string>
+    <string name="netinfo_loading">Reading network details…</string>
+    <string name="netinfo_transports">Transport</string>
+    <string name="netinfo_transport_wifi">Wi-Fi</string>
+    <string name="netinfo_transport_cellular">Cellular</string>
+    <string name="netinfo_transport_ethernet">Ethernet</string>
+    <string name="netinfo_transport_vpn">VPN</string>
+    <string name="netinfo_transport_bluetooth">Bluetooth</string>
+    <string name="netinfo_transport_other">Other</string>
+    <string name="netinfo_metered">Metered</string>
+    <string name="netinfo_roaming">Roaming</string>
+    <string name="netinfo_yes">Yes</string>
+    <string name="netinfo_no">No</string>
+    <string name="netinfo_no_network_title">No active network</string>
+    <string name="netinfo_no_network_body">Connect to Wi-Fi, Ethernet or mobile data to see its details.</string>
+    <string name="netinfo_ssid">Network name</string>
+    <string name="netinfo_ssid_unavailable">Unavailable (location permission needed)</string>
+    <string name="netinfo_ssid_permission_hint">Android hides the Wi-Fi network name until location permission is granted. Grant it from the Wi-Fi Scanner to show the name here. This tool does not request any new permission.</string>
+    <string name="netinfo_not_available">Not available</string>
+    <string name="netinfo_signal">Signal strength</string>
+    <string name="netinfo_link_speed">Link speed</string>
+    <string name="netinfo_frequency">Frequency</string>
+    <string name="netinfo_value_dbm">%1$d dBm</string>
+    <string name="netinfo_value_mbps">%1$d Mbps</string>
+    <string name="netinfo_value_mhz">%1$d MHz</string>
+    <string name="netinfo_frequency_full">%1$d MHz, %2$s, channel %3$d</string>
+    <string name="netinfo_interface">Interface</string>
+    <string name="netinfo_addresses">Addresses</string>
+    <string name="netinfo_address_detail_v4">Prefix /%1$d, mask %2$s</string>
+    <string name="netinfo_address_detail_v6">Prefix /%1$d</string>
+    <string name="netinfo_address_deprecated">Deprecated</string>
+    <string name="netinfo_family_ipv4">IPv4</string>
+    <string name="netinfo_family_ipv6">IPv6</string>
+    <string name="netinfo_family_label">%1$s · %2$s</string>
+    <string name="netinfo_gateway">Gateway</string>
+    <string name="netinfo_dns">DNS servers</string>
+    <string name="netinfo_mtu">MTU</string>
+    <string name="netinfo_mac">MAC address</string>
+    <string name="netinfo_show_all_addresses">Show all %1$d addresses</string>
+    <string name="netinfo_show_fewer_addresses">Show fewer addresses</string>
+    <string name="netinfo_mac_randomized">Locally administered (randomized or private) address.</string>
+    <string name="netinfo_mac_hidden">Hidden by Android 10 and newer. Apps cannot read the hardware address on this version.</string>
+    <string name="netinfo_mac_not_reported">Not reported by this Android version.</string>
+    <string name="netinfo_domains">Search domains</string>
+    <string name="netinfo_proxy">Proxy</string>
+    <string name="netinfo_none">None</string>
+    <string name="netinfo_scope_loopback">Loopback</string>
+    <string name="netinfo_scope_link_local">Link-local</string>
+    <string name="netinfo_scope_private">Private</string>
+    <string name="netinfo_scope_shared">Shared (carrier NAT)</string>
+    <string name="netinfo_scope_unique_local">Unique local</string>
+    <string name="netinfo_scope_global">Global</string>
+    <string name="netinfo_scope_multicast">Multicast</string>
+    <string name="netinfo_scope_unspecified">Unspecified</string>
+    <string name="netinfo_scope_other">Special-purpose</string>
+    <string name="netinfo_public_intro">Runs only when you ask. Sends an HTTPS request to api4.ipify.org and api6.ipify.org, then looks up reverse DNS and approximate location for each address found.</string>
+    <string name="netinfo_public_check">Check public IP</string>
+    <string name="netinfo_public_checking">Checking public addresses…</string>
+    <string name="netinfo_public_ipv4">Public IPv4</string>
+    <string name="netinfo_public_ipv6">Public IPv6</string>
+    <string name="netinfo_public_ipv6_unavailable">No public IPv6 address. This network may not have IPv6.</string>
+    <string name="netinfo_public_ipv4_unavailable">Public IPv4 could not be determined.</string>
+    <string name="netinfo_public_error_title">Public IP lookup failed</string>
+    <string name="netinfo_public_error_body">Check your internet connection, then try again.</string>
+    <string name="netinfo_public_check_again">Check again</string>
+    <string name="netinfo_retry">Retry</string>
+    <string name="netinfo_hostname">Reverse DNS</string>
+    <string name="netinfo_no_reverse_dns">None found</string>
+    <string name="netinfo_reverse_dns_failed">Lookup failed</string>
+    <string name="netinfo_location">Approximate location</string>
+    <string name="netinfo_asn">ASN</string>
+    <string name="netinfo_not_checked">Not checked</string>
+    <string name="netinfo_refresh">Re-read local network</string>
+    <string name="netinfo_refreshed">Local network details re-read</string>
+    <string name="netinfo_share_subject">Network Info summary</string>
+    <string name="netinfo_copy_description">Copy %1$s</string>
+    <string name="netinfo_copy_hint">Copy and Share include every detail on this screen. To copy one value, tap its copy icon or press and hold it.</string>
+    <string name="netinfo_copied">Copied to clipboard</string>
+    <string name="help_netinfo_concept_heading">What this shows</string>
+    <string name="help_netinfo_concept_body">Network Info reads the settings Android has applied to your active network: the addresses on each interface, the gateway and DNS servers, and the Wi-Fi link when you are on Wi-Fi.</string>
+    <string name="help_netinfo_public_heading">Public IP</string>
+    <string name="help_netinfo_public_body">The public address is the one internet services see. It is checked only when you tap Check public IP. The check sends an HTTPS request to api4.ipify.org and api6.ipify.org, then looks up reverse DNS and approximate location for each address. Reverse DNS reads None found when the address has no name, and Lookup failed when the lookup failed or timed out. Location and ASN are shown once when both addresses share them.</string>
+    <string name="help_netinfo_privacy_heading">Hardware address and network name</string>
+    <string name="help_netinfo_privacy_body">Android 10 and newer hide hardware addresses from apps, so the MAC address is shown only when the system provides it. The Wi-Fi network name needs location permission, which this tool does not request. Grant it from the Wi-Fi Scanner.</string>
+    <string name="help_netinfo_scope_heading">IPv6 scopes</string>
+    <string name="help_netinfo_scope_body">Link-local (fe80::/10) works only on this link. Unique local (fc00::/7) is private, like RFC 1918 IPv4. Global addresses are routable on the internet. Deprecated addresses, often old temporary ones, still finish existing connections but are not used for new ones, so they are listed last. A missing public IPv6 usually means this network has no IPv6 route.</string>
+
+    <!-- MAC / OUI Vendor Lookup -->
+    <string name="tool_oui_label">MAC Lookup</string>
+    <string name="tool_oui_short_label">MAC</string>
+    <string name="tool_oui_description">Vendor and address type for MAC addresses and OUI prefixes, offline</string>
+    <string name="oui_screen_title">MAC Lookup</string>
+    <string name="oui_screen_subtitle">Identify the vendor behind a MAC address or OUI prefix, offline</string>
+    <string name="oui_input_label">MAC addresses or OUI prefixes</string>
+    <string name="oui_input_placeholder">B8:27:EB:11:22:33 or B8-27-EB</string>
+    <string name="oui_input_hint">Paste one or many, one per line or separated by commas or spaces. Colon, hyphen, Cisco dotted and bare hex all work, in any case.</string>
+    <string name="oui_invalid_one">%1$s is not a MAC address or OUI prefix.</string>
+    <plurals name="oui_invalid_entries">
+        <item quantity="one">%1$d entry is not a MAC address or OUI prefix: %2$s.</item>
+        <item quantity="other">%1$d entries are not MAC addresses or OUI prefixes: %2$s.</item>
+    </plurals>
+    <plurals name="oui_rejected_count">
+        <item quantity="one">%1$d entry not recognised</item>
+        <item quantity="other">%1$d entries not recognised</item>
+    </plurals>
+    <string name="oui_action_paste">Paste from clipboard</string>
+    <string name="oui_action_lookup">Look up</string>
+    <string name="oui_idle_title">Look up a vendor</string>
+    <string name="oui_idle_body">Paste a MAC address or OUI prefix to see who made the hardware, whether the address is multicast or broadcast, and whether it is a randomised (locally administered) address. Nothing leaves the device.</string>
+    <string name="oui_loading">Looking up vendors…</string>
+    <string name="oui_failed_no_valid_title">Nothing to look up</string>
+    <string name="oui_failed_no_valid_body">None of the entries is a MAC address or a three-byte OUI prefix. Check the text and try again.</string>
+    <string name="oui_failed_clipboard_title">Clipboard has no text</string>
+    <string name="oui_failed_clipboard_body">Copy a MAC address or OUI prefix, then paste it here.</string>
+    <string name="oui_retry">Try again</string>
+    <plurals name="oui_results_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <string name="oui_truncated">Only the first %1$d entries were looked up. Paste fewer to see the rest.</string>
+    <string name="oui_lowercase">Lowercase</string>
+    <string name="oui_summary_input">Input</string>
+    <string name="oui_address_label">Address</string>
+    <string name="oui_type_label">Type</string>
+    <string name="oui_type_unicast">Unicast (one device)</string>
+    <string name="oui_type_multicast">Multicast (a group of devices)</string>
+    <string name="oui_type_broadcast">Broadcast (all devices)</string>
+    <string name="oui_vendor_label">Vendor</string>
+    <string name="oui_vendor_unknown">Unknown vendor</string>
+    <string name="oui_vendor_locally_administered">Not meaningful: locally administered</string>
+    <string name="oui_vendor_broadcast">Not applicable: broadcast address</string>
+    <string name="oui_block_label">Block size</string>
+    <string name="oui_block_short">Block</string>
+    <string name="oui_block_value">%1$s, %2$d-bit prefix</string>
+    <string name="oui_local_label">Locally administered</string>
+    <string name="oui_local_explanation">This is a randomised or private address. The locally administered bit is set, so the vendor code does not identify the hardware. Phones and laptops use these to hide their real address.</string>
+    <string name="oui_prefix_note">OUI prefix only. The vendor and block come from the first three octets, and the rest of the address is not known.</string>
+    <string name="oui_yes">Yes</string>
+    <string name="oui_no">No</string>
+    <string name="oui_not_applicable">Not applicable</string>
+    <plurals name="oui_entered_times">
+        <item quantity="one">Entered %1$d time, merged into one card</item>
+        <item quantity="other">Entered %1$d times, merged into one card</item>
+    </plurals>
+    <string name="oui_notation_title">Notations</string>
+    <string name="oui_notation_colon">Colon</string>
+    <string name="oui_notation_hyphen">Hyphen</string>
+    <string name="oui_notation_dotted">Cisco dotted</string>
+    <string name="oui_notation_bare">Bare hex</string>
+    <string name="oui_copy_description">Copy %1$s</string>
+    <string name="oui_rejected">Not a MAC address or OUI prefix</string>
+    <string name="oui_no_entries">No entries to show.</string>
+    <string name="oui_clear_results">Clear results</string>
+    <string name="oui_edit_input">Edit input</string>
+    <string name="oui_share_subject">MAC Lookup results</string>
+    <string name="oui_copied">Copied to clipboard</string>
+    <string name="help_oui_concept_heading">What a MAC address tells you</string>
+    <string name="help_oui_concept_body">The first three octets are the OUI, which the IEEE assigns to a manufacturer. Looking it up names the vendor of the network hardware. The last three octets are chosen by that vendor.</string>
+    <string name="help_oui_vendor_heading">Notations</string>
+    <string name="help_oui_vendor_body">Colon, hyphen, Cisco dotted and bare hex are all accepted, in upper or lower case, with or without spaces around them. A bare three-byte prefix such as B8-27-EB looks up the vendor block on its own.</string>
+    <string name="help_oui_local_heading">Randomised addresses</string>
+    <string name="help_oui_local_body">When the locally administered bit is set, the address was not assigned by a manufacturer. Phones often randomise Wi-Fi addresses this way, so the vendor shown would be wrong. The tool says so instead of guessing.</string>
+    <string name="help_oui_kinds_heading">Multicast and broadcast</string>
+    <string name="help_oui_kinds_body">Multicast addresses reach a group of devices, and FF:FF:FF:FF:FF:FF reaches every device on the segment. Neither belongs to one manufacturer, so no vendor is shown for broadcast. The database is bundled with the app, so no lookup is sent anywhere.</string>
+    <!-- ── NetLab 360 brand (DigiInn360) ─────────────────────────────────── -->
+    <string name="brand_kicker" translatable="false">DIGIINN360 · NETLAB</string>
+    <string name="brand_tagline">See your network from every angle.</string>
+    <string name="brand_footer">NetLab 360 is made by DigiInn360, cybersecurity and secure software.</string>
+    <string name="brand_website_label" translatable="false">digiinn360.com</string>
+    <string name="brand_website_link" translatable="false">https://digiinn360.com</string>
+    <string name="home_tool_count">%1$d tools · on-device · no account</string>
+
+    <!-- ── Shared next-step handoffs ─────────────────────────────────────── -->
+    <string name="next_steps_title">NEXT STEP</string>
+    <string name="next_step_ping">Ping</string>
+    <string name="next_step_ports">Scan ports</string>
+    <string name="next_step_http">Probe HTTPS</string>
+    <string name="next_step_tls">Inspect TLS</string>
+
+    <!-- ── Ping: verdict, quick targets (NetLab 360) ─────────────────────── -->
+    <string name="ping_verdict_title">VERDICT</string>
+    <string name="ping_verdict_good">Stable connection</string>
+    <string name="ping_verdict_good_advice">Every reply came back quickly and evenly. If an app still feels slow, the problem is probably not this path.</string>
+    <string name="ping_verdict_fair">Usable, with small wobbles</string>
+    <string name="ping_verdict_fair_advice">Fine for browsing and mail. Calls and games may stutter now and then. Run it again on another network to compare.</string>
+    <string name="ping_verdict_loss">Replies are going missing</string>
+    <string name="ping_verdict_loss_advice">Packet loss above 2%% hurts calls and downloads. Ping your router next: if it also loses replies, the problem is your Wi-Fi or cable.</string>
+    <string name="ping_verdict_jitter">Unstable: delay keeps changing</string>
+    <string name="ping_verdict_jitter_advice">High jitter makes voice and video choppy. Busy Wi-Fi is the usual cause; try moving closer to the router or switching band.</string>
+    <string name="ping_verdict_slow">Reachable but slow</string>
+    <string name="ping_verdict_slow_advice">An average above 250 ms is normal for satellite links or far-away servers. Use Traceroute to see where the delay is added.</string>
+    <string name="ping_verdict_unreachable">Host is not answering</string>
+    <string name="ping_verdict_unreachable_advice">Many servers and firewalls block ping. This does not always mean the host is down: scan port 443 or probe HTTPS to check.</string>
+    <string name="ping_quick_title">Quick targets</string>
+    <string name="ping_quick_router">Your router</string>
+    <string name="ping_quick_internet">Internet (1.1.1.1)</string>
+    <string name="ping_quick_dns">A name (google.com)</string>
+    <string name="ping_quick_hint">Start with your router. If it answers but 1.1.1.1 does not, the problem is past your network.</string>
+    <string name="ping_rtt_sub_ms">&lt;1</string>
+
+    <!-- ── Traceroute (NetLab 360) ──────────────────────────────────────── -->
+    <string name="traceroute_rerun">Run the trace again</string>
+
+    <!-- ── Port Scanner: exposure notes, idle legend (NetLab 360) ───────── -->
+    <string name="ports_note_badge">REVIEW</string>
+    <string name="ports_note_ftp">FTP sends logins unencrypted. Prefer SFTP, or limit who can reach it.</string>
+    <string name="ports_note_telnet">Telnet sends passwords in clear text. Turn it off and use SSH.</string>
+    <string name="ports_note_smb">Windows file sharing (SMB/RPC) is a common attack path. It should not be reachable from outside your network.</string>
+    <string name="ports_note_database">A database answering directly. Make sure it needs a password and is not open to the internet.</string>
+    <string name="ports_note_docker">The Docker API without TLS gives full control of the host. Close it or require TLS.</string>
+    <string name="ports_note_rdp">Remote Desktop is a frequent brute-force target. Put it behind a VPN.</string>
+    <string name="ports_note_vnc">VNC often uses weak or no passwords. Tunnel it over SSH or a VPN.</string>
+    <string name="ports_note_nosql">This service is often left with no password at all. Check that authentication is on.</string>
+    <string name="ports_legend_open">Open: a service answered on that port.</string>
+    <string name="ports_legend_closed">Closed: the host replied, nothing is listening.</string>
+    <string name="ports_legend_filtered">Filtered: no reply at all, usually a firewall.</string>
+    <string name="ports_authorised_only">ONLY SCAN HOSTS YOU OWN OR ARE AUTHORISED TO TEST</string>
+    <string name="lan_idle_step_1">Join the Wi-Fi network you want to check, then tap Scan.</string>
+    <string name="lan_idle_step_2">Each device that answers shows its address, maker and open services.</string>
+    <string name="lan_idle_step_3">Tap a device to ping it, scan its ports or wake it.</string>
+    <string name="wol_troubleshoot_title">NOT WAKING?</string>
+    <string name="wol_troubleshoot_firmware">• In BIOS/UEFI, turn on Wake on LAN (or PCIe wake) and turn off ErP or deep sleep.</string>
+    <string name="wol_troubleshoot_windows">• Windows: Device Manager → network adapter → Power Management → allow it to wake the computer, magic packet only. Turn off Fast Startup.</string>
+    <string name="wol_troubleshoot_linux">• Linux: run ethtool -s eth0 wol g. macOS: turn on Wake for network access.</string>
+    <string name="wol_troubleshoot_network">• Use a wired target on this same network. Most Wi-Fi adapters cannot be woken. Try port 7 if 9 does nothing.</string>
+    <string name="http_meaning_200">OK: the server answered the request normally.</string>
+    <string name="http_meaning_201">Created: the server made a new resource.</string>
+    <string name="http_meaning_204">No content: the request worked and there is nothing to send back.</string>
+    <string name="http_meaning_301">Moved permanently: this address now lives somewhere else.</string>
+    <string name="http_meaning_302">Moved for now: the server sent you to another address this time.</string>
+    <string name="http_meaning_304">Not modified: your cached copy is still current.</string>
+    <string name="http_meaning_400">Bad request: the server could not understand what was sent.</string>
+    <string name="http_meaning_401">Unauthorised: you need to sign in first.</string>
+    <string name="http_meaning_403">Forbidden: the server understood but refuses access.</string>
+    <string name="http_meaning_404">Not found: nothing lives at this address.</string>
+    <string name="http_meaning_405">Method not allowed: this address does not accept that kind of request.</string>
+    <string name="http_meaning_408">Request timeout: the server gave up waiting.</string>
+    <string name="http_meaning_429">Too many requests: the server is rate-limiting you.</string>
+    <string name="http_meaning_500">Server error: something broke on the server side.</string>
+    <string name="http_meaning_502">Bad gateway: a proxy got a bad answer from the server behind it.</string>
+    <string name="http_meaning_503">Unavailable: the server is overloaded or down for maintenance.</string>
+    <string name="http_meaning_504">Gateway timeout: a proxy waited too long for the server behind it.</string>
+    <string name="http_meaning_2xx">Success: the server accepted the request.</string>
+    <string name="http_meaning_3xx">Redirect: the server points somewhere else.</string>
+    <string name="http_meaning_4xx">Client error: the server rejected the request.</string>
+    <string name="http_meaning_5xx">Server error: the server failed to answer properly.</string>
+    <string name="http_meaning_other">Unusual status code.</string>
+    <string name="speed_verdict_title">WHAT THIS CONNECTION HANDLES</string>
+    <string name="speed_verdict_browsing">Web browsing and email</string>
+    <string name="speed_verdict_hd_video">HD video streaming</string>
+    <string name="speed_verdict_4k_video">4K video streaming</string>
+    <string name="speed_verdict_video_calls">Video calls</string>
+    <string name="speed_verdict_gaming">Online gaming</string>
+    <string name="speed_verdict_bufferbloat">Stays responsive under load</string>
+    <string name="speed_verdict_ok">Good</string>
+    <string name="speed_verdict_marginal">Borderline</string>
+    <string name="speed_verdict_no">Struggles</string>
+    <string name="oui_examples_title">TRY ONE</string>
+    <string name="oui_example_vendor_label">Raspberry Pi</string>
+    <string name="oui_example_private_label">Private (random) address</string>
+    <string name="oui_example_prefix_label">Prefix only</string>
+    <plurals name="whois_age_new">
+        <item quantity="one">Registered %1$d day ago. Brand-new domains are often used for phishing, so check it before you trust it.</item>
+        <item quantity="other">Registered %1$d days ago. Brand-new domains are often used for phishing, so check it before you trust it.</item>
+    </plurals>
+    <plurals name="whois_age_young">
+        <item quantity="one">Registered %1$d day ago. This is a young domain.</item>
+        <item quantity="other">Registered %1$d days ago. This is a young domain.</item>
+    </plurals>
+    <string name="wifi_advice_open">Not encrypted. Anyone nearby can read traffic that is not protected by HTTPS or a VPN.</string>
+    <string name="wifi_advice_wep">WEP can be cracked in minutes. Treat this network as open and switch the router to WPA2 or WPA3.</string>
+    <string name="wifi_advice_wpa">Allows the old WPA (TKIP) mode, which is weak. Set the router to WPA2 or WPA3 only.</string>
+    <string name="settings_made_by_label">Made by</string>
+    <string name="settings_made_by_value">DigiInn360 · digiinn360.com</string>
+    <!-- Start from the user's own network -->
+    <string name="home_network_title">Your network</string>
+    <string name="home_network_wifi">Wi-Fi</string>
+    <string name="home_network_ethernet">Ethernet</string>
+    <string name="home_network_mobile">Mobile data</string>
+    <string name="home_network_vpn">VPN</string>
+    <string name="home_network_other">Connected</string>
+    <string name="home_network_offline">Offline</string>
+    <string name="home_network_device_ip">This device</string>
+    <string name="home_network_gateway">Router</string>
+    <string name="home_network_subnet">Subnet</string>
+    <string name="home_network_unknown">Unknown</string>
+    <string name="home_network_compact_address">%1$s · %2$s</string>
+    <string name="home_network_scan">Scan this network</string>
+    <string name="home_network_ping_router">Ping router</string>
+    <string name="home_network_offline_message">Connect to Wi-Fi or Ethernet to scan your network.</string>
+    <string name="home_network_mobile_message">Connect to Wi-Fi to scan the devices around you.</string>
+    <string name="home_network_loading">Reading your network</string>
+    <string name="own_network_label">Your network</string>
+    <string name="wol_broadcast_own_network">Your network\'s broadcast address</string>
+    <string name="settings_lan_auto_scan_label">Scan my network when LAN Scanner opens</string>
+    <string name="settings_lan_auto_scan_subtitle">Starts right away on Wi-Fi or Ethernet. Not on mobile data or a VPN.</string>
+</resources>

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in NetLab 360 does not work as expected
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → About shows the version.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [Home, Ping, Watcher, Traceroute, Port Scanner, LAN Scanner, DNS Lookup, Wi-Fi Scanner, TLS Inspector, Network Topology, WHOIS, HTTP Probe, mDNS Browser, UPnP Scanner, Subnet Calculator, Speed Test, Wake-on-LAN, Network Info, MAC Lookup, Settings, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce help a lot. Remove private IP addresses or hostnames you do not want to share.
+    validations:
+      required: true

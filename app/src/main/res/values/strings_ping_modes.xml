@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ping probe methods: ICMP, TCP and HTTP. -->
+<resources>
+    <string name="ping_method_label">METHOD</string>
+    <string name="ping_method_icmp">ICMP</string>
+    <string name="ping_method_tcp">TCP</string>
+    <string name="ping_method_http">HTTP</string>
+    <string name="ping_method_state_selected">Selected</string>
+    <string name="ping_method_state_not_selected">Not selected</string>
+
+    <string name="ping_method_icmp_hint">Is the device up? Fastest, but many networks block it.</string>
+    <string name="ping_method_tcp_hint">Is a service listening on a port? Works when ICMP is blocked.</string>
+    <string name="ping_method_http_hint">Is the website answering? Shows the status code.</string>
+
+    <string name="ping_method_which_action">Which one?</string>
+    <string name="ping_method_which_title">Which method should I use?</string>
+    <string name="ping_method_which_icmp_case">Router or server</string>
+    <string name="ping_method_which_icmp_answer">Use ICMP. It is the quickest check that a device is up.</string>
+    <string name="ping_method_which_tcp_case">Port or firewall</string>
+    <string name="ping_method_which_tcp_answer">Use TCP. It shows whether a port accepts connections, even where ping is blocked.</string>
+    <string name="ping_method_which_http_case">Website or API</string>
+    <string name="ping_method_which_http_answer">Use HTTP. It shows whether the server answers and with which status code.</string>
+    <string name="ping_method_icmp_only_options">Payload size and TTL apply to ICMP only.</string>
+
+    <string name="ping_method_port_label">Port</string>
+    <string name="ping_method_port_placeholder">443</string>
+    <string name="ping_method_port_invalid">Enter a port from 1 to 65535.</string>
+    <string name="ping_method_port_presets_label">Common ports</string>
+    <string name="ping_method_port_caption_http">HTTP</string>
+    <string name="ping_method_port_caption_https">HTTPS</string>
+    <string name="ping_method_port_caption_ssh">SSH</string>
+    <string name="ping_method_port_caption_dns">DNS</string>
+    <string name="ping_method_port_chip_cd">Port %1$d, %2$s</string>
+
+    <string name="ping_method_http_host_label">URL, host or IP address</string>
+    <string name="ping_method_http_host_placeholder">e.g. https://example.com or example.com</string>
+    <string name="ping_method_http_url_invalid">Enter a host, or a URL that starts with http:// or https://.</string>
+    <string name="ping_method_http_default_scheme">Uses https:// unless you type http://</string>
+    <string name="ping_method_http_status_cd">HTTP status %1$d, %2$s</string>
+    <string name="ping_method_http_status_badge">%1$d %2$s</string>
+    <string name="ping_http_status_ok">OK</string>
+    <string name="ping_http_status_moved">Moved</string>
+    <string name="ping_http_status_forbidden">Forbidden</string>
+    <string name="ping_http_status_not_found">Not found</string>
+    <string name="ping_http_status_unavailable">Unavailable</string>
+    <string name="ping_http_status_informational">Informational</string>
+    <string name="ping_http_status_success">Success</string>
+    <string name="ping_http_status_redirect">Redirect</string>
+    <string name="ping_http_status_client_error">Client error</string>
+    <string name="ping_http_status_server_error">Server error</string>
+    <string name="ping_method_status_mix_label">STATUS CODES</string>
+
+    <string name="ping_method_engine_tcp">Measured as the time to open a TCP connection. Payload size and TTL were not applied.</string>
+    <string name="ping_method_engine_http">Measured as the time to the first HTTP response, DNS lookup excluded, TLS handshake included (HEAD, or GET when the server refuses HEAD; redirects not followed). Payload size and TTL were not applied.</string>
+    <string name="ping_method_setup_footnote">TCP and HTTP include connection setup, so expect higher times than ICMP.</string>
+    <string name="ping_method_stale_result">Showing the previous %1$s result. Run again to measure with %2$s.</string>
+    <string name="ping_method_result_chip_cd">Measured with %1$s</string>
+
+    <string name="ping_method_icmp_verdict_unreachable_advice">Many servers and firewalls block ping, so this does not always mean the host is down. Try TCP on port 443 to see whether it accepts connections.</string>
+    <string name="ping_method_try_tcp_443">Try TCP port 443</string>
+    <string name="ping_method_try_http">Try HTTP</string>
+    <string name="ping_method_tcp_verdict_slow_advice">An average connect time above 350 ms is slow even with connection setup included. Use Traceroute to see where the delay is added.</string>
+    <string name="ping_method_http_verdict_slow_advice">An average above 800 ms to the first response is slow. The server may be busy or far away; compare with TCP on port 443 to see whether the network or the server is slow.</string>
+    <string name="ping_method_http_verdict_server_errors">Server answering with errors</string>
+    <string name="ping_method_http_verdict_server_errors_advice">Most replies were 5xx errors: the server is reachable but failing. Try again later or check the service status.</string>
+
+    <string name="ping_method_tcp_verdict_unreachable">Port is not answering</string>
+    <string name="ping_method_tcp_verdict_unreachable_advice">No TCP connection could be opened. The port may be closed, filtered by a firewall, or the host may be down. Check the port number, or try port 443 or 80.</string>
+    <string name="ping_method_http_verdict_unreachable">Web server is not answering</string>
+    <string name="ping_method_http_verdict_unreachable_advice">No HTTP response came back. Check the address and scheme (http or https), or use TCP on port 443 or 80 to see whether the server accepts connections at all.</string>
+</resources>

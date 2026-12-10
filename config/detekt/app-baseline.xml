@@ -1,0 +1,675 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CrashReportBuilder.kt:CrashReportBuilder$current != null &amp;&amp; depth &lt; MAX_CAUSE_DEPTH &amp;&amp; seen.add(current) &amp;&amp; frames &lt; MAX_FRAMES</ID>
+    <ID>ComplexCondition:HttpProbeViewModel.kt:HttpProbeViewModel$active.runId != runId || active.approvalId != approvalId || pending == null || pending.runId != runId || pending.approvalId != approvalId</ID>
+    <ID>ComplexCondition:LiteralDestinationClassifier.kt:LiteralDestinationClassifier$zoneParts.size != 2 || zoneParts[1].isEmpty() || !zoneParts[1].matches(Regex("[A-Za-z0-9_.-]+")) || !HostValidator.isValidIpv6(candidate)</ID>
+    <ID>ComplexCondition:PingCsvSerializer.kt:PingCsvSerializer$value.any { it == ',' || it == '"' || it == '\n' || it == '\r' }</ID>
+    <ID>ComplexCondition:PortsScreen.kt:startNum != null &amp;&amp; endNum != null &amp;&amp; !startInvalid &amp;&amp; !endInvalid</ID>
+    <ID>ComplexCondition:ToolIntent.kt:ToolHost.Companion$'/' in value || '\\' in value || '?' in value || '#' in value</ID>
+    <ID>ComplexCondition:TracerouteViewModel.kt:TracerouteViewModel$traceSession != null || traceJob?.isActive == true || _uiState.value is TracerouteUiState.Running || _uiState.value is TracerouteUiState.Canceling</ID>
+    <ID>CyclomaticComplexMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DnsScreen</ID>
+    <ID>CyclomaticComplexMethod:DnsViewModel.kt:DnsViewModel$@Suppress("kotlin:S3776") fun performLookup</ID>
+    <ID>CyclomaticComplexMethod:ErrorTextMapper.kt:ErrorTextMapper$@Suppress("kotlin:S1479") private fun ErrorCode.stringResourceId: Int</ID>
+    <ID>CyclomaticComplexMethod:HomeNetworkSummary.kt:internal fun homeNetworkSummary: HomeNetworkSummary</ID>
+    <ID>CyclomaticComplexMethod:HttpProbeScreen.kt:@Composable fun HttpProbeScreen</ID>
+    <ID>CyclomaticComplexMethod:HttpProbeViewModel.kt:HttpProbeViewModel$@Suppress("kotlin:S3776") fun send</ID>
+    <ID>CyclomaticComplexMethod:HttpStatusMeaning.kt:@StringRes internal fun httpStatusMeaningRes: Int</ID>
+    <ID>CyclomaticComplexMethod:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$@Test fun `hostname resolution shares reverse dns production pool capacity and recovers after queued cancellation`</ID>
+    <ID>CyclomaticComplexMethod:IcmpenguinPingEngine.kt:private fun ProbeResult.toMirror: IcmpProbe</ID>
+    <ID>CyclomaticComplexMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun LanScreen</ID>
+    <ID>CyclomaticComplexMethod:LanScanScreen.kt:private fun portServiceName: String</ID>
+    <ID>CyclomaticComplexMethod:LanScanViewModel.kt:LanScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>CyclomaticComplexMethod:LiteralDestinationClassifier.kt:LiteralDestinationClassifier$fun classify: OperationTargetClass</ID>
+    <ID>CyclomaticComplexMethod:MdnsDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MdnsDiscoveryScreen</ID>
+    <ID>CyclomaticComplexMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>CyclomaticComplexMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
+    <ID>CyclomaticComplexMethod:NetworkStatusBanner.kt:@Composable fun NetworkStatusBanner</ID>
+    <ID>CyclomaticComplexMethod:PingCsvSerializerTest.kt:PingCsvSerializerTest$private fun parseCsv: List&lt;List&lt;String&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable fun PingScreen</ID>
+    <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable private fun PacketRow</ID>
+    <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable private fun PingInputCard</ID>
+    <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable private fun RttChartCard</ID>
+    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startContinuousPing</ID>
+    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startNormalPing</ID>
+    <ID>CyclomaticComplexMethod:PortScanViewModel.kt:PortScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>CyclomaticComplexMethod:PortsScreen.kt:@Composable private fun PortResultRow</ID>
+    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") fun PortsScreen</ID>
+    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") private fun PortScanInputCard</ID>
+    <ID>CyclomaticComplexMethod:SpeedTestScreen.kt:@Composable fun SpeedTestScreen</ID>
+    <ID>CyclomaticComplexMethod:SpeedTestViewModel.kt:SpeedTestViewModel$@Suppress("kotlin:S3776") fun startTest</ID>
+    <ID>CyclomaticComplexMethod:TlsInspectorScreen.kt:@Composable fun TlsInspectorScreen</ID>
+    <ID>CyclomaticComplexMethod:ToolIntentCodec.kt:ToolIntentCodec$private fun decodePayload: ToolIntent?</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@Composable private fun TopologyCanvas</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") private fun TopologyScreenContent</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NodeDetailSheet</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$@Suppress("kotlin:S3776") fun startDiscovery</ID>
+    <ID>CyclomaticComplexMethod:TouchTargetAuditTest.kt:TouchTargetAuditTest$private fun namedArgumentValue: String?</ID>
+    <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable @Suppress("kotlin:S3776") private fun HopCard</ID>
+    <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable fun TracerouteScreen</ID>
+    <ID>CyclomaticComplexMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
+    <ID>CyclomaticComplexMethod:WatcherScreen.kt:@Composable fun WatcherScreen</ID>
+    <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun DomainResultCard</ID>
+    <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun WhoisScreen</ID>
+    <ID>CyclomaticComplexMethod:WifiScanScreen.kt:@Composable private fun WifiSpectrumCard</ID>
+    <ID>CyclomaticComplexMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WifiScanScreen</ID>
+    <ID>CyclomaticComplexMethod:WifiScanViewModel.kt:WifiScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LargeClass:LanScanViewModel.kt:LanScanViewModel : ViewModel</ID>
+    <ID>LargeClass:PingViewModel.kt:PingViewModel : ViewModel</ID>
+    <ID>LargeClass:PortScanViewModelTest.kt:PortScanViewModelTest</ID>
+    <ID>LongMethod:AppNavigation.kt:@Composable private fun AppNavHostContent</ID>
+    <ID>LongMethod:BoundedTracerouteReverseDnsLookupTest.kt:BoundedTracerouteReverseDnsLookupTest$@Test fun `production worker factory bounds active and queued lookups`</ID>
+    <ID>LongMethod:CrashActivity.kt:@Composable private fun CrashScreen</ID>
+    <ID>LongMethod:DebugLogScreen.kt:@Composable fun DebugLogScreen</ID>
+    <ID>LongMethod:DnsScreen.kt:@Composable private fun DnsInputCard</ID>
+    <ID>LongMethod:DnsScreen.kt:@Composable private fun DnsRawToggleCard</ID>
+    <ID>LongMethod:DnsScreen.kt:@Composable private fun DnsResultSummaryCard</ID>
+    <ID>LongMethod:DnsScreen.kt:@Composable private fun RecordValueDisplay</ID>
+    <ID>LongMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DnsScreen</ID>
+    <ID>LongMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun DnsServerSelector</ID>
+    <ID>LongMethod:DnsViewModel.kt:DnsViewModel$@Suppress("kotlin:S3776") fun performLookup</ID>
+    <ID>LongMethod:ErrorTextMapper.kt:ErrorTextMapper$@Suppress("kotlin:S1479") private fun ErrorCode.stringResourceId: Int</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable fun HomeScreen</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable private fun HomeHero</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable private fun ToolTile</ID>
+    <ID>LongMethod:HttpProbeScreen.kt:@Composable fun HttpProbeScreen</ID>
+    <ID>LongMethod:HttpProbeScreen.kt:@Composable private fun HttpProbeSuccessContent</ID>
+    <ID>LongMethod:HttpProbeScreen.kt:@Composable private fun StatusBannerCard</ID>
+    <ID>LongMethod:HttpProbeScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun HttpProbeInputCard</ID>
+    <ID>LongMethod:HttpProbeViewModel.kt:HttpProbeViewModel$@Suppress("kotlin:S3776") fun send</ID>
+    <ID>LongMethod:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$@Test fun `hostname resolution shares reverse dns production pool capacity and recovers after queued cancellation`</ID>
+    <ID>LongMethod:LanScanScreen.kt:@Composable @OptIn(ExperimentalLayoutApi::class) private fun HostDetailPanel</ID>
+    <ID>LongMethod:LanScanScreen.kt:@Composable private fun LanInputCard</ID>
+    <ID>LongMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun LanScreen</ID>
+    <ID>LongMethod:LanScanViewModel.kt:LanScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LongMethod:LinkInfoProvider.kt:LinkInfoProvider$fun getLinkInfo: LinkInfo?</ID>
+    <ID>LongMethod:MainActivity.kt:@Composable fun NetLabApp</ID>
+    <ID>LongMethod:MdnsDiscoveryScreen.kt:@Composable private fun HeroCard</ID>
+    <ID>LongMethod:MdnsDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MdnsDiscoveryScreen</ID>
+    <ID>LongMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LongMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
+    <ID>LongMethod:MdnsRepositoryImplIoTest.kt:MdnsRepositoryImplIoTest$@Test fun `deadline during a backpressured service batch counts only sent services`</ID>
+    <ID>LongMethod:MoreToolsSheet.kt:@Composable private fun ToolSheetRow</ID>
+    <ID>LongMethod:MoreToolsSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MoreToolsSheet</ID>
+    <ID>LongMethod:NetInfoCards.kt:@Composable @Suppress("FunctionNaming", "ktlint:standard:function-naming") internal fun NetInfoIpCard</ID>
+    <ID>LongMethod:NetworkStatusBanner.kt:@Composable fun NetworkStatusBanner</ID>
+    <ID>LongMethod:OperationAvailabilityTest.kt:OperationAvailabilityTest$@Test fun `unvalidated connectivity permits bounded attempt with advisory`</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable fun PingScreen</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable private fun PacketRow</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable private fun PingFinishedPanel</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable private fun PingInputCard</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable private fun RttChartCard</ID>
+    <ID>LongMethod:PingScreen.kt:@Composable private fun StatsCard</ID>
+    <ID>LongMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startContinuousPing</ID>
+    <ID>LongMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startNormalPing</ID>
+    <ID>LongMethod:PortScanViewModel.kt:PortScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LongMethod:PortScanViewModelTest.kt:PortScanViewModelTest.StartScanStateTransitions$@Test fun `repository deadline after a completed probe finishes with the collected partial summary`</ID>
+    <ID>LongMethod:PortsScreen.kt:@Composable private fun PortResultRow</ID>
+    <ID>LongMethod:PortsScreen.kt:@Composable private fun PortScanProgressCard</ID>
+    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PortScanSummaryCard</ID>
+    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") fun PortsScreen</ID>
+    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") private fun PortScanInputCard</ID>
+    <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
+    <ID>LongMethod:SpeedTestScreen.kt:@Composable fun SpeedTestScreen</ID>
+    <ID>LongMethod:SpeedTestScreen.kt:@Composable private fun SpeedTestIdleContent</ID>
+    <ID>LongMethod:SpeedTestViewModel.kt:SpeedTestViewModel$@Suppress("kotlin:S3776") fun startTest</ID>
+    <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable fun SubnetCalculatorScreen</ID>
+    <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable private fun SubnetOverviewCard</ID>
+    <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable private fun SubnetPropertiesCard</ID>
+    <ID>LongMethod:TlsInspectorScreen.kt:@Composable fun TlsInspectorScreen</ID>
+    <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun CertificateCard</ID>
+    <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun CertificateDetails</ID>
+    <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun TlsInputSection</ID>
+    <ID>LongMethod:TlsInspectorViewModel.kt:TlsInspectorViewModel$@Suppress("kotlin:S3776") fun inspect</ID>
+    <ID>LongMethod:TlsInspectorViewModelTest.kt:TlsInspectorViewModelTest$@Test fun `invalid typed handoff stays editable and valid host port replacement restores`</ID>
+    <ID>LongMethod:ToolHeroHeader.kt:@Composable fun ToolHeroHeader</ID>
+    <ID>LongMethod:TopologyDiscoveryScreen.kt:@Composable private fun TopologyCanvas</ID>
+    <ID>LongMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") private fun TopologyScreenContent</ID>
+    <ID>LongMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NodeDetailSheet</ID>
+    <ID>LongMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$@Suppress("kotlin:S3776") fun startDiscovery</ID>
+    <ID>LongMethod:TracerouteAggregateConcurrencyTest.kt:TracerouteAggregateConcurrencyTest$@OptIn(ExperimentalCoroutinesApi::class) @Test fun `native probes and enrichment share the caller concurrency budget through cancellation`</ID>
+    <ID>LongMethod:TracerouteScreen.kt:@Composable @Suppress("kotlin:S3776") private fun HopCard</ID>
+    <ID>LongMethod:TracerouteScreen.kt:@Composable fun TracerouteScreen</ID>
+    <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TracerouteInputCard</ID>
+    <ID>LongMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
+    <ID>LongMethod:UpnpDeviceCards.kt:@Composable internal fun UpnpPortMappingCard</ID>
+    <ID>LongMethod:WakeOnLanScreen.kt:@Composable fun WakeOnLanScreen</ID>
+    <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolInputCard</ID>
+    <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolSuccessCard</ID>
+    <ID>LongMethod:WatcherFormSheet.kt:@Composable internal fun WatcherFormSheet</ID>
+    <ID>LongMethod:WatcherScreen.kt:@Composable fun WatcherScreen</ID>
+    <ID>LongMethod:WatcherScreen.kt:@Composable private fun WatcherSummaryStrip</ID>
+    <ID>LongMethod:WatcherScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun WatcherEmptyState</ID>
+    <ID>LongMethod:WatcherTargetCard.kt:@Composable internal fun WatcherTargetCard</ID>
+    <ID>LongMethod:WhoisScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun DomainResultCard</ID>
+    <ID>LongMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun WhoisScreen</ID>
+    <ID>LongMethod:WhoisViewModel.kt:WhoisViewModel$@Suppress("kotlin:S3776") private fun startLookup</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiHeader</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiNetworkCard</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiSpectrumCard</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiSuccessScreen</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WifiScanScreen</ID>
+    <ID>LongMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun WifiApDetailSheet</ID>
+    <ID>LongMethod:WifiScanViewModel.kt:WifiScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LoopWithTooManyJumpStatements:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TopologyDiscoveryScreen.kt:for</ID>
+    <ID>MagicNumber:AppNavigation.kt:4</ID>
+    <ID>MagicNumber:AppNavigation.kt:6</ID>
+    <ID>MagicNumber:AppNavigation.kt:8</ID>
+    <ID>MagicNumber:CrashActivity.kt:0.35f</ID>
+    <ID>MagicNumber:CrashActivity.kt:0.65f</ID>
+    <ID>MagicNumber:CrashReportBuilder.kt:CrashReportBuilder$1024</ID>
+    <ID>MagicNumber:DebugLogScreen.kt:400</ID>
+    <ID>MagicNumber:DebugLogScreen.kt:6</ID>
+    <ID>MagicNumber:DnsScreen.kt:200</ID>
+    <ID>MagicNumber:DnsScreen.kt:300</ID>
+    <ID>MagicNumber:DnsScreen.kt:4</ID>
+    <ID>MagicNumber:DnsScreen.kt:8</ID>
+    <ID>MagicNumber:DnsViewModel.kt:DnsViewModel$253</ID>
+    <ID>MagicNumber:ErrorTextMapper.kt:3</ID>
+    <ID>MagicNumber:FormatUtils.kt:1024</ID>
+    <ID>MagicNumber:FormatUtils.kt:1024.0</ID>
+    <ID>MagicNumber:HomeNetworkCard.kt:0.55f</ID>
+    <ID>MagicNumber:HomeNetworkCard.kt:0.5f</ID>
+    <ID>MagicNumber:HomeNetworkCard.kt:0.6f</ID>
+    <ID>MagicNumber:HomeNetworkCard.kt:0.8f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0.4f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0.62f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0.82f</ID>
+    <ID>MagicNumber:HomeScreen.kt:12f</ID>
+    <ID>MagicNumber:HomeScreen.kt:205f</ID>
+    <ID>MagicNumber:HomeScreen.kt:24f</ID>
+    <ID>MagicNumber:HomeScreen.kt:300f</ID>
+    <ID>MagicNumber:HomeScreen.kt:38f</ID>
+    <ID>MagicNumber:HostNextSteps.kt:443</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:0.4f</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:0.6f</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:150</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:200</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:299</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:3</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:300</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:399</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:4</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:400</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:499</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:500</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:599</ID>
+    <ID>MagicNumber:HttpProbeScreen.kt:800</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:200</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:201</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:204</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:299</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:300</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:301</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:302</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:303</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:304</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:307</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:308</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:399</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:400</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:401</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:403</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:404</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:405</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:408</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:429</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:499</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:500</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:502</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:503</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:504</ID>
+    <ID>MagicNumber:HttpStatusMeaning.kt:599</ID>
+    <ID>MagicNumber:IcmpenguinIcmpProbe.kt:1_000L</ID>
+    <ID>MagicNumber:IcmpenguinPingEngine.kt:11</ID>
+    <ID>MagicNumber:LanScanScreen.kt:0.4f</ID>
+    <ID>MagicNumber:LanScanScreen.kt:0.6f</ID>
+    <ID>MagicNumber:LanScanScreen.kt:110</ID>
+    <ID>MagicNumber:LanScanScreen.kt:139</ID>
+    <ID>MagicNumber:LanScanScreen.kt:143</ID>
+    <ID>MagicNumber:LanScanScreen.kt:200</ID>
+    <ID>MagicNumber:LanScanScreen.kt:21</ID>
+    <ID>MagicNumber:LanScanScreen.kt:22</ID>
+    <ID>MagicNumber:LanScanScreen.kt:23</ID>
+    <ID>MagicNumber:LanScanScreen.kt:25</ID>
+    <ID>MagicNumber:LanScanScreen.kt:250</ID>
+    <ID>MagicNumber:LanScanScreen.kt:256L</ID>
+    <ID>MagicNumber:LanScanScreen.kt:3306</ID>
+    <ID>MagicNumber:LanScanScreen.kt:3389</ID>
+    <ID>MagicNumber:LanScanScreen.kt:400</ID>
+    <ID>MagicNumber:LanScanScreen.kt:443</ID>
+    <ID>MagicNumber:LanScanScreen.kt:445</ID>
+    <ID>MagicNumber:LanScanScreen.kt:53</ID>
+    <ID>MagicNumber:LanScanScreen.kt:5900</ID>
+    <ID>MagicNumber:LanScanScreen.kt:6</ID>
+    <ID>MagicNumber:LanScanScreen.kt:80</ID>
+    <ID>MagicNumber:LanScanScreen.kt:8080</ID>
+    <ID>MagicNumber:LanScanScreen.kt:8443</ID>
+    <ID>MagicNumber:LanScanViewModel.kt:LanScanViewModel$100</ID>
+    <ID>MagicNumber:LanScanViewModel.kt:LanScanViewModel$10_000</ID>
+    <ID>MagicNumber:LanScanViewModel.kt:LanScanViewModel$50</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$0xFF</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$16</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$24</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$255</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$32</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$4</ID>
+    <ID>MagicNumber:LinkInfoProvider.kt:LinkInfoMapper$8</ID>
+    <ID>MagicNumber:MdnsDiscoveryScreen.kt:200</ID>
+    <ID>MagicNumber:MdnsDiscoveryScreen.kt:300</ID>
+    <ID>MagicNumber:MdnsDiscoveryScreen.kt:40</ID>
+    <ID>MagicNumber:MdnsDiscoveryScreen.kt:400</ID>
+    <ID>MagicNumber:OnboardingSheet.kt:300</ID>
+    <ID>MagicNumber:OnboardingSheet.kt:4</ID>
+    <ID>MagicNumber:PingCsvSerializer.kt:PingCsvSerializer$3</ID>
+    <ID>MagicNumber:PingScreen.kt:0.04f</ID>
+    <ID>MagicNumber:PingScreen.kt:200</ID>
+    <ID>MagicNumber:PingScreen.kt:300</ID>
+    <ID>MagicNumber:PingScreen.kt:8</ID>
+    <ID>MagicNumber:PingViewModel.kt:PingViewModel$100</ID>
+    <ID>MagicNumber:PingViewModel.kt:PingViewModel$1_472</ID>
+    <ID>MagicNumber:PingViewModel.kt:PingViewModel$255</ID>
+    <ID>MagicNumber:PingViewModel.kt:PingViewModel$30_000</ID>
+    <ID>MagicNumber:PortScanViewModel.kt:PortScanViewModel$100</ID>
+    <ID>MagicNumber:PortScanViewModel.kt:PortScanViewModel$2_000</ID>
+    <ID>MagicNumber:PortScanViewModel.kt:PortScanViewModel$30_000</ID>
+    <ID>MagicNumber:PortScanViewModel.kt:PortScanViewModel$500</ID>
+    <ID>MagicNumber:PortsScreen.kt:200</ID>
+    <ID>MagicNumber:PortsScreen.kt:300</ID>
+    <ID>MagicNumber:PortsScreen.kt:5</ID>
+    <ID>MagicNumber:PortsScreen.kt:6</ID>
+    <ID>MagicNumber:RadarScope.kt:0.018f</ID>
+    <ID>MagicNumber:RadarScope.kt:0.035f</ID>
+    <ID>MagicNumber:RadarScope.kt:0.075f</ID>
+    <ID>MagicNumber:RadarScope.kt:0.8f</ID>
+    <ID>MagicNumber:RadarScope.kt:30</ID>
+    <ID>MagicNumber:RadarScope.kt:360</ID>
+    <ID>MagicNumber:RadarScope.kt:360f</ID>
+    <ID>MagicNumber:SettingsScreen.kt:250</ID>
+    <ID>MagicNumber:SettingsScreen.kt:3</ID>
+    <ID>MagicNumber:SettingsScreen.kt:300</ID>
+    <ID>MagicNumber:SettingsScreen.kt:60L</ID>
+    <ID>MagicNumber:SettingsScreen.kt:8</ID>
+    <ID>MagicNumber:SpeedTestScreen.kt:200</ID>
+    <ID>MagicNumber:SpeedTestScreen.kt:300</ID>
+    <ID>MagicNumber:SpeedTestScreen.kt:4</ID>
+    <ID>MagicNumber:SpeedTestScreen.kt:400</ID>
+    <ID>MagicNumber:SpeedTestScreen.kt:50</ID>
+    <ID>MagicNumber:SpeedVerdict.kt:4.0</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:0.5f</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:150</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:200</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:3</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:300</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:4</ID>
+    <ID>MagicNumber:SubnetCalculatorScreen.kt:8</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:0.4f</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:0.6f</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:150</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:200</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:300</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:4</ID>
+    <ID>MagicNumber:TlsInspectorScreen.kt:400</ID>
+    <ID>MagicNumber:ToolHeroHeader.kt:4</ID>
+    <ID>MagicNumber:ToolIntent.kt:ToolPort.Companion$65535</ID>
+    <ID>MagicNumber:ToolIntent.kt:ToolSubnet.Companion$128</ID>
+    <ID>MagicNumber:ToolIntent.kt:ToolSubnet.Companion$32</ID>
+    <ID>MagicNumber:ToolIntentCodec.kt:ToolIntentCodec$3</ID>
+    <ID>MagicNumber:ToolIntentCodec.kt:ToolIntentCodec$4</ID>
+    <ID>MagicNumber:ToolIntentCodec.kt:ToolIntentCodec$5</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:0.4f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:0.6f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:18f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:22f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:28f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:300</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:3f</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:400</ID>
+    <ID>MagicNumber:TopologyDiscoveryScreen.kt:8</ID>
+    <ID>MagicNumber:TracerouteScreen.kt:10_000</ID>
+    <ID>MagicNumber:TracerouteScreen.kt:1_000</ID>
+    <ID>MagicNumber:TracerouteScreen.kt:200</ID>
+    <ID>MagicNumber:TracerouteScreen.kt:300</ID>
+    <ID>MagicNumber:TracerouteScreen.kt:6</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$1472</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$1_000_000L</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$30_000</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$5</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$500</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$56</ID>
+    <ID>MagicNumber:TracerouteViewModel.kt:TracerouteViewModel$64</ID>
+    <ID>MagicNumber:WakeOnLanScreen.kt:150</ID>
+    <ID>MagicNumber:WakeOnLanScreen.kt:250</ID>
+    <ID>MagicNumber:WakeOnLanScreen.kt:4</ID>
+    <ID>MagicNumber:WakeOnLanScreen.kt:400</ID>
+    <ID>MagicNumber:WakeOnLanScreen.kt:6</ID>
+    <ID>MagicNumber:WakeOnLanViewModel.kt:WakeOnLanViewModel$5</ID>
+    <ID>MagicNumber:WatcherScreen.kt:12</ID>
+    <ID>MagicNumber:WatcherScreen.kt:8</ID>
+    <ID>MagicNumber:WatcherTargetCard.kt:0.35f</ID>
+    <ID>MagicNumber:WatcherTargetCard.kt:0.5f</ID>
+    <ID>MagicNumber:WatcherTargetCard.kt:0.8f</ID>
+    <ID>MagicNumber:WhoisScreen.kt:0.4f</ID>
+    <ID>MagicNumber:WhoisScreen.kt:0.6f</ID>
+    <ID>MagicNumber:WhoisScreen.kt:180</ID>
+    <ID>MagicNumber:WhoisScreen.kt:200</ID>
+    <ID>MagicNumber:WhoisScreen.kt:30</ID>
+    <ID>MagicNumber:WhoisScreen.kt:300</ID>
+    <ID>MagicNumber:WhoisScreen.kt:4</ID>
+    <ID>MagicNumber:WhoisScreen.kt:8</ID>
+    <ID>MagicNumber:WhoisScreen.kt:90</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:0.45f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:0.55f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:100</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:11</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:117</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:14</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:149</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:165</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:181</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2395f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2412f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2437f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2462f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2484f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:2495f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:30f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:36</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:37</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:4</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:50f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5150f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5180f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5320f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5500f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5745f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5825f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5895f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5925f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:5955f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:6</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:600f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:6135f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:6315f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:64</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:6545f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:6885f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:70f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:7125f</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:73</ID>
+    <ID>MagicNumber:WifiScanScreen.kt:90f</ID>
+    <ID>MatchingDeclarationName:DnsScreen.kt:DnsScreenTestTags</ID>
+    <ID>MatchingDeclarationName:HomeNetworkCard.kt:HomeNetworkCardTestTags</ID>
+    <ID>MatchingDeclarationName:HomeScreen.kt:HomeScreenTestTags</ID>
+    <ID>MatchingDeclarationName:HttpProbeScreen.kt:HttpProbeScreenTestTags</ID>
+    <ID>MatchingDeclarationName:LanAutoScan.kt:LanAutoScanConditions</ID>
+    <ID>MatchingDeclarationName:Motion.kt:AppMotion</ID>
+    <ID>MatchingDeclarationName:NetworkStatusBanner.kt:NetworkStatusScope</ID>
+    <ID>MatchingDeclarationName:PingChartGeometry.kt:PingChartSample</ID>
+    <ID>MatchingDeclarationName:PingScreen.kt:PingScreenTestTags</ID>
+    <ID>MatchingDeclarationName:PortsScreen.kt:PortsScreenTestTags</ID>
+    <ID>MatchingDeclarationName:ToolHelpSheet.kt:HelpSection</ID>
+    <ID>MatchingDeclarationName:ToolStateAnnouncer.kt:ToolAnnouncementPhase</ID>
+    <ID>MatchingDeclarationName:WakeOnLanScreen.kt:WakeOnLanScreenTestTags</ID>
+    <ID>MatchingDeclarationName:WatcherAlerts.kt:WatcherAlertsAccess</ID>
+    <ID>MaxLineLength:AppPreferenceKeysTest.kt:AppPreferenceKeysTest$@Test fun `ONBOARDING_COMPLETED key name`</ID>
+    <ID>MaxLineLength:AppPreferenceKeysTest.kt:AppPreferenceKeysTest$@Test fun `RECENT_TOPOLOGY_SEEDS key name`</ID>
+    <ID>MaxLineLength:AppPreferenceKeysTest.kt:AppPreferenceKeysTest$@Test fun `RECENT_TRACEROUTE_HOSTS key name`</ID>
+    <ID>MaxLineLength:AppPreferenceKeysTest.kt:AppPreferenceKeysTest$@Test fun `WIFI_REFRESH_INTERVAL_MS key name`</ID>
+    <ID>MaxLineLength:CrashActivity.kt:CrashActivity$onCopy = { copyToClipboard(buildFullReport(exceptionClass, exceptionMessage, threadName, timestamp, stackTrace)) }</ID>
+    <ID>MaxLineLength:CrashActivity.kt:CrashActivity$onShare = { shareReport(buildFullReport(exceptionClass, exceptionMessage, threadName, timestamp, stackTrace)) }</ID>
+    <ID>MaxLineLength:CrashActivity.kt:CrashDetailRow(label = stringResource(R.string.crash_label_exception), value = exceptionClass.substringAfterLast('.'))</ID>
+    <ID>MaxLineLength:CrashActivity.kt:CrashDetailRow(label = stringResource(R.string.crash_label_message), value = exceptionMessage)</ID>
+    <ID>MaxLineLength:CrashReportBuilder.kt:CrashReportBuilder$"(?i)(?&lt;![A-Z0-9_])[\\\"']?(authorization|proxy-authorization|cookie|set-cookie|password|passwd|pwd|token|access[_-]?token|refresh[_-]?token|api[_-]?key|secret)[\\\"']?\\s*[:=]\\s*(?:\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;}]+)"</ID>
+    <ID>MaxLineLength:CrashReportBuilder.kt:CrashReportBuilder$"(?im)\\b(authorization|proxy-authorization|cookie|set-cookie)[ \\t]*[:=](?:[ \\t]*[^ \\t\\r\\n][^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*|[ \\t]*\\r?\\n[^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*)?"</ID>
+    <ID>MaxLineLength:DebugLogScreen.kt:onClick = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("", logContent))) } }</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.A -&gt; MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.AAAA -&gt; MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.CNAME -&gt; MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.MX -&gt; MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.NS -&gt; MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.PTR -&gt; MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.SRV -&gt; MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer</ID>
+    <ID>MaxLineLength:DnsScreen.kt:HelpSection(stringResource(R.string.help_dns_what_heading), stringResource(R.string.help_dns_what_body))</ID>
+    <ID>MaxLineLength:HomeNetworkCard.kt:Icon(Icons.Default.Devices, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))</ID>
+    <ID>MaxLineLength:HomeNetworkCard.kt:Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))</ID>
+    <ID>MaxLineLength:HomeNetworkCard.kt:val padding = if (compact) Modifier.padding(horizontal = 14.dp, vertical = 8.dp) else Modifier.padding(14.dp)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:style = if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall</ID>
+    <ID>MaxLineLength:HomeViewModel.kt:HomeViewModel$private suspend fun readLink: LinkInfo?</ID>
+    <ID>MaxLineLength:HomeViewModelTest.kt:HomeViewModelTest$(viewModel.network.first { it is HomeNetworkState.Ready &amp;&amp; matches(it.summary) } as HomeNetworkState.Ready)</ID>
+    <ID>MaxLineLength:HomeViewModelTest.kt:HomeViewModelTest$private val status = MutableStateFlow(NetworkStatus(hasInternet = true, hasLocalNetwork = true, transport = Transport.WIFI))</ID>
+    <ID>MaxLineLength:HostNextSteps.kt:Icon(step.icon(), contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize))</ID>
+    <ID>MaxLineLength:HttpProbeModule.kt:HttpProbeModule$fun</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:HelpSection(stringResource(R.string.help_httprobe_what_heading), stringResource(R.string.help_httprobe_what_body))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:Icon(Icons.Default.Add, contentDescription = stringResource(R.string.httprobe_add_header), modifier = Modifier.size(20.dp))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:LabeledValue(stringResource(R.string.httprobe_timing_ttfb), stringResource(R.string.httprobe_timing_value_ms, totalTtfb))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.FAIL -&gt; Icon(Icons.Default.Clear, null, modifier = modifier, tint = MaterialTheme.colorScheme.error)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.FAIL -&gt; Triple(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error, stringResource(R.string.security_rating_fail))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.INFO -&gt; Icon(Icons.Default.Info, null, modifier = modifier, tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.INFO -&gt; Triple(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(R.string.security_rating_info))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.PASS -&gt; Triple(StatusGoodDeep.copy(alpha = 0.12f), StatusGoodDeep, stringResource(R.string.security_rating_pass))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecurityRating.WARN -&gt; Triple(StatusWarnDeep.copy(alpha = 0.12f), StatusWarnDeep, stringResource(R.string.security_rating_warn))</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecuritySummaryChip(count = failCount, label = stringResource(R.string.security_rating_fail), color = MaterialTheme.colorScheme.error)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecuritySummaryChip(count = passCount, label = stringResource(R.string.security_rating_pass), color = StatusGoodDeep)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:SecuritySummaryChip(count = warnCount, label = stringResource(R.string.security_rating_warn), color = StatusWarnDeep)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:contentDescription = stringResource(if (expanded) R.string.action_collapse else R.string.action_expand)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:contentDescription = stringResource(if (uiState.headersExpanded) R.string.action_collapse else R.string.action_expand)</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:imageVector = if (uiState.headersExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:label = { Text(stringResource(R.string.httprobe_header_key), style = MaterialTheme.typography.labelSmall) }</ID>
+    <ID>MaxLineLength:HttpProbeScreen.kt:label = { Text(stringResource(R.string.httprobe_header_value), style = MaterialTheme.typography.labelSmall) }</ID>
+    <ID>MaxLineLength:HttpProbeViewModelTest.kt:HttpProbeViewModelTest$val invalidVm = HttpProbeViewModel(useCase, recentHostsRepository, savedStateHandle = SavedStateHandle(args))</ID>
+    <ID>MaxLineLength:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$assertEquals(0, hostnameResolverCalls.get(), "the recovered task should remain queued behind active work")</ID>
+    <ID>MaxLineLength:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$assertInstanceOf(com.digiinn360.netlab.core.network.operation.OperationDeadlineExceededException::class.java, failure)</ID>
+    <ID>MaxLineLength:LanScanScreen.kt:HelpSection(stringResource(R.string.help_lan_what_heading), stringResource(R.string.help_lan_what_body))</ID>
+    <ID>MaxLineLength:LanScanViewModel.kt:LanScanViewModel$AppLogger.d(TAG, "startScan: host found – ip=${result.host.ip} ping=${result.host.pingTimeMs}ms ports=${result.host.openPorts}")</ID>
+    <ID>MaxLineLength:LanScanViewModel.kt:LanScanViewModel$AppLogger.i(TAG, "startScan: scan complete – scanned=${result.summary.totalScanned} alive=${result.summary.aliveHosts} duration=${result.summary.scanDurationMs}ms")</ID>
+    <ID>MaxLineLength:LanScanViewModel.kt:LanScanViewModel$AppLogger.i(TAG, "startScan: subnet=${params.subnet} timeoutMs=${params.timeoutMs} concurrency=${params.concurrency}")</ID>
+    <ID>MaxLineLength:LanScanViewModel.kt:LanScanViewModel$if</ID>
+    <ID>MaxLineLength:LanScanViewModel.kt:LanScanViewModel$runCatching { linkInfoProvider?.localNetworkPermissionAllowed() == true }.getOrDefault(false)</ID>
+    <ID>MaxLineLength:LanScanViewModelTest.kt:LanScanViewModelTest.StartScanStateTransitions$withTimeout(2_000) { viewModel.uiState.first { it is LanScanUiState.Scanning &amp;&amp; it.hosts.isNotEmpty() } }</ID>
+    <ID>MaxLineLength:LanScanViewModelTest.kt:LanScanViewModelTest.StopAndClear$withTimeout(2_000) { viewModel.uiState.first { it is LanScanUiState.Scanning &amp;&amp; it.hosts.isNotEmpty() } }</ID>
+    <ID>MaxLineLength:MdnsDiscoveryScreen.kt:HelpSection(stringResource(R.string.help_mdns_what_heading), stringResource(R.string.help_mdns_what_body))</ID>
+    <ID>MaxLineLength:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$if (activeScanGeneration == generation &amp;&amp; state.isScanning) state.copy(elapsedMs = elapsedMs) else state</ID>
+    <ID>MaxLineLength:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$val existing = state.services.indexOfFirst { it.instanceName == update.service.instanceName }</ID>
+    <ID>MaxLineLength:MdnsDiscoveryViewModelTest.kt:MdnsDiscoveryViewModelTest.StartScan$every { useCase(any(), any()) } returns flow { throw LocalNetworkPermissionDeniedException(SecurityException("denied")) }</ID>
+    <ID>MaxLineLength:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$if</ID>
+    <ID>MaxLineLength:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$operationSession.cancellationReason != com.digiinn360.netlab.core.network.operation.CancellationReason.DEADLINE_EXCEEDED</ID>
+    <ID>MaxLineLength:MdnsRepositoryImplCancellationTest.kt:MdnsRepositoryImplCancellationTest$"Close failure missing from chain: ${failure.describeFailureChain()}; closeCount=${socket.closeCount.get()}"</ID>
+    <ID>MaxLineLength:MdnsRepositoryImplCancellationTest.kt:MdnsRepositoryImplCancellationTest$"Expected typed deadline, got ${failure?.javaClass?.name}: ${failure?.message}; reason=${session.cancellationReason}"</ID>
+    <ID>MaxLineLength:MdnsRepositoryImplCancellationTest.kt:MdnsRepositoryImplCancellationTest$assertTrue(lock.releasedSignal.await(1, TimeUnit.SECONDS), "stopScan did not release multicast lock")</ID>
+    <ID>MaxLineLength:MoreToolsSheet.kt:ToolSection(R.string.more_section_diagnostics, listOf("ping", "traceroute", "ports", "dns", "netinfo", "watcher"))</ID>
+    <ID>MaxLineLength:Motion.kt:AppMotion$fun</ID>
+    <ID>MaxLineLength:NetLabApp.kt:NetLabApp$AppLogger.i("App", "NetLab360 started (versionName=${packageManager.getPackageInfo(packageName, 0).versionName})")</ID>
+    <ID>MaxLineLength:NetworkModule.kt:NetworkModule$fun</ID>
+    <ID>MaxLineLength:NetworkStatusProviderTest.kt:NetworkStatusProviderTest$assertEquals(NetworkErrorKind.LOCAL_NETWORK_PERMISSION_DENIED, IllegalStateException("wrapper", typed).toNetworkErrorKind())</ID>
+    <ID>MaxLineLength:OwnNetworkPrefillTest.kt:OwnNetworkPrefillTest$private suspend fun &lt;T&gt; StateFlow&lt;T&gt;.await: T</ID>
+    <ID>MaxLineLength:OwnNetworkPrefillTest.kt:OwnNetworkPrefillTest.Topology$memory.put(TOPOLOGY_SESSION_KEY, TopologySessionSnapshot(seed = "10.0.0.1", state = TopologyUiState.Idle))</ID>
+    <ID>MaxLineLength:OwnNetworkPrefillTest.kt:OwnNetworkPrefillTest.WakeOnLan$val vm = WakeOnLanViewModel(mockk&lt;WakeOnLanUseCase&gt;(), linkInfoProvider = provider(link = null)).tracked()</ID>
+    <ID>MaxLineLength:PingMethodInsights.kt:internal</ID>
+    <ID>MaxLineLength:PingMethodInsightsTest.kt:PingMethodInsightsTest$assertEquals(PingVerdictLevel.FAIR, pingVerdict(stats(avgMs = 20.0, jitterMs = 20.0), false, PingMethod.TCP)?.level)</ID>
+    <ID>MaxLineLength:PingMethodSettings.kt:internal</ID>
+    <ID>MaxLineLength:PingMethodViewModelTest.kt:PingMethodViewModelTest$val silent = PingStats(sent = 4, received = 0, lossPercent = 100f, minMs = 0, maxMs = 0, avgMs = 0.0, jitterMs = 0.0)</ID>
+    <ID>MaxLineLength:PingModule.kt:PingModule$fun</ID>
+    <ID>MaxLineLength:PingScreen.kt:"${pingRowRtt(packet.rtTimeMs, packet.rtTimeMicros) ?: stringResource(R.string.ping_rtt_sub_ms)} "</ID>
+    <ID>MaxLineLength:PingScreen.kt:HelpSection(stringResource(R.string.help_ping_what_heading), stringResource(R.string.help_ping_what_body))</ID>
+    <ID>MaxLineLength:PingScreen.kt:contentDescription = stringResource(if (showRaw) R.string.action_collapse else R.string.action_expand)</ID>
+    <ID>MaxLineLength:PingViewModelTest.kt:PingViewModelTest.RecentHosts$val packet = PingPacketResult(sequence = 1, host = "example.com", status = PingStatus.SUCCESS, rtTimeMs = 10L)</ID>
+    <ID>MaxLineLength:PortScanViewModel.kt:PortScanViewModel$if (hostEditedByUser || _host.value.isNotEmpty() || _uiState.value !is PortScanUiState.Idle) return@launch</ID>
+    <ID>MaxLineLength:PortScanViewModel.kt:PortScanViewModel$withContext(Dispatchers.IO) { runCatching { linkInfoProvider.getLinkInfo()?.gatewayIp }.getOrNull() }</ID>
+    <ID>MaxLineLength:PortsScreen.kt:HelpSection(stringResource(R.string.help_portscan_what_heading), stringResource(R.string.help_portscan_what_body))</ID>
+    <ID>MaxLineLength:PortsScreen.kt:listOf(R.string.ports_legend_open, R.string.ports_legend_closed, R.string.ports_legend_filtered)</ID>
+    <ID>MaxLineLength:PrivacyAndUiCopyTest.kt:PrivacyAndUiCopyTest$root.resolve("core-network/src/main/kotlin/com/digiinn360/netlab/core/network/dns/DnsRecordType.kt")</ID>
+    <ID>MaxLineLength:PrivacyAndUiCopyTest.kt:PrivacyAndUiCopyTest$root.resolve("core-network/src/main/kotlin/com/digiinn360/netlab/core/network/dns/DnsServer.kt")</ID>
+    <ID>MaxLineLength:PrivacyAndUiCopyTest.kt:PrivacyAndUiCopyTest$root.resolve("core-network/src/main/kotlin/com/digiinn360/netlab/core/network/httprobe/HttpSecurityAnalyzer.kt")</ID>
+    <ID>MaxLineLength:PrivacyAndUiCopyTest.kt:PrivacyAndUiCopyTest$root.resolve("core-network/src/main/kotlin/com/digiinn360/netlab/core/network/wifi/WifiStandard.kt")</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:HelpSection(stringResource(R.string.help_speedtest_what_heading), stringResource(R.string.help_speedtest_what_body))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:Text("$connectMs ${stringResource(R.string.speedtest_ms_suffix)}", style = MaterialTheme.typography.labelMedium)</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:Text(stringResource(R.string.speedtest_connect_latency), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:Text(text = label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:Text(text = label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:appendLine("Latency under download load: %.1f ms avg / %d samples".format(result.loadedLatencyDown.avgMs, result.loadedLatencyDown.samples.size))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:appendLine("Latency under upload load: %.1f ms avg / %d samples".format(result.loadedLatencyUp.avgMs, result.loadedLatencyUp.samples.size))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:leadingIcon = if (value == selected) ({ Icon(Icons.Default.Speed, contentDescription = null) }) else null</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:result.serverInfo?.let { appendLine("Server: ${it.colo ?: "Cloudflare"} · ${it.asn ?: "ASN unavailable"}${it.country?.let { country -&gt; " · $country" } ?: ""}") }</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_avg_speed) to ONE_DECIMAL_WITH_UNIT.format(result.avgMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_peak_speed) to ONE_DECIMAL_WITH_UNIT.format(result.peakMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:text = stringResource(R.string.speedtest_server_info, info.colo ?: stringResource(R.string.speedtest_server_global_edge), asn)</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:text = stringResource(if (state.phase == SpeedTestPhase.DOWNLOAD) R.string.speedtest_loaded_latency_download else R.string.speedtest_loaded_latency_upload)</ID>
+    <ID>MaxLineLength:SpeedTestViewModelTest.kt:SpeedTestViewModelTest.StartTest$SpeedTestEvent.LoadedLatencyFinished(SpeedTestPhase.DOWNLOAD, LatencyStats.compute(listOf(LatencySample(1, 24))))</ID>
+    <ID>MaxLineLength:SpeedTestViewModelTest.kt:SpeedTestViewModelTest.StartTest$SpeedTestEvent.LoadedLatencyFinished(SpeedTestPhase.UPLOAD, LatencyStats.compute(listOf(LatencySample(1, 30))))</ID>
+    <ID>MaxLineLength:SpeedTestViewModelTest.kt:SpeedTestViewModelTest.StartTest$dataStore.data.first { it[AppPreferenceKeys.SPEEDTEST_DOWN_STREAMS] == 6 &amp;&amp; it[AppPreferenceKeys.SPEEDTEST_UP_STREAMS] == 3 }</ID>
+    <ID>MaxLineLength:SpeedVerdict.kt:Triple(Icons.Default.CheckCircle, MaterialTheme.colorScheme.tertiary, R.string.speed_verdict_ok)</ID>
+    <ID>MaxLineLength:SpeedVerdict.kt:Triple(Icons.Default.Warning, MaterialTheme.colorScheme.secondary, R.string.speed_verdict_marginal)</ID>
+    <ID>MaxLineLength:SubnetCalculatorModule.kt:SubnetCalculatorModule$fun</ID>
+    <ID>MaxLineLength:SubnetCalculatorScreen.kt:HelpSection(stringResource(R.string.help_subnet_what_heading), stringResource(R.string.help_subnet_what_body))</ID>
+    <ID>MaxLineLength:SystemDnsAddressProvider.kt:SystemDnsAddressProvider$privateDnsHost = if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.P) props.privateDnsServerName else null</ID>
+    <ID>MaxLineLength:TlsInspectorModule.kt:TlsInspectorModule$fun</ID>
+    <ID>MaxLineLength:TlsInspectorScreen.kt:HelpSection(stringResource(R.string.help_tls_what_heading), stringResource(R.string.help_tls_what_body))</ID>
+    <ID>MaxLineLength:TlsInspectorScreen.kt:Text(stringResource(R.string.tls_probe_protocols_label), style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:Icon(Icons.Default.Info, contentDescription = null, modifier = Modifier.size(18.dp))</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:contentDescription = stringResource(if (showAuthPassword) R.string.action_hide_password else R.string.action_show_password)</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:contentDescription = stringResource(if (showCommunityPassword) R.string.action_hide_password else R.string.action_show_password)</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:contentDescription = stringResource(if (showPrivPassword) R.string.action_hide_password else R.string.action_show_password)</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:if (showAuthPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:if (showCommunityPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:if (showPrivPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility</ID>
+    <ID>MaxLineLength:TopologyDiscoveryScreen.kt:shape = SegmentedButtonDefaults.itemShape(index = index, count = SnmpVersion.entries.size)</ID>
+    <ID>MaxLineLength:TopologyDiscoveryViewModelTest.kt:TopologyDiscoveryViewModelTest.StartDiscovery$assertEquals("Target IP or hostname must be valid", (viewModel.uiState.value as TopologyUiState.Failure).message)</ID>
+    <ID>MaxLineLength:TopologyModule.kt:TopologyModule$fun</ID>
+    <ID>MaxLineLength:TracerouteScreen.kt:HelpSection(stringResource(R.string.help_traceroute_what_heading), stringResource(R.string.help_traceroute_what_body))</ID>
+    <ID>MaxLineLength:Type.kt:MonoText$val figure = TextStyle(fontFamily = MonoFamily, fontWeight = FontWeight.Medium, fontSize = 16.sp, lineHeight = 22.sp)</ID>
+    <ID>MaxLineLength:Type.kt:MonoText$val figureLarge = TextStyle(fontFamily = MonoFamily, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.02).em)</ID>
+    <ID>MaxLineLength:Type.kt:MonoText$val label = TextStyle(fontFamily = MonoFamily, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.08.em)</ID>
+    <ID>MaxLineLength:UpnpScanState.kt:internal fun UpnpUiState.afterNetworkChange: UpnpUiState</ID>
+    <ID>MaxLineLength:UpnpScanState.kt:internal fun UpnpUiState.withSearchQuery: UpnpUiState</ID>
+    <ID>MaxLineLength:UpnpScanState.kt:uiState.phase == UpnpScanPhase.DONE &amp;&amp; (uiState.stoppedEarly || uiState.truncated) -&gt; ToolAnnouncementPhase.PARTIAL</ID>
+    <ID>MaxLineLength:WakeOnLanScreen.kt:if (broadcastFromNetwork) R.string.wol_broadcast_own_network else R.string.wol_broadcast_hint</ID>
+    <ID>MaxLineLength:WakeOnLanScreen.kt:leadingIcon = { Icon(Icons.Default.Memory, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }</ID>
+    <ID>MaxLineLength:WakeOnLanScreen.kt:permissionDenied = (uiState as? WolUiState.Error)?.networkErrorKind == NetworkErrorKind.LOCAL_NETWORK_PERMISSION_DENIED</ID>
+    <ID>MaxLineLength:WakeOnLanViewModelTest.kt:WakeOnLanViewModelTest$mapOf("intent" to ToolIntentCodec.encode(ToolIntent(ToolDestination.WakeOnLan(mac), ToolSource.LAN)), "mac" to "02:23:45:67:89:AC")</ID>
+    <ID>MaxLineLength:WatcherModule.kt:WatcherModule$fun</ID>
+    <ID>MaxLineLength:WatcherNotifier.kt:WatcherNotifier.Companion$fun</ID>
+    <ID>MaxLineLength:WatcherPresets.kt:WatcherPresets$fun router: WatcherPreset</ID>
+    <ID>MaxLineLength:WatcherTargetCard.kt:internal</ID>
+    <ID>MaxLineLength:WatcherViewModelTest.kt:WatcherViewModelTest$val junk = viewModel(InMemoryWatcherRepository(), savedStateHandle = SavedStateHandle(mapOf("intent" to "junk")))</ID>
+    <ID>MaxLineLength:WhoisScreen.kt:HelpSection(stringResource(R.string.help_whois_what_heading), stringResource(R.string.help_whois_what_body))</ID>
+    <ID>MaxLineLength:WhoisScreen.kt:contentColor = if (young) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer</ID>
+    <ID>MaxLineLength:WifiScanScreen.kt:DetailRow(stringResource(R.string.wifi_detail_standard), "${ap.standard.generationLabel} (${ap.standard.protocolName})")</ID>
+    <ID>MaxLineLength:WifiScanScreen.kt:HelpSection(stringResource(R.string.help_wifi_what_heading), stringResource(R.string.help_wifi_what_body))</ID>
+    <ID>MaxLineLength:WifiScanScreen.kt:drawText(label, topLeft = Offset(x - label.size.width / 2f, size.height - 2.dp.toPx() - label.size.height))</ID>
+    <ID>MaxLineLength:WifiScanScreen.kt:icon = { Icon(Icons.Default.SignalWifiOff, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.tertiary) }</ID>
+    <ID>MaxLineLength:WifiScanScreen.kt:icon = { Icon(Icons.Default.WifiOff, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }</ID>
+    <ID>MaxLineLength:WifiScanViewModelTest.kt:WifiScanViewModelTest.FiltersAndSort$coEvery { wifiScanUseCase(trigger = true, operationSession = any()) } returns stubResult(stubAp(band = WifiBand.BAND_2_4GHZ))</ID>
+    <ID>MaxLineLength:WifiScanViewModelTest.kt:WifiScanViewModelTest.OrderFreeze$coEvery { wifiScanUseCase(trigger = true, operationSession = any()) } returns stubResult()</ID>
+    <ID>MaxLineLength:WifiScanViewModelTest.kt:WifiScanViewModelTest.OrderFreeze$coEvery { wifiScanUseCase(trigger = true, operationSession = any()) } returns stubResult(weakNowStrong, strongNowWeak)</ID>
+    <ID>MaxLineLength:WifiScanViewModelTest.kt:WifiScanViewModelTest.StartScan$coEvery { wifiScanUseCase(trigger = true, operationSession = any()) } returns stubResult(locationEnabled = false)</ID>
+    <ID>MaxLineLength:WifiScanViewModelTest.kt:WifiScanViewModelTest.StartScan$coEvery { wifiScanUseCase(trigger = true, operationSession = any()) } returns stubResult(wifiEnabled = false)</ID>
+    <ID>RethrowCaughtException:WakeOnLanViewModel.kt:WakeOnLanViewModel$throw cancelled</ID>
+    <ID>ReturnCount:AndroidNetworkBinder.kt:AndroidNetworkBinder$override fun bindIfLocal: Boolean</ID>
+    <ID>ReturnCount:AndroidNetworkBinder.kt:AndroidNetworkBinder$private fun localSubnet: String?</ID>
+    <ID>ReturnCount:AppLogger.kt:AppLogger$fun getLogContent: String</ID>
+    <ID>ReturnCount:ErrorTextMapper.kt:ErrorTextMapper$fun map: UiText</ID>
+    <ID>ReturnCount:HttpProbeViewModel.kt:HttpProbeViewModel$private fun updateRequestInput: Boolean</ID>
+    <ID>ReturnCount:HttpRecentOrigin.kt:internal fun safeHttpRecentOrigin: String?</ID>
+    <ID>ReturnCount:LinkInfoProvider.kt:LinkInfoMapper$fun cidrOf: String?</ID>
+    <ID>ReturnCount:LiteralDestinationClassifier.kt:LiteralDestinationClassifier$fun classify: OperationTargetClass</ID>
+    <ID>ReturnCount:MdnsDiscoveryScreen.kt:internal fun mdnsHttpIntent: ToolIntent?</ID>
+    <ID>ReturnCount:OperationAvailability.kt:OperationAvailability.Companion$fun classify: OperationAvailability</ID>
+    <ID>ReturnCount:OwnNetwork.kt:OwnNetwork$fun deviceCidr: String?</ID>
+    <ID>ReturnCount:OwnNetwork.kt:OwnNetwork$fun directedBroadcast: String?</ID>
+    <ID>ReturnCount:OwnNetwork.kt:OwnNetwork$private fun ipv4ToLong: Long?</ID>
+    <ID>ReturnCount:OwnNetwork.kt:OwnNetwork$private fun prefixOf: Int?</ID>
+    <ID>ReturnCount:PingScreen.kt:@Composable private fun RttChartCard</ID>
+    <ID>ReturnCount:SystemDnsAddressProvider.kt:SystemDnsAddressProvider$fun getInfo: SystemDnsInfo</ID>
+    <ID>ReturnCount:TlsInspectorViewModel.kt:TlsInspectorViewModel$@Suppress("kotlin:S3776") fun inspect</ID>
+    <ID>ReturnCount:ToolIntent.kt:ToolHost.Companion$private fun isValid: Boolean</ID>
+    <ID>ReturnCount:ToolIntent.kt:ToolSubnet.Companion$fun parse: ToolSubnet?</ID>
+    <ID>ReturnCount:ToolIntent.kt:ToolSubnet.Companion$private fun isValidSubnet: Boolean</ID>
+    <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$fun decode: ToolIntent?</ID>
+    <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$fun decodeLegacyPortsRoute: ToolIntent?</ID>
+    <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun decodePayload: ToolIntent?</ID>
+    <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun percentDecode: String?</ID>
+    <ID>ReturnCount:TracerouteHostResolver.kt:BoundedTracerouteHostResolver$@OptIn(InternalCoroutinesApi::class) override suspend fun resolve: String</ID>
+    <ID>ReturnCount:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
+    <ID>ReturnCount:WatcherForm.kt:WatcherFormController$fun submit: WatchTarget?</ID>
+    <ID>ReturnCount:WatcherPresets.kt:internal fun watcherHandoffDraft: WatchTargetDraft?</ID>
+    <ID>ReturnCount:WatcherWorker.kt:WatcherWorker.Companion$fun isOnLocalNetwork: Boolean</ID>
+    <ID>ReturnCount:WhoisViewModel.kt:WhoisViewModel$fun lookup</ID>
+    <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun buildConnectionInfo: WifiConnectionInfo?</ID>
+    <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun getActiveWifiConnection: ActiveWifiConnection?</ID>
+    <ID>SwallowedException:LanScanViewModelTest.kt:LanScanViewModelTest.StartScanStateTransitions.&lt;no name provided&gt;$cancelled: kotlinx.coroutines.CancellationException</ID>
+    <ID>SwallowedException:PortScanViewModelTest.kt:PortScanViewModelTest.&lt;no name provided&gt;$cancelled: kotlinx.coroutines.CancellationException</ID>
+    <ID>SwallowedException:WifiScanViewModel.kt:WifiScanViewModel$e: SecurityException</ID>
+    <ID>SwallowedException:WifiScanViewModel.kt:WifiScanViewModel$e: WifiNotSupportedException</ID>
+    <ID>ThrowingExceptionFromFinally:MdnsDiscoveryViewModelTest.kt:MdnsDiscoveryViewModelTest.StopAndReset$throw IllegalStateException("late old failure")</ID>
+    <ID>TooGenericExceptionCaught:AppLogger.kt:AppLogger$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DebugLogScreen.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DnsViewModel.kt:DnsViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HttpProbeViewModel.kt:HttpProbeViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LanScanViewModel.kt:LanScanViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PingViewModel.kt:PingViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PortScanViewModel.kt:PortScanViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpeedTestViewModel.kt:SpeedTestViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpeedTestViewModel.kt:SpeedTestViewModel$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:TlsInspectorViewModel.kt:TlsInspectorViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TracerouteHostResolver.kt:BoundedTracerouteHostResolver$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:TracerouteHostResolver.kt:BoundedTracerouteHostResolver.HostResolutionFutureTask$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:TracerouteReverseDnsLookup.kt:BoundedTracerouteReverseDnsLookup$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:TracerouteReverseDnsLookup.kt:BoundedTracerouteReverseDnsLookup.ReverseDnsFutureTask$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:TracerouteViewModel.kt:TracerouteViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WifiScanViewModel.kt:WifiScanViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:MdnsDiscoveryViewModelTest.kt:MdnsDiscoveryViewModelTest.StartScan$throw RuntimeException("mdns failed")</ID>
+    <ID>TooManyFunctions:AppNavigation.kt:com.digiinn360.netlab.app.ui.navigation.AppNavigation.kt</ID>
+    <ID>TooManyFunctions:DnsScreen.kt:com.digiinn360.netlab.app.ui.screens.DnsScreen.kt</ID>
+    <ID>TooManyFunctions:DnsViewModel.kt:DnsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:HomeNetworkCard.kt:com.digiinn360.netlab.app.ui.screens.home.HomeNetworkCard.kt</ID>
+    <ID>TooManyFunctions:HttpProbeScreen.kt:com.digiinn360.netlab.app.ui.screens.httprobe.HttpProbeScreen.kt</ID>
+    <ID>TooManyFunctions:HttpProbeViewModel.kt:HttpProbeViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:LanScanScreen.kt:com.digiinn360.netlab.app.ui.screens.lan.LanScanScreen.kt</ID>
+    <ID>TooManyFunctions:LanScanViewModel.kt:LanScanViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:MdnsDiscoveryScreen.kt:com.digiinn360.netlab.app.ui.screens.mdns.MdnsDiscoveryScreen.kt</ID>
+    <ID>TooManyFunctions:PingMethodInsights.kt:com.digiinn360.netlab.app.ui.screens.ping.PingMethodInsights.kt</ID>
+    <ID>TooManyFunctions:PingScreen.kt:com.digiinn360.netlab.app.ui.screens.PingScreen.kt</ID>
+    <ID>TooManyFunctions:PingViewModel.kt:PingViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:PortScanViewModel.kt:PortScanViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SettingsScreen.kt:com.digiinn360.netlab.app.ui.screens.settings.SettingsScreen.kt</ID>
+    <ID>TooManyFunctions:SpeedTestScreen.kt:com.digiinn360.netlab.app.ui.screens.speedtest.SpeedTestScreen.kt</ID>
+    <ID>TooManyFunctions:SubnetCalculatorScreen.kt:com.digiinn360.netlab.app.ui.screens.subnet.SubnetCalculatorScreen.kt</ID>
+    <ID>TooManyFunctions:SubnetCalculatorViewModel.kt:SubnetCalculatorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:TlsInspectorScreen.kt:com.digiinn360.netlab.app.ui.screens.tls.TlsInspectorScreen.kt</ID>
+    <ID>TooManyFunctions:TlsInspectorViewModel.kt:TlsInspectorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:TopologyDiscoveryScreen.kt:com.digiinn360.netlab.app.ui.screens.topology.TopologyDiscoveryScreen.kt</ID>
+    <ID>TooManyFunctions:TracerouteScreen.kt:com.digiinn360.netlab.app.ui.screens.TracerouteScreen.kt</ID>
+    <ID>TooManyFunctions:TracerouteViewModel.kt:TracerouteViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:UpnpDeviceCards.kt:com.digiinn360.netlab.app.ui.screens.upnp.UpnpDeviceCards.kt</ID>
+    <ID>TooManyFunctions:WakeOnLanViewModel.kt:WakeOnLanViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:WatcherViewModel.kt:WatcherViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:WhoisScreen.kt:com.digiinn360.netlab.app.ui.screens.whois.WhoisScreen.kt</ID>
+    <ID>TooManyFunctions:WhoisViewModel.kt:WhoisViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:WifiScanScreen.kt:com.digiinn360.netlab.app.ui.screens.WifiScanScreen.kt</ID>
+    <ID>TooManyFunctions:WifiScanViewModel.kt:WifiScanViewModel : ViewModel</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.animation.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.animation.core.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.foundation.gestures.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.geometry.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.graphics.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.graphics.drawscope.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.input.pointer.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import com.digiinn360.netlab.core.network.topology.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryScreen.kt:import kotlin.math.*</ID>
+    <ID>WildcardImport:TopologyDiscoveryViewModel.kt:import com.digiinn360.netlab.core.network.topology.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

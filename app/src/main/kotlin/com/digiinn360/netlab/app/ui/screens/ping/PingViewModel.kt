@@ -1,0 +1,945 @@
+package com.digiinn360.netlab.app.ui.screens.ping
+
+import android.annotation.SuppressLint
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.digiinn360.netlab.app.data.AppPreferenceDefaults
+import com.digiinn360.netlab.app.data.AppPreferenceKeys
+import com.digiinn360.netlab.app.data.RecentHostsRepository
+import com.digiinn360.netlab.app.data.ToolSessionMemory
+import com.digiinn360.netlab.app.data.purgeInvalidHostRecents
+import com.digiinn360.netlab.app.data.validHostRecents
+import com.digiinn360.netlab.app.platform.AvailabilityReason
+import com.digiinn360.netlab.app.platform.LinkInfoProvider
+import com.digiinn360.netlab.app.platform.NetworkStatus
+import com.digiinn360.netlab.app.platform.NetworkStatusProvider
+import com.digiinn360.netlab.app.platform.NoOpNetworkStatusProvider
+import com.digiinn360.netlab.app.ui.i18n.UiText
+import com.digiinn360.netlab.app.ui.navigation.HostTool
+import com.digiinn360.netlab.app.ui.navigation.ToolDestination
+import com.digiinn360.netlab.app.ui.navigation.ToolHost
+import com.digiinn360.netlab.app.ui.navigation.ToolIntentCodec
+import com.digiinn360.netlab.app.ui.navigation.ToolSource
+import com.digiinn360.netlab.core.domain.ContinuousPingParams
+import com.digiinn360.netlab.core.domain.ContinuousPingUseCase
+import com.digiinn360.netlab.core.domain.PingFlowResult
+import com.digiinn360.netlab.core.domain.PingParams
+import com.digiinn360.netlab.core.domain.PingSessionLogger
+import com.digiinn360.netlab.core.domain.PingUseCase
+import com.digiinn360.netlab.core.network.ErrorInfo
+import com.digiinn360.netlab.core.network.HostValidator
+import com.digiinn360.netlab.core.network.operation.CancellationReason
+import com.digiinn360.netlab.core.network.operation.OperationSession
+import com.digiinn360.netlab.core.network.ping.PingMethod
+import com.digiinn360.netlab.core.network.ping.PingOperation
+import com.digiinn360.netlab.core.network.ping.PingPacketResult
+import com.digiinn360.netlab.core.network.ping.PingResult
+import com.digiinn360.netlab.core.network.ping.PingStats
+import com.digiinn360.netlab.core.network.ping.PingStatsAccumulator
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ClosedSendChannelException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import javax.inject.Inject
+
+internal class ContinuousPingLogWriter(
+    scope: CoroutineScope,
+    private val logger: PingSessionLogger,
+    private val appendPacket: suspend (PingSessionLogger, Int, PingPacketResult) -> Unit,
+    dispatcher: CoroutineDispatcher = Dispatchers.IO,
+) {
+    private val packets = Channel<Pair<Int, PingPacketResult>>(PACKET_QUEUE_CAPACITY)
+
+    internal companion object {
+        /** Bounds queued log data while allowing brief bursts during disk writes. */
+        const val PACKET_QUEUE_CAPACITY = 64
+    }
+
+    @Volatile
+    private var initializationFailed = false
+
+    private val writerJob =
+        scope.launch(dispatcher) {
+            try {
+                logger.init()
+                for ((sequence, packet) in packets) {
+                    try {
+                        appendPacket(logger, sequence, packet)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // Logging is best-effort; the live ping results remain available.
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                initializationFailed = true
+                packets.close()
+            }
+        }
+
+    suspend fun append(
+        sequence: Int,
+        packet: PingPacketResult,
+    ) {
+        try {
+            packets.send(sequence to packet)
+        } catch (_: ClosedSendChannelException) {
+            // Logging remains best-effort if initialization has failed or the writer
+            // has already been closed. Cancellation still propagates to the producer.
+        }
+    }
+
+    suspend fun closeAndJoin(): Boolean {
+        packets.close()
+        writerJob.join()
+        return !initializationFailed && !writerJob.isCancelled
+    }
+
+    fun cancel() {
+        packets.cancel()
+        writerJob.cancel()
+    }
+}
+
+private class ContinuousPingSession(
+    val file: File,
+    val logWriter: ContinuousPingLogWriter,
+    val operationSession: OperationSession,
+) {
+    var producerJob: Job? = null
+    var stopRequested: Boolean = false
+}
+
+private class ContinuousPingValidationException(
+    val info: ErrorInfo,
+    val validationMessage: String,
+) : RuntimeException(validationMessage)
+
+/** All possible states for the Ping UI. */
+sealed interface PingUiState {
+    object Idle : PingUiState
+
+    data class Running(
+        val host: String,
+        val packets: List<PingPacketResult>,
+        val totalCount: Int,
+        val isContinuous: Boolean = false,
+        val pingsSent: Int = 0,
+        /** All-session statistics in continuous mode, independent of [packets]' rolling window. */
+        val stats: PingStats? = null,
+        /** Method, port, URL, payload and TTL captured when the run started. */
+        val config: PingRunConfig? = null,
+    ) : PingUiState
+
+    data class Finished(
+        val result: PingResult,
+        val showRaw: Boolean = false,
+        val sessionLogFile: File? = null,
+        /** True when the run was stopped (by the user or lifecycle) before all probes were sent. */
+        val interrupted: Boolean = false,
+        /** Method, port, URL, payload and TTL the run was started with; null for results built without one. */
+        val config: PingRunConfig? = null,
+    ) : PingUiState
+
+    data class Error(
+        val text: UiText,
+        /** Developer-facing compatibility copy for logs and existing state consumers. */
+        val message: String,
+    ) : PingUiState {
+        constructor(message: String) : this(UiText.Plain(message), message)
+    }
+}
+
+@HiltViewModel
+class PingViewModel
+    @Inject
+    constructor(
+        private val pingUseCase: PingUseCase,
+        private val continuousPingUseCase: ContinuousPingUseCase,
+        private val dataStore: DataStore<Preferences>,
+        private val recentHostsRepository: RecentHostsRepository,
+        private val linkInfoProvider: LinkInfoProvider = LinkInfoProvider { true },
+        private val networkStatusProvider: NetworkStatusProvider = NoOpNetworkStatusProvider,
+        // Hilt supplies the owner-backed handle at runtime; this empty default supports direct unit tests.
+        @param:SuppressLint("VisibleForTests")
+        private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+        @param:ApplicationContext private val applicationContext: Context? = null,
+        private val sessionMemory: ToolSessionMemory = ToolSessionMemory(),
+    ) : ViewModel() {
+        /** The default gateway, offered as a one-tap quick target. Null when unknown. */
+        val gateway: StateFlow<String?> =
+            flow { emit(runCatching { linkInfoProvider.getLinkInfo()?.gatewayIp }.getOrNull()) }
+                .flowOn(Dispatchers.IO)
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+        companion object {
+            // The operation's finally block closes native/socket resources. Keep this
+            // join alive if the screen's ViewModel is cleared while cleanup is blocked.
+            private val lifecycleCleanupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+            private const val HANDOFF_CONSUMED_KEY = "pingHandoffConsumed"
+            private const val HANDOFF_SOURCE_KEY = "pingHandoffSource"
+            private const val EDITED_HOST_KEY = "editedHost"
+            const val DEFAULT_PAYLOAD_BYTES = 56
+            const val DEFAULT_TTL = 64
+            const val DEFAULT_INTERVAL_MS = 1_000
+        }
+
+        private val _uiState = MutableStateFlow<PingUiState>(PingUiState.Idle)
+        val uiState: StateFlow<PingUiState> = _uiState.asStateFlow()
+        val networkStatus: StateFlow<NetworkStatus> = networkStatusProvider.status
+
+        // ── Form field state ─────────────────────────────────────────────────────
+
+        private val _host = MutableStateFlow("")
+        val host: StateFlow<String> = _host.asStateFlow()
+
+        private val rawIntentArgument = savedStateHandle.get<String>("intent")
+        private val hasIntentArgument = rawIntentArgument != null
+        private val decodedIntent = rawIntentArgument?.let(ToolIntentCodec::decode)
+        private val intentHost =
+            (decodedIntent?.destination as? ToolDestination.HostTarget)
+                ?.takeIf { it.tool == HostTool.PING }
+        private val routeHost = savedStateHandle.get<String>("host")
+        private val routeArgumentsMatch =
+            !hasIntentArgument || (
+                intentHost != null &&
+                    (routeHost == null || ToolHost.parse(routeHost)?.canonical == intentHost.host.canonical)
+            )
+
+        /** A present typed handoff must be valid and intended for Ping. */
+        private val _hasInvalidHandoff =
+            MutableStateFlow(
+                hasIntentArgument && !routeArgumentsMatch && savedStateHandle.get<Boolean>("handoffRecovered") != true,
+            )
+        val hasInvalidHandoff: StateFlow<Boolean> = _hasInvalidHandoff.asStateFlow()
+        private val _sourceContext =
+            MutableStateFlow(
+                if (savedStateHandle.get<Boolean>(HANDOFF_CONSUMED_KEY) == true) {
+                    savedStateHandle
+                        .get<String>(HANDOFF_SOURCE_KEY)
+                        ?.let { wireName ->
+                            ToolSource.entries.singleOrNull { it.wireName == wireName }
+                        }?.takeIf { intentHost != null && routeArgumentsMatch && decodedIntent?.source == it }
+                } else {
+                    decodedIntent?.source?.takeIf { routeArgumentsMatch }
+                },
+            )
+        val sourceContext: ToolSource? get() = _sourceContext.value
+        val sourceContextState: StateFlow<ToolSource?> = _sourceContext.asStateFlow()
+
+        // The advanced sliders restore from saved state first, then the values kept when the tool was left.
+        private val sliders = PingSliders(savedStateHandle, sessionMemory)
+        private val _count = sliders.count
+        val count: StateFlow<Int> = _count.asStateFlow()
+
+        private val _timeoutMs = sliders.timeoutMs
+        val timeoutMs: StateFlow<Int> = _timeoutMs.asStateFlow()
+
+        private val _payloadBytes = sliders.payloadBytes
+        val payloadBytes: StateFlow<Int> = _payloadBytes.asStateFlow()
+
+        private val _ttl = sliders.ttl
+        val ttl: StateFlow<Int> = _ttl.asStateFlow()
+
+        private val _intervalMs = sliders.intervalMs
+        val intervalMs: StateFlow<Int> = _intervalMs.asStateFlow()
+
+        // Probe method (ICMP / TCP / HTTP) and TCP port, restored like the sliders.
+        private val methodSettings = PingMethodSettings(savedStateHandle, sessionMemory)
+        val method: StateFlow<PingMethod> = methodSettings.method.asStateFlow()
+        val portText: StateFlow<String> = methodSettings.portText.asStateFlow()
+
+        private val _continuousMode = MutableStateFlow(false)
+        val continuousMode: StateFlow<Boolean> = _continuousMode.asStateFlow()
+
+        val recentHosts: StateFlow<List<String>> =
+            recentHostsRepository
+                .getRecents(AppPreferenceKeys.RECENT_PING_HOSTS)
+                .validHostRecents()
+                .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+        init {
+            viewModelScope.launch {
+                recentHostsRepository.purgeInvalidHostRecents(AppPreferenceKeys.RECENT_PING_HOSTS)
+            }
+        }
+
+        private var pingJob: Job? = null
+        private var pingOperationSession: OperationSession? = null
+        private var lifecyclePingCleanupState: PingUiState.Running? = null
+
+        /**
+         * The latest detached lifecycle cleanup, which outlives viewModelScope; tests join it
+         * before resetting Main.
+         */
+        internal var lifecycleCleanupJob: Job? = null
+            private set
+        private var continuousSession: ContinuousPingSession? = null
+        private val retiringSessions = mutableSetOf<ContinuousPingSession>()
+        private val resultBuilder =
+            PingResultBuilder(
+                payloadBytes = { _payloadBytes.value },
+                ttl = { _ttl.value },
+                observedEngine = { runCatching { pingUseCase.lastEngineUsed?.value }.getOrNull() },
+                port = { pingPortOrNull(methodSettings.portText.value) },
+            )
+
+        internal var sessionLogFileFactory: () -> File = {
+            val cacheDirectory = applicationContext?.cacheDir ?: File(System.getProperty("java.io.tmpdir") ?: ".")
+            val logDirectory = File(cacheDirectory, "ping_logs")
+            check(logDirectory.isDirectory || logDirectory.mkdirs()) {
+                "Could not create the Ping log cache directory"
+            }
+            File.createTempFile("ping_session_", ".csv", logDirectory)
+        }
+        internal var sessionLogAppendHook: suspend (PingSessionLogger, Int, PingPacketResult) -> Unit =
+            { logger, sequence, packet -> logger.append(sequence, packet) }
+
+        init {
+            val handoffConsumed = savedStateHandle.get<Boolean>(HANDOFF_CONSUMED_KEY) == true
+            val restoredEdit = savedStateHandle.get<String>(EDITED_HOST_KEY)
+            if (handoffConsumed) {
+                // The NavBackStackEntry retains route arguments across recreation. Once
+                // consumed, only the SavedStateHandle form snapshot is authoritative;
+                // an empty string is an intentional clear and must not fall back to args.
+                _host.value = restoredEdit.orEmpty()
+            } else {
+                val initialHost =
+                    when {
+                        restoredEdit != null -> restoredEdit
+                        _hasInvalidHandoff.value -> null
+                        hasIntentArgument -> intentHost?.host?.value
+                        else -> routeHost
+                    }
+                initialHost?.let { host ->
+                    _host.value = host
+                    savedStateHandle[EDITED_HOST_KEY] = host
+                }
+                _sourceContext.value?.let { source ->
+                    savedStateHandle[HANDOFF_SOURCE_KEY] = source.wireName
+                }
+                savedStateHandle[HANDOFF_CONSUMED_KEY] = true
+            }
+            // Settings defaults follow the store while this screen is alive, not only at creation.
+            viewModelScope.launch {
+                combine(settingsDefaults(), _uiState) { defaults, state ->
+                    Triple(defaults.first, defaults.second, state is PingUiState.Running)
+                }.collect { (count, timeoutMs, running) -> sliders.applyDefaults(count, timeoutMs, running) }
+            }
+        }
+
+        // ── User actions ─────────────────────────────────────────────────────────
+
+        fun onHostChange(value: String) {
+            // TCP: a pasted "host:port" or "[v6]:port" puts the port in the port field. Typing one
+            // character at a time is left alone until the run starts, so the port can be finished.
+            val pasted = value.length - _host.value.length > 1
+            val split =
+                pingSplitHostPort(value).takeIf {
+                    pasted && methodSettings.method.value == PingMethod.TCP && _uiState.value !is PingUiState.Running
+                }
+            if (split != null) methodSettings.setPortText(split.second.toString())
+            val hostText = split?.first ?: value
+            _host.value = hostText
+            savedStateHandle[EDITED_HOST_KEY] = hostText
+            if (_hasInvalidHandoff.value && HostValidator.normalize(hostText) != null) {
+                savedStateHandle["handoffRecovered"] = true
+                _hasInvalidHandoff.value = false
+            }
+        }
+
+        /** Clear a supplied handoff while recording the blank form as the consumed state. */
+        fun clearPrefill() {
+            if (_uiState.value is PingUiState.Running) return
+            _host.value = ""
+            _sourceContext.value = null
+            savedStateHandle[EDITED_HOST_KEY] = ""
+            savedStateHandle.remove<String>(HANDOFF_SOURCE_KEY)
+            savedStateHandle[HANDOFF_CONSUMED_KEY] = true
+        }
+
+        fun onCountChange(value: Int) {
+            sliders.setCount(value.coerceIn(1, 100))
+        }
+
+        fun onTimeoutChange(value: Int) {
+            sliders.setTimeoutMs(value.coerceIn(100, 30_000))
+        }
+
+        fun onPayloadSizeChange(value: Int) {
+            _payloadBytes.setKept(savedStateHandle, PAYLOAD_KEY, value.coerceIn(0, 1_472))
+        }
+
+        fun onTtlChange(value: Int) {
+            _ttl.setKept(savedStateHandle, TTL_KEY, value.coerceIn(1, 255))
+        }
+
+        fun onIntervalChange(value: Int) {
+            _intervalMs.setKept(savedStateHandle, INTERVAL_KEY, snapPingIntervalMs(value))
+        }
+
+        /** Restores the advanced-option defaults (payload, TTL and interval). */
+        fun onResetAdvancedOptions() {
+            _payloadBytes.setKept(savedStateHandle, PAYLOAD_KEY, DEFAULT_PAYLOAD_BYTES)
+            _ttl.setKept(savedStateHandle, TTL_KEY, DEFAULT_TTL)
+            _intervalMs.setKept(savedStateHandle, INTERVAL_KEY, DEFAULT_INTERVAL_MS)
+        }
+
+        /** Selects how replies are measured. Ignored while a run is in progress. */
+        fun onMethodChange(value: PingMethod) {
+            if (_uiState.value is PingUiState.Running) return
+            methodSettings.setMethod(value)
+        }
+
+        /** Updates the TCP port text; non-digits are dropped and the length is capped. */
+        fun onPortChange(value: String) {
+            if (_uiState.value is PingUiState.Running) return
+            methodSettings.setPortText(value)
+        }
+
+        /**
+         * Applies a suggested next method (for example TCP on port 443 after ICMP got no reply):
+         * method, port and host text. The caller then starts the run. Ignored while a run is in progress.
+         */
+        fun onApplySuggestion(suggestion: PingSuggestion) {
+            if (_uiState.value is PingUiState.Running) return
+            methodSettings.setMethod(suggestion.method)
+            suggestion.port?.let { methodSettings.setPortText(it.toString()) }
+            onHostChange(suggestion.hostText)
+        }
+
+        fun onToggleContinuous(enabled: Boolean) {
+            _continuousMode.value = enabled
+        }
+
+        fun onToggleRawView() {
+            val current = _uiState.value
+            if (current is PingUiState.Finished) {
+                _uiState.value = current.copy(showRaw = !current.showRaw)
+            }
+        }
+
+        fun onClearResults() {
+            pingOperationSession?.cancel(CancellationReason.USER_STOP)
+            pingOperationSession = null
+            pingJob?.cancel()
+            pingJob = null
+            discardContinuousSession()
+            _uiState.value = PingUiState.Idle
+        }
+
+        fun onStop() {
+            val current = _uiState.value
+            if (current is PingUiState.Running && current.isContinuous) {
+                stopContinuousPing(CancellationReason.USER_STOP)
+                return
+            }
+
+            pingOperationSession?.cancel(CancellationReason.USER_STOP)
+            pingOperationSession = null
+            pingJob?.cancel()
+            pingJob = null
+            if (current is PingUiState.Running) {
+                if (current.packets.isNotEmpty()) {
+                    _uiState.value =
+                        PingUiState.Finished(
+                            resultBuilder.build(current.host, current.packets, config = current.config),
+                            interrupted = true,
+                            config = current.config,
+                        )
+                } else {
+                    _uiState.value = PingUiState.Idle
+                }
+            }
+        }
+
+        /**
+         * Called when the screen's host is stopped. A configuration change (rotation, theme or
+         * density change) also stops the Activity, but the ViewModel and its run survive it, so
+         * the caller passes [configurationChange] and the run keeps going.
+         */
+        @Suppress("kotlin:S3776")
+        fun onLifecycleStop(configurationChange: Boolean = false) {
+            if (configurationChange) return
+            val current = _uiState.value
+            if (current is PingUiState.Running && current.isContinuous) {
+                stopContinuousPing(CancellationReason.LIFECYCLE_PAUSE)
+            } else if (current is PingUiState.Running) {
+                if (lifecyclePingCleanupState === current) return
+                val session = pingOperationSession
+                val job = pingJob
+                // Detach the canceled run immediately so late packets are ignored and a
+                // deliberate new run may start while this run closes its resources.
+                pingOperationSession = null
+                pingJob = null
+                lifecyclePingCleanupState = current
+                lifecycleCleanupJob =
+                    lifecycleCleanupScope.launch {
+                        try {
+                            session?.cancel(CancellationReason.LIFECYCLE_PAUSE)
+                            job?.cancelAndJoin()
+                        } finally {
+                            // Blocking cleanup stays on IO, but the identity check and state write
+                            // must run on the main thread with every other ViewModel state mutation;
+                            // otherwise a run started during this check could be overwritten.
+                            withContext(NonCancellable + Dispatchers.Main.immediate) {
+                                if (lifecyclePingCleanupState === current) {
+                                    lifecyclePingCleanupState = null
+                                }
+                                // Do not let an old cleanup replace a newer run or an explicit
+                                // user action that changed the state while cleanup was pending.
+                                if (_uiState.value === current) {
+                                    _uiState.value =
+                                        if (current.packets.isNotEmpty()) {
+                                            PingUiState.Finished(
+                                                resultBuilder.build(
+                                                    current.host,
+                                                    current.packets,
+                                                    config = current.config,
+                                                ),
+                                                interrupted = true,
+                                                config = current.config,
+                                            )
+                                        } else {
+                                            PingUiState.Idle
+                                        }
+                                }
+                            }
+                        }
+                    }
+            }
+        }
+
+        fun onRetry() {
+            startPing()
+        }
+
+        fun removeRecentHost(host: String) {
+            viewModelScope.launch {
+                recentHostsRepository.removeRecent(AppPreferenceKeys.RECENT_PING_HOSTS, host)
+            }
+        }
+
+        fun clearRecentHosts() {
+            viewModelScope.launch {
+                recentHostsRepository.clearAll(AppPreferenceKeys.RECENT_PING_HOSTS)
+            }
+        }
+
+        fun startPing() {
+            if (_uiState.value !is PingUiState.Running) splitTcpHostPort()
+            if (_continuousMode.value) startContinuousPing() else startNormalPing()
+        }
+
+        /** A typed TCP "host:port" is split into the host and port fields before the run starts. */
+        private fun splitTcpHostPort() {
+            if (methodSettings.method.value != PingMethod.TCP) return
+            val (hostText, port) = pingSplitHostPort(_host.value) ?: return
+            methodSettings.setPortText(port.toString())
+            _host.value = hostText
+            savedStateHandle[EDITED_HOST_KEY] = hostText
+        }
+
+        // ── Normal (bounded) ping ────────────────────────────────────────────────
+
+        @Suppress("kotlin:S3776")
+        private fun startNormalPing() {
+            pingOperationSession?.cancel(CancellationReason.USER_STOP)
+            pingOperationSession = null
+            pingJob?.cancel()
+            pingJob = null
+            discardContinuousSession()
+
+            val selectedMethod = methodSettings.method.value
+            val trimmedHost = pingTargetHost(_host.value, selectedMethod) ?: _host.value.trim()
+            // HTTP keeps the typed URL so its path and scheme reach the probe; the use case splits it.
+            val paramsHost = if (selectedMethod == PingMethod.HTTP) _host.value.trim() else trimmedHost
+            val selectedPort = selectedPortForRequest()
+            val availability = pingAvailabilityFor(trimmedHost, linkInfoProvider, networkStatusProvider)
+            if (!availability.allowed) {
+                _uiState.value = pingAvailabilityError(availability)
+                return
+            }
+            val params =
+                PingParams(
+                    host = paramsHost,
+                    count = _count.value,
+                    timeoutMs = _timeoutMs.value,
+                    intervalMs = _intervalMs.value,
+                    payloadBytes = _payloadBytes.value,
+                    ttl = _ttl.value,
+                    method = selectedMethod,
+                    port = selectedPort,
+                )
+            val runConfig = currentRunConfig(selectedPort)
+            _uiState.value =
+                PingUiState.Running(
+                    host = trimmedHost,
+                    packets = emptyList(),
+                    totalCount = params.count,
+                    config = runConfig,
+                )
+
+            val operationSession = PingOperation.newSession(params.toPingRequest())
+            pingOperationSession = operationSession
+            pingJob =
+                viewModelScope.launch {
+                    val accumulated = mutableListOf<PingPacketResult>()
+                    var savedToRecents = false
+
+                    try {
+                        pingUseCase(params, operationSession).collect { result ->
+                            if (pingOperationSession !== operationSession) return@collect
+                            when (result) {
+                                is PingFlowResult.ValidationError -> {
+                                    _uiState.value = typedPingError(result.info, result.message)
+                                    return@collect
+                                }
+
+                                is PingFlowResult.Packet -> {
+                                    if (!savedToRecents && shouldRememberPingHost(result.packet)) {
+                                        savedToRecents = true
+                                        recentHostsRepository.addRecent(
+                                            AppPreferenceKeys.RECENT_PING_HOSTS,
+                                            trimmedHost,
+                                        )
+                                    }
+                                    accumulated.add(result.packet)
+                                    _uiState.value =
+                                        PingUiState.Running(
+                                            host = trimmedHost,
+                                            packets = accumulated.toList(),
+                                            totalCount = params.count,
+                                            config = runConfig,
+                                        )
+                                }
+                            }
+                        }
+
+                        val current = _uiState.value
+                        if (pingOperationSession === operationSession && current is PingUiState.Running) {
+                            _uiState.value =
+                                when {
+                                    current.packets.isEmpty() -> {
+                                        pingNoResponseError(trimmedHost)
+                                    }
+
+                                    isUnresolvedHostRun(current.packets) -> {
+                                        unresolvedHostState(trimmedHost, current.packets)
+                                    }
+
+                                    else -> {
+                                        PingUiState.Finished(
+                                            resultBuilder.build(current.host, current.packets, config = runConfig),
+                                            config = runConfig,
+                                        )
+                                    }
+                                }
+                        }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        if (pingOperationSession === operationSession) {
+                            _uiState.value = genericPingError(e)
+                        }
+                    } finally {
+                        if (pingOperationSession === operationSession) pingOperationSession = null
+                    }
+                }
+        }
+
+        // ── Continuous ping ──────────────────────────────────────────────────────
+
+        @Suppress("kotlin:S3776")
+        private fun startContinuousPing() {
+            pingOperationSession?.cancel(CancellationReason.USER_STOP)
+            pingOperationSession = null
+            pingJob?.cancel()
+            pingJob = null
+            discardContinuousSession()
+
+            val selectedMethod = methodSettings.method.value
+            val trimmedHost = pingTargetHost(_host.value, selectedMethod) ?: _host.value.trim()
+            // HTTP keeps the typed URL so its path and scheme reach the probe; the use case splits it.
+            val paramsHost = if (selectedMethod == PingMethod.HTTP) _host.value.trim() else trimmedHost
+            val selectedPort = selectedPortForRequest()
+            val availability = pingAvailabilityFor(trimmedHost, linkInfoProvider, networkStatusProvider)
+            if (!availability.allowed || availability.reason == AvailabilityReason.CONNECTIVITY_UNVALIDATED) {
+                _uiState.value =
+                    if (availability.allowed) {
+                        pingConnectivityUnvalidatedError()
+                    } else {
+                        pingAvailabilityError(availability)
+                    }
+                return
+            }
+            val params =
+                ContinuousPingParams(
+                    host = paramsHost,
+                    timeoutMs = _timeoutMs.value,
+                    intervalMs = _intervalMs.value,
+                    payloadBytes = _payloadBytes.value,
+                    ttl = _ttl.value,
+                    method = selectedMethod,
+                    port = selectedPort,
+                )
+            val runConfig = currentRunConfig(selectedPort)
+
+            // Log creation touches the cache directory and runs on the caller's (UI) thread.
+            // A full or unavailable cache must surface as an error state, not crash the app.
+            val logFile =
+                try {
+                    sessionLogFileFactory()
+                } catch (e: Exception) {
+                    _uiState.value = pingLogUnavailableError(e)
+                    return
+                }
+            val logger = PingSessionLogger(logFile)
+            val operationSession = PingOperation.newSession(params.toPingRequest())
+            val session =
+                ContinuousPingSession(
+                    file = logFile,
+                    logWriter =
+                        ContinuousPingLogWriter(
+                            scope = viewModelScope,
+                            logger = logger,
+                            appendPacket = sessionLogAppendHook,
+                        ),
+                    operationSession = operationSession,
+                )
+            continuousSession = session
+
+            _uiState.value =
+                PingUiState.Running(
+                    host = trimmedHost,
+                    packets = emptyList(),
+                    totalCount = 0,
+                    isContinuous = true,
+                    pingsSent = 0,
+                    stats = PingStatsAccumulator().snapshot(),
+                    config = runConfig,
+                )
+
+            val producer =
+                viewModelScope.launch(start = CoroutineStart.LAZY) {
+                    val window = ArrayDeque<PingPacketResult>(PING_ROLLING_WINDOW)
+                    val stats = PingStatsAccumulator()
+                    var seq = 0
+                    var savedToRecents = false
+
+                    try {
+                        continuousPingUseCase(params, operationSession).collect { result ->
+                            when (result) {
+                                is PingFlowResult.ValidationError -> {
+                                    throw ContinuousPingValidationException(result.info, result.message)
+                                }
+
+                                is PingFlowResult.Packet -> {
+                                    seq++
+                                    if (!savedToRecents && shouldRememberPingHost(result.packet)) {
+                                        savedToRecents = true
+                                        recentHostsRepository.addRecent(
+                                            AppPreferenceKeys.RECENT_PING_HOSTS,
+                                            trimmedHost,
+                                        )
+                                    }
+                                    session.logWriter.append(seq, result.packet)
+                                    stats.add(result.packet)
+                                    if (window.size >= PING_ROLLING_WINDOW) window.removeFirst()
+                                    window.addLast(result.packet)
+                                    _uiState.value =
+                                        PingUiState.Running(
+                                            host = trimmedHost,
+                                            packets = window.toList(),
+                                            totalCount = 0,
+                                            isContinuous = true,
+                                            pingsSent = seq,
+                                            stats = stats.snapshot(),
+                                            config = runConfig,
+                                        )
+                                }
+                            }
+                        }
+
+                        val logAvailable = session.logWriter.closeAndJoin()
+                        val current = _uiState.value
+                        if (continuousSession === session && current is PingUiState.Running && current.isContinuous) {
+                            finalizeContinuousSession(current, session, logAvailable)
+                        }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: ContinuousPingValidationException) {
+                        session.logWriter.closeAndJoin()
+                        if (continuousSession === session) {
+                            continuousSession = null
+                            session.file.deleteSessionLog()
+                            _uiState.value = typedPingError(e.info, e.validationMessage)
+                        }
+                    } catch (e: Exception) {
+                        session.logWriter.closeAndJoin()
+                        if (continuousSession === session) {
+                            continuousSession = null
+                            session.file.deleteSessionLog()
+                            _uiState.value = genericPingError(e)
+                        }
+                    }
+                }
+            session.producerJob = producer
+            pingJob = producer
+            producer.start()
+        }
+
+        private fun finalizeContinuousSession(
+            current: PingUiState.Running,
+            session: ContinuousPingSession,
+            logAvailable: Boolean,
+        ) {
+            if (continuousSession !== session) return
+            if (isUnresolvedHostRun(current.packets)) {
+                continuousSession = null
+                session.file.deleteSessionLog()
+                _uiState.value = unresolvedHostState(current.host, current.packets)
+                return
+            }
+            val pingsSent = current.pingsSent
+            val result =
+                resultBuilder.build(
+                    current.host,
+                    current.packets,
+                    statsOverride = current.stats ?: PingStats.compute(current.packets),
+                    config = current.config,
+                )
+            val logFile = session.file.takeIf { pingsSent > 0 && logAvailable }
+            if (logFile == null) {
+                continuousSession = null
+                session.file.deleteSessionLog()
+            }
+            _uiState.value =
+                PingUiState.Finished(
+                    result = result,
+                    sessionLogFile = logFile,
+                    config = current.config,
+                )
+        }
+
+        // ── Cleanup ──────────────────────────────────────────────────────────────
+
+        private fun discardContinuousSession() {
+            val session = continuousSession ?: return
+            continuousSession = null
+            session.stopRequested = true
+            retiringSessions += session
+            val producer = session.producerJob
+            session.operationSession.cancel(CancellationReason.USER_STOP)
+            producer?.cancel()
+            viewModelScope.launch {
+                try {
+                    producer?.join()
+                    session.logWriter.closeAndJoin()
+                } finally {
+                    session.file.deleteSessionLog()
+                    retiringSessions.remove(session)
+                }
+            }
+        }
+
+        override fun onCleared() {
+            // Only the slider values are kept for Back and return; ping results are not kept.
+            sessionMemory.put(SLIDERS_SESSION_KEY, sliders.snapshot())
+            sessionMemory.put(METHOD_SESSION_KEY, methodSettings.snapshot())
+            pingOperationSession?.cancel(CancellationReason.LIFECYCLE_PAUSE)
+            pingOperationSession = null
+            val sessions = retiringSessions.toList() + listOfNotNull(continuousSession)
+            continuousSession = null
+            sessions.forEach { session ->
+                session.operationSession.cancel(CancellationReason.LIFECYCLE_PAUSE)
+                session.producerJob?.cancel()
+                session.logWriter.cancel()
+                session.file.deleteSessionLog()
+            }
+            retiringSessions.clear()
+        }
+
+        /**
+         * The port sent with the request. An unusable entry is passed through (0 when empty) so
+         * the use case reports it as a typed validation error instead of probing a default port.
+         */
+        private fun selectedPortForRequest(): Int {
+            val text = methodSettings.portText.value
+            return pingPortOrNull(text) ?: text.toIntOrNull() ?: 0
+        }
+
+        /** The settings of a run, captured as it starts; [port] is the port sent with the request. */
+        private fun currentRunConfig(port: Int): PingRunConfig =
+            pingRunConfig(
+                input = _host.value,
+                method = methodSettings.method.value,
+                port = port,
+                payloadBytes = _payloadBytes.value,
+                ttl = _ttl.value,
+            )
+
+        private fun settingsDefaults(): Flow<Pair<Int, Int>> =
+            dataStore.data
+                .map { prefs ->
+                    (prefs[AppPreferenceKeys.DEFAULT_PING_COUNT] ?: AppPreferenceDefaults.PING_COUNT) to
+                        (prefs[AppPreferenceKeys.DEFAULT_TIMEOUT_MS] ?: AppPreferenceDefaults.TIMEOUT_MS)
+                }.distinctUntilChanged()
+
+        private fun stopContinuousPing(reason: CancellationReason) {
+            val current = _uiState.value
+            val session = continuousSession
+            if (current !is PingUiState.Running || !current.isContinuous || session == null) return
+            if (session.stopRequested) return
+            session.stopRequested = true
+            val producer = session.producerJob
+            session.operationSession.cancel(reason)
+            producer?.cancel()
+            if (pingJob === producer) pingJob = null
+            viewModelScope.launch {
+                producer?.join()
+                val logAvailable = session.logWriter.closeAndJoin()
+                val latest = _uiState.value
+                if (continuousSession === session && latest is PingUiState.Running && latest.isContinuous) {
+                    finalizeContinuousSession(latest, session, logAvailable)
+                }
+            }
+        }
+    }
+
+/** Removes a discarded session log; a file left behind is logged and reclaimed with the cache. */
+private fun File.deleteSessionLog() {
+    if (!delete() && exists()) {
+        com.digiinn360.netlab.app.util.AppLogger
+            .w("PingViewModel", "Could not delete Ping session log $name")
+    }
+}

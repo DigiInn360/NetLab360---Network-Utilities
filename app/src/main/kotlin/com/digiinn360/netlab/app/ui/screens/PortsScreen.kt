@@ -1,0 +1,1359 @@
+package com.digiinn360.netlab.app.ui.screens
+
+import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.digiinn360.netlab.app.R
+import com.digiinn360.netlab.app.ui.components.HelpSection
+import com.digiinn360.netlab.app.ui.components.RecentHostsRow
+import com.digiinn360.netlab.app.ui.components.ResultActionsRow
+import com.digiinn360.netlab.app.ui.components.ToolAnnouncementPhase
+import com.digiinn360.netlab.app.ui.components.ToolErrorCard
+import com.digiinn360.netlab.app.ui.components.ToolHelpSheet
+import com.digiinn360.netlab.app.ui.components.ToolHeroHeader
+import com.digiinn360.netlab.app.ui.components.ToolRetryButton
+import com.digiinn360.netlab.app.ui.components.ToolStateAnnouncer
+import com.digiinn360.netlab.app.ui.components.ToolStopButton
+import com.digiinn360.netlab.app.ui.components.ToolTextField
+import com.digiinn360.netlab.app.ui.components.hapticAction
+import com.digiinn360.netlab.app.ui.components.messageRes
+import com.digiinn360.netlab.app.ui.components.rememberDismissKeyboard
+import com.digiinn360.netlab.app.ui.components.rememberLocalNetworkPermissionRequester
+import com.digiinn360.netlab.app.ui.components.scrollIntoViewOnFocus
+import com.digiinn360.netlab.app.ui.format.humanDurationText
+import com.digiinn360.netlab.app.ui.format.resolvedIpToShow
+import com.digiinn360.netlab.app.ui.i18n.ErrorTextMapper
+import com.digiinn360.netlab.app.ui.i18n.asString
+import com.digiinn360.netlab.app.ui.i18n.uiText
+import com.digiinn360.netlab.app.ui.navigation.ToolSource
+import com.digiinn360.netlab.app.ui.screens.portscan.PortExposureNotes
+import com.digiinn360.netlab.app.ui.screens.portscan.PortScanUiState
+import com.digiinn360.netlab.app.ui.screens.portscan.PortScanViewModel
+import com.digiinn360.netlab.app.ui.theme.AppMotion
+import com.digiinn360.netlab.app.ui.theme.MonoFamily
+import com.digiinn360.netlab.app.ui.theme.MonoText
+import com.digiinn360.netlab.app.ui.theme.brandAccent
+import com.digiinn360.netlab.app.util.shareText
+import com.digiinn360.netlab.core.domain.PortScanDeadlineBudget
+import com.digiinn360.netlab.core.domain.PortScanPlan
+import com.digiinn360.netlab.core.domain.PortScanPreset
+import com.digiinn360.netlab.core.domain.PortScanRange
+import com.digiinn360.netlab.core.network.HostValidator
+import com.digiinn360.netlab.core.network.portscan.PortScanResult
+import com.digiinn360.netlab.core.network.portscan.PortScanSummary
+import com.digiinn360.netlab.core.network.portscan.PortStatus
+import com.digiinn360.netlab.core.network.portscan.TlsSubjectSanitizer
+import kotlin.math.roundToInt
+
+object PortsScreenTestTags {
+    const val HOST_FIELD = "ports_host_field"
+    const val PRESET_FIELD = "ports_preset_field"
+    const val SCAN_BUTTON = "ports_scan_button"
+    const val CONCURRENCY_SLIDER = "ports_concurrency_slider"
+    const val SOURCE_CONTEXT = "ports_source_context"
+    const val INVALID_HANDOFF = "ports_invalid_handoff"
+    const val AGGRESSIVE_PROBES_SWITCH = "ports_aggressive_probes_switch"
+    const val PLAN_SELECTION = "ports_plan_selection"
+    const val PLAN_LIMIT = "ports_plan_limit"
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+@Suppress("kotlin:S3776")
+fun PortsScreen(viewModel: PortScanViewModel = hiltViewModel()) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val activity = LocalActivity.current
+    // Rotation also pauses and disposes this screen. The Activity reports it through
+    // isChangingConfigurations, and the scan must keep running across that recreation.
+    DisposableEffect(lifecycleOwner) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_PAUSE) {
+                    viewModel.onLifecyclePause(configurationChange = activity?.isChangingConfigurations == true)
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.onLifecyclePause(configurationChange = activity?.isChangingConfigurations == true)
+        }
+    }
+    val requestLocalNetworkPermission = rememberLocalNetworkPermissionRequester(viewModel::startScan)
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val announcementPhase =
+        when (val state = uiState) {
+            PortScanUiState.Idle -> {
+                null
+            }
+
+            is PortScanUiState.Scanning -> {
+                ToolAnnouncementPhase.RUNNING
+            }
+
+            is PortScanUiState.Error -> {
+                ToolAnnouncementPhase.ERROR
+            }
+
+            is PortScanUiState.Finished -> {
+                when {
+                    state.completion == PortScanUiState.Completion.COMPLETE -> {
+                        ToolAnnouncementPhase.FINISHED
+                    }
+
+                    state.completion == PortScanUiState.Completion.USER_STOPPED && state.summary.totalPorts == 0 -> {
+                        ToolAnnouncementPhase.CANCELED
+                    }
+
+                    else -> {
+                        ToolAnnouncementPhase.PARTIAL
+                    }
+                }
+            }
+        }
+    val host by viewModel.host.collectAsStateWithLifecycle()
+    val selectedPreset by viewModel.selectedPreset.collectAsStateWithLifecycle()
+    val startPort by viewModel.startPort.collectAsStateWithLifecycle()
+    val endPort by viewModel.endPort.collectAsStateWithLifecycle()
+    val timeoutMs by viewModel.timeoutMs.collectAsStateWithLifecycle()
+    val concurrency by viewModel.concurrency.collectAsStateWithLifecycle()
+    val aggressiveProbes by viewModel.aggressiveProbes.collectAsStateWithLifecycle()
+    val recentHosts by viewModel.recentHosts.collectAsStateWithLifecycle()
+    val sourceContext by viewModel.sourceContextState.collectAsStateWithLifecycle()
+    val hasInvalidHandoff by viewModel.hasInvalidHandoff.collectAsStateWithLifecycle()
+
+    var screenVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { screenVisible = true }
+    val screenAlpha by animateFloatAsState(
+        targetValue = if (screenVisible) 1f else 0f,
+        animationSpec = AppMotion.enter(400),
+        label = "screen-alpha",
+    )
+
+    val dismissKeyboard = rememberDismissKeyboard()
+    val context = LocalContext.current
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    var showHelp by remember { mutableStateOf(false) }
+    val finishedSummary = (uiState as? PortScanUiState.Finished)?.summary
+    val finishedOpen =
+        remember(finishedSummary) {
+            finishedSummary?.results.orEmpty().filter { it.status == PortStatus.OPEN }
+        }
+    val finishedClosedAndFiltered =
+        remember(finishedSummary) {
+            finishedSummary?.results.orEmpty().filter { it.status != PortStatus.OPEN }
+        }
+    val liveResults = (uiState as? PortScanUiState.Scanning)?.liveResults.orEmpty()
+    val liveOpen = remember(liveResults) { liveResults.filter { it.status == PortStatus.OPEN } }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().alpha(screenAlpha),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // ── Header ──────────────────────────────────────────────────────────
+        item {
+            Box {
+                ToolStateAnnouncer(stringResource(R.string.help_portscan_title), announcementPhase)
+                ToolHeroHeader(
+                    title = stringResource(R.string.ports_screen_title),
+                    subtitle = stringResource(R.string.ports_screen_subtitle),
+                    icon = Icons.Default.Search,
+                    onHelpClick = { showHelp = true },
+                )
+            }
+        }
+
+        if (hasInvalidHandoff) {
+            item {
+                Text(
+                    text = stringResource(R.string.ports_invalid_handoff),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag(PortsScreenTestTags.INVALID_HANDOFF),
+                )
+            }
+        }
+
+        if (sourceContext == ToolSource.LAN) {
+            item {
+                Text(
+                    text = stringResource(R.string.ports_source_lan),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.testTag(PortsScreenTestTags.SOURCE_CONTEXT),
+                )
+            }
+        }
+
+        // ── Input Card ──────────────────────────────────────────────────────
+        item {
+            PortScanInputCard(
+                host = host,
+                selectedPreset = selectedPreset,
+                startPort = startPort,
+                endPort = endPort,
+                timeoutMs = timeoutMs,
+                concurrency = concurrency,
+                aggressiveProbes = aggressiveProbes,
+                isScanning = uiState is PortScanUiState.Scanning,
+                recentHosts = recentHosts,
+                onHostChange = viewModel::onHostChange,
+                onPresetChange = viewModel::onPresetChange,
+                onStartPortChange = viewModel::onStartPortChange,
+                onEndPortChange = viewModel::onEndPortChange,
+                onTimeoutChange = viewModel::onTimeoutChange,
+                onConcurrencyChange = viewModel::onConcurrencyChange,
+                onAggressiveProbesChange = viewModel::onAggressiveProbesChange,
+                onStartScan = {
+                    dismissKeyboard()
+                    requestLocalNetworkPermission(host)
+                },
+                onStopScan = viewModel::onStopScan,
+                onRemoveRecentHost = viewModel::removeRecentHost,
+                onClearRecentHosts = viewModel::clearRecentHosts,
+            )
+        }
+
+        // ── Result Area ─────────────────────────────────────────────────────
+        item {
+            AnimatedContent(
+                targetState = uiState,
+                transitionSpec = {
+                    fadeIn(AppMotion.enter(300)) togetherWith fadeOut(AppMotion.exit(200))
+                },
+                contentKey = { it::class },
+                label = "PortScanStateTransition",
+            ) { state ->
+                when (state) {
+                    is PortScanUiState.Idle -> {
+                        PortScanIdleState()
+                    }
+
+                    is PortScanUiState.Scanning -> {
+                        PortScanProgressCard(state)
+                    }
+
+                    is PortScanUiState.Error -> {
+                        PortScanErrorCard(
+                            message =
+                                when {
+                                    state.isBudgetLimit -> stringResource(R.string.ports_scan_budget_exceeded)
+                                    state.info != null -> ErrorTextMapper.map(state.info, state.message).asString()
+                                    else -> stringResource(R.string.err_unknown)
+                                },
+                            onRetry = { requestLocalNetworkPermission(host) },
+                            onClear = viewModel::onClear,
+                        )
+                    }
+
+                    is PortScanUiState.Finished -> { /* results shown below */ }
+                }
+            }
+        }
+
+        // ── Finished: Summary Card ──────────────────────────────────────────
+        if (uiState is PortScanUiState.Finished) {
+            val finished = uiState as PortScanUiState.Finished
+            val summary = finished.summary
+            if (finished.completion == PortScanUiState.Completion.DEADLINE) {
+                item {
+                    Text(
+                        text = stringResource(R.string.ports_scan_deadline_partial),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+            if (finished.completion == PortScanUiState.Completion.USER_STOPPED) {
+                item {
+                    Text(
+                        text = stringResource(R.string.ports_scan_stopped_early),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+            item {
+                val shareSubject = stringResource(R.string.share_subject_ports, summary.host)
+                val durationText = humanDurationText(summary.scanDurationMs)
+                PortScanSummaryCard(
+                    summary = summary,
+                    report = buildScanReport(summary, durationText),
+                    requestedPorts = finished.requestedPorts,
+                    onShare = {
+                        context.shareText(
+                            text = buildScanReport(summary, durationText),
+                            subject = shareSubject,
+                        )
+                    },
+                    onClear = viewModel::onClear,
+                )
+            }
+
+            // ── Open Ports Section ──────────────────────────────────────────
+            if (finishedOpen.isNotEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.ports_section_open),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(vertical = 4.dp),
+                    )
+                }
+                items(finishedOpen, key = { it.port }) { portResult ->
+                    PortResultRow(portResult, showStatusBadge = false)
+                }
+            }
+
+            // No open ports: shown where they would be, above the closed and filtered list
+            if (finishedOpen.isEmpty()) {
+                item {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(32.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.ports_no_open_ports),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+
+            // ── All Results Section ─────────────────────────────────────────
+            if (finishedClosedAndFiltered.isNotEmpty()) {
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.ports_section_closed_filtered),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        TextButton(onClick = { showAll = !showAll }) {
+                            Text(
+                                if (showAll) {
+                                    stringResource(R.string.ports_hide_results)
+                                } else {
+                                    stringResource(R.string.ports_show_results)
+                                },
+                            )
+                        }
+                    }
+                }
+                if (showAll) {
+                    items(finishedClosedAndFiltered, key = { it.port }) { portResult ->
+                        PortResultRow(portResult)
+                    }
+                }
+            }
+        }
+
+        // ── Live results during scan ────────────────────────────────────────
+        if (uiState is PortScanUiState.Scanning && liveOpen.isNotEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.ports_section_open),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(vertical = 4.dp),
+                )
+            }
+            items(liveOpen, key = { it.port }) { portResult ->
+                PortResultRow(portResult, showStatusBadge = false)
+            }
+        }
+    }
+
+    if (showHelp) {
+        ToolHelpSheet(
+            title = stringResource(R.string.help_portscan_title),
+            conceptHeading = stringResource(R.string.help_portscan_concept_heading),
+            conceptBody = stringResource(R.string.help_portscan_concept_body),
+            sections =
+                listOf(
+                    HelpSection(stringResource(R.string.help_portscan_what_heading), stringResource(R.string.help_portscan_what_body)),
+                    HelpSection(
+                        heading = stringResource(R.string.help_portscan_params_heading),
+                        body = "",
+                        bullets = stringArrayResource(R.array.help_portscan_params_bullets).toList(),
+                    ),
+                    HelpSection(
+                        heading = stringResource(R.string.help_portscan_results_heading),
+                        body = "",
+                        bullets = stringArrayResource(R.array.help_portscan_results_bullets).toList(),
+                    ),
+                ),
+            onDismiss = { showHelp = false },
+        )
+    }
+}
+
+// ── Input Card ────────────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+@Suppress("kotlin:S3776")
+private fun PortScanInputCard(
+    host: String,
+    selectedPreset: PortScanPreset,
+    startPort: String,
+    endPort: String,
+    timeoutMs: Int,
+    concurrency: Int,
+    aggressiveProbes: Boolean,
+    isScanning: Boolean,
+    recentHosts: List<String>,
+    onHostChange: (String) -> Unit,
+    onPresetChange: (PortScanPreset) -> Unit,
+    onStartPortChange: (String) -> Unit,
+    onEndPortChange: (String) -> Unit,
+    onTimeoutChange: (Int) -> Unit,
+    onConcurrencyChange: (Int) -> Unit,
+    onAggressiveProbesChange: (Boolean) -> Unit,
+    onStartScan: () -> Unit,
+    onStopScan: () -> Unit,
+    onRemoveRecentHost: (String) -> Unit,
+    onClearRecentHosts: () -> Unit,
+) {
+    val normalizedHost = HostValidator.normalize(host)
+    val isHostInvalid = host.isNotBlank() && normalizedHost == null
+    val startNum = startPort.toIntOrNull()
+    val endNum = endPort.toIntOrNull()
+    val startInvalid = startPort.isNotEmpty() && (startNum == null || startNum !in 1..65535)
+    val endInvalid = endPort.isNotEmpty() && (endNum == null || endNum !in 1..65535)
+    val rangeProblem =
+        if (startNum != null && endNum != null && !startInvalid && !endInvalid) {
+            PortScanRange.problemOf(startNum, endNum)
+        } else {
+            null
+        }
+    val orderInvalid = rangeProblem == PortScanRange.Problem.INVERTED
+    val rangeTooLarge = rangeProblem == PortScanRange.Problem.TOO_LARGE
+    val customRangeValid =
+        selectedPreset != PortScanPreset.CUSTOM ||
+            (startNum != null && endNum != null && !startInvalid && !endInvalid && rangeProblem == null)
+    val plan = PortScanDeadlineBudget.plan(selectedPreset, startNum, endNum, timeoutMs, concurrency)
+    val canStart = normalizedHost != null && customRangeValid && plan?.exceedsLimit != true
+    val probeSwitchA11yLabel = stringResource(R.string.ports_aggressive_probes_a11y_label)
+    val probeSwitchA11yState =
+        stringResource(
+            if (aggressiveProbes) {
+                R.string.ports_aggressive_probes_enabled_a11y
+            } else {
+                R.string.ports_aggressive_probes_disabled_a11y
+            },
+        )
+
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // Host input
+            val hostProblemRes =
+                when {
+                    isHostInvalid && host.contains("://") -> R.string.ports_host_url_error
+                    isHostInvalid -> HostValidator.problemOf(host)?.messageRes()
+                    else -> null
+                }
+            ToolTextField(
+                value = host,
+                onValueChange = onHostChange,
+                label = { Text(stringResource(R.string.ports_host_label)) },
+                placeholder = { Text(stringResource(R.string.ports_host_placeholder)) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                singleLine = true,
+                keyboardOptions =
+                    KeyboardOptions(
+                        keyboardType = KeyboardType.Uri,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Done,
+                    ),
+                keyboardActions =
+                    KeyboardActions(onDone = {
+                        if (!isScanning && canStart) onStartScan()
+                    }),
+                enabled = !isScanning,
+                isError = isHostInvalid,
+                supportingText =
+                    if (hostProblemRes != null) {
+                        { Text(stringResource(hostProblemRes)) }
+                    } else {
+                        null
+                    },
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .testTag(PortsScreenTestTags.HOST_FIELD),
+            )
+
+            RecentHostsRow(
+                recentHosts = recentHosts,
+                onHostSelected = onHostChange,
+                onRemoveHost = onRemoveRecentHost,
+                onClearAll = onClearRecentHosts,
+                selectionEnabled = !isScanning,
+                actionsEnabled = !isScanning,
+            )
+
+            // Preset selector
+            var presetExpanded by remember { mutableStateOf(false) }
+            ExposedDropdownMenuBox(
+                expanded = presetExpanded,
+                onExpandedChange = { presetExpanded = !presetExpanded },
+            ) {
+                OutlinedTextField(
+                    value = selectedPreset.uiText().asString(),
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.ports_preset_label)) },
+                    enabled = !isScanning,
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = presetExpanded) },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .testTag(PortsScreenTestTags.PRESET_FIELD)
+                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+                )
+                ExposedDropdownMenu(
+                    expanded = presetExpanded,
+                    onDismissRequest = { presetExpanded = false },
+                ) {
+                    PortScanPreset.entries.forEach { preset ->
+                        DropdownMenuItem(
+                            text = { Text(preset.uiText().asString()) },
+                            onClick = {
+                                onPresetChange(preset)
+                                presetExpanded = false
+                            },
+                        )
+                    }
+                }
+            }
+
+            // Custom port range (only shown for CUSTOM preset). The Start and End fields are the only
+            // way to change it, so a scroll gesture cannot move the range.
+            AnimatedVisibility(visible = selectedPreset == PortScanPreset.CUSTOM) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        OutlinedTextField(
+                            value = startPort,
+                            onValueChange = { onStartPortChange(it.filter(Char::isDigit).take(5)) },
+                            label = { Text(stringResource(R.string.ports_start_port_label)) },
+                            singleLine = true,
+                            enabled = !isScanning,
+                            isError = startInvalid || orderInvalid,
+                            supportingText =
+                                if (startInvalid) {
+                                    { Text(stringResource(R.string.ports_range_error)) }
+                                } else {
+                                    null
+                                },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f).scrollIntoViewOnFocus(),
+                        )
+                        OutlinedTextField(
+                            value = endPort,
+                            onValueChange = { onEndPortChange(it.filter(Char::isDigit).take(5)) },
+                            label = { Text(stringResource(R.string.ports_end_port_label)) },
+                            singleLine = true,
+                            enabled = !isScanning,
+                            isError = endInvalid || orderInvalid || rangeTooLarge,
+                            supportingText =
+                                if (endInvalid) {
+                                    { Text(stringResource(R.string.ports_range_error)) }
+                                } else {
+                                    null
+                                },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f).scrollIntoViewOnFocus(),
+                        )
+                    }
+
+                    when {
+                        orderInvalid -> {
+                            Text(
+                                text = stringResource(R.string.ports_range_order_error),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+
+                        rangeTooLarge -> {
+                            Text(
+                                text = stringResource(R.string.ports_range_too_large_error),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Timeout slider
+            Column {
+                Text(
+                    text = stringResource(R.string.ports_timeout_label, timeoutMs),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Slider(
+                    value = timeoutMs.toFloat(),
+                    onValueChange = { onTimeoutChange(roundTimeoutMs(it)) },
+                    enabled = !isScanning,
+                    valueRange = 200f..10000f,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            // Concurrency slider
+            Column {
+                Text(
+                    text = "${stringResource(R.string.ports_concurrency_label)}: $concurrency",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Slider(
+                    value = concurrencyIndexOf(concurrency).toFloat(),
+                    onValueChange = { onConcurrencyChange(PORT_CONCURRENCY_STEPS[it.roundToInt()]) },
+                    enabled = !isScanning,
+                    valueRange = 0f..(PORT_CONCURRENCY_STEPS.lastIndex).toFloat(),
+                    steps = PORT_CONCURRENCY_STEPS.size - 2,
+                    modifier = Modifier.fillMaxWidth().testTag(PortsScreenTestTags.CONCURRENCY_SLIDER),
+                )
+                AnimatedVisibility(visible = concurrency > 100) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(top = 4.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.ports_concurrency_high_warning),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.ports_aggressive_probes_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = stringResource(R.string.ports_aggressive_probes_description),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = aggressiveProbes,
+                    onCheckedChange = onAggressiveProbesChange,
+                    enabled = !isScanning,
+                    modifier =
+                        Modifier
+                            .testTag(PortsScreenTestTags.AGGRESSIVE_PROBES_SWITCH)
+                            .semantics {
+                                contentDescription = probeSwitchA11yLabel
+                                stateDescription = probeSwitchA11yState
+                            },
+                )
+            }
+
+            PortScanPlanNote(selectedPreset, startNum, endNum, plan)
+
+            // Action buttons
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                if (isScanning) {
+                    ToolStopButton(
+                        text = stringResource(R.string.ports_stop_button),
+                        onClick = onStopScan,
+                        modifier = Modifier.weight(1f),
+                    )
+                } else {
+                    Button(
+                        onClick = hapticAction(onStartScan),
+                        enabled = canStart,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .testTag(PortsScreenTestTags.SCAN_BUTTON),
+                    ) {
+                        Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.ports_scan_button))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Summary of what the scan will probe and its worst case, shown just above the Scan button. */
+@Composable
+private fun PortScanPlanNote(
+    preset: PortScanPreset,
+    startNum: Int?,
+    endNum: Int?,
+    plan: PortScanPlan?,
+) {
+    if (plan == null) return
+    val selection =
+        if (preset == PortScanPreset.CUSTOM && startNum != null && endNum != null) {
+            pluralStringResource(R.plurals.ports_selection_custom, plan.portCount, plan.portCount, startNum, endNum)
+        } else {
+            pluralStringResource(R.plurals.ports_selection_preset, plan.portCount, plan.portCount)
+        }
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = selection,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag(PortsScreenTestTags.PLAN_SELECTION),
+        )
+        if (plan.exceedsLimit) {
+            Text(
+                text = stringResource(R.string.ports_plan_over_limit, plan.worstCaseMinutes),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.testTag(PortsScreenTestTags.PLAN_LIMIT),
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.ports_plan_within_limit, plan.worstCaseMinutes),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.testTag(PortsScreenTestTags.PLAN_LIMIT),
+            )
+        }
+    }
+}
+
+// ── Idle State ────────────────────────────────────────────────────────────────
+
+@Composable
+private fun PortScanIdleState() {
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(
+                modifier =
+                    Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = stringResource(R.string.ports_idle_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = stringResource(R.string.ports_idle_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(4.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                listOf(R.string.ports_legend_open, R.string.ports_legend_closed, R.string.ports_legend_filtered).forEach {
+                    Text(
+                        text = stringResource(it),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.ports_authorised_only),
+                style = MonoText.label,
+                color = MaterialTheme.brandAccent,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+// ── Scanning Progress ─────────────────────────────────────────────────────────
+
+@Composable
+private fun PortScanProgressCard(state: PortScanUiState.Scanning) {
+    val animatedProgress by animateFloatAsState(
+        targetValue = state.progress,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy),
+        label = "ScanProgress",
+    )
+
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.ports_scanning_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+
+            // Progress bar
+            LinearProgressIndicator(
+                progress = { animatedProgress },
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(4.dp)),
+                strokeCap = StrokeCap.Round,
+            )
+
+            Text(
+                text =
+                    pluralStringResource(
+                        R.plurals.ports_progress_format,
+                        state.totalCount,
+                        state.scannedCount,
+                        state.totalCount,
+                    ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            // Live stats
+            if (state.openCount > 0) {
+                HorizontalDivider()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(10.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text =
+                            pluralStringResource(
+                                R.plurals.ports_open_found_so_far,
+                                state.openCount,
+                                state.openCount,
+                            ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ── Error State ───────────────────────────────────────────────────────────────
+
+@Composable
+private fun PortScanErrorCard(
+    message: String,
+    onRetry: () -> Unit,
+    onClear: () -> Unit,
+) {
+    ToolErrorCard(
+        title = stringResource(R.string.ports_error_title),
+        message = message,
+    ) {
+        ToolRetryButton(text = stringResource(R.string.ports_retry_button), onClick = onRetry)
+        TextButton(onClick = onClear) {
+            Text(stringResource(R.string.ports_clear_button))
+        }
+    }
+}
+
+// ── Summary Card ──────────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PortScanSummaryCard(
+    summary: PortScanSummary,
+    report: String,
+    requestedPorts: Int?,
+    onShare: () -> Unit,
+    onClear: () -> Unit,
+) {
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // Header row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.ports_result_header),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                IconButton(onClick = onClear) {
+                    Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.ports_clear_button))
+                }
+            }
+
+            // Host info
+            SelectionContainer {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = "${stringResource(R.string.ports_host_label_result)}: ${summary.host}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontFamily = MonoFamily,
+                    )
+                    resolvedIpToShow(summary.host, summary.resolvedIp)?.let { ip ->
+                        Text(
+                            text = stringResource(R.string.ports_resolved_ip, ip),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontFamily = MonoFamily,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(
+                        text =
+                            "${stringResource(R.string.ports_duration_label)}: " +
+                                humanDurationText(summary.scanDurationMs),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            HorizontalDivider()
+
+            // Stats chips
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                StatChip(
+                    label = stringResource(R.string.ports_open_ports),
+                    value = summary.openPorts.toString(),
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                StatChip(
+                    label = stringResource(R.string.ports_closed_ports),
+                    value = summary.closedPorts.toString(),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                StatChip(
+                    label = stringResource(R.string.ports_filtered_ports),
+                    value = summary.filteredPorts.toString(),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                StatChip(
+                    label = stringResource(R.string.ports_total_scanned),
+                    value =
+                        requestedPorts?.let { stringResource(R.string.ports_scanned_of, summary.totalPorts, it) }
+                            ?: summary.totalPorts.toString(),
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            }
+            ResultActionsRow(copyText = report, onShare = onShare)
+        }
+    }
+}
+
+@Composable
+private fun StatChip(
+    label: String,
+    value: String,
+    containerColor: Color,
+    contentColor: Color,
+) {
+    Box(
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .background(containerColor)
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = contentColor,
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = contentColor.copy(alpha = 0.8f),
+            )
+        }
+    }
+}
+
+// ── Port Result Row ───────────────────────────────────────────────────────────
+
+@Composable
+private fun PortResultRow(
+    result: PortScanResult,
+    showStatusBadge: Boolean = true,
+) {
+    // Filtered means no answer, which is neutral; the tertiary tint read as an error on the list (PHA-14).
+    val statusColor =
+        when (result.status) {
+            PortStatus.OPEN -> MaterialTheme.colorScheme.primary
+            PortStatus.CLOSED -> MaterialTheme.colorScheme.onSurfaceVariant
+            PortStatus.FILTERED -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    val statusLabel =
+        when (result.status) {
+            PortStatus.OPEN -> R.string.ports_open_label
+            PortStatus.CLOSED -> R.string.ports_closed_label
+            PortStatus.FILTERED -> R.string.ports_filtered_label
+        }
+
+    OutlinedCard(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = 2.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Port status indicator dot
+            Box(
+                modifier =
+                    Modifier
+                        .size(10.dp)
+                        .clip(CircleShape)
+                        .then(
+                            if (result.status == PortStatus.FILTERED) {
+                                Modifier.border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                            } else {
+                                Modifier.background(statusColor)
+                            },
+                        ),
+            )
+            Spacer(Modifier.width(10.dp))
+
+            // Port number
+            Text(
+                text = result.port.toString(),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                fontFamily = MonoFamily,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.width(52.dp),
+            )
+
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // Service name
+                    result.serviceName?.let { name ->
+                        Text(
+                            text = name,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    // Status badge: the Open section's heading already says Open, so rows there skip it.
+                    if (showStatusBadge) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(statusColor.copy(alpha = 0.15f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                        ) {
+                            Text(
+                                text = stringResource(statusLabel),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = statusColor,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                }
+
+                // Service description
+                result.serviceDescription?.let { desc ->
+                    Text(
+                        text = desc,
+                        style =
+                            MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
+                if (result.status == PortStatus.OPEN) {
+                    PortExposureNotes.noteFor(result.port)?.let { note ->
+                        Row(
+                            modifier = Modifier.padding(top = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.Top,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.ports_note_badge),
+                                style = MonoText.label,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier =
+                                    Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(MaterialTheme.colorScheme.errorContainer)
+                                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                            )
+                            Text(
+                                text = stringResource(note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+
+                result.tlsSubject?.let(TlsSubjectSanitizer::sanitize)?.takeIf(String::isNotBlank)?.let { subject ->
+                    Text(
+                        text = stringResource(R.string.ports_tls_subject, subject),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
+                // Banner
+                if (result.banner != null || result.bannerTruncated) {
+                    val banner = result.banner.orEmpty()
+                    val visibleBanner = banner + if (result.bannerTruncated) "…" else ""
+                    val bannerDescription =
+                        if (result.bannerTruncated) {
+                            stringResource(R.string.ports_banner_truncated_content_description, banner)
+                        } else {
+                            banner
+                        }
+                    Text(
+                        text = visibleBanner,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontFamily = MonoFamily,
+                        color = MaterialTheme.colorScheme.secondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier =
+                            Modifier.semantics {
+                                contentDescription = bannerDescription
+                            },
+                    )
+                }
+            }
+
+            // Response time
+            Text(
+                text =
+                    if (result.status == PortStatus.FILTERED) {
+                        stringResource(R.string.ports_no_reply)
+                    } else {
+                        "${result.responseTimeMs}${stringResource(R.string.ports_ms_suffix)}"
+                    },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = MonoFamily,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
+    }
+}
+
+// ── Report builder ────────────────────────────────────────────────────────────
+
+/** [durationText] is the same human duration the screen shows (for example "2.1 s"), not raw milliseconds (V5-04). */
+internal fun buildScanReport(
+    summary: PortScanSummary,
+    durationText: String,
+): String =
+    buildString {
+        appendLine("=== Port Scan Report ===")
+        appendLine("Host: ${summary.host}")
+        summary.resolvedIp?.let { appendLine("IP: $it") }
+        appendLine("Ports scanned: ${summary.totalPorts}")
+        appendLine("Duration: $durationText")
+        appendLine()
+        appendLine("Open:     ${summary.openPorts}")
+        appendLine("Closed:   ${summary.closedPorts}")
+        appendLine("Filtered: ${summary.filteredPorts}")
+        appendLine()
+        val openPorts = summary.results.filter { it.status == PortStatus.OPEN }
+        if (openPorts.isNotEmpty()) {
+            appendLine("--- Open Ports ---")
+            openPorts.forEach { r ->
+                val service = r.serviceName ?: "unknown"
+                val banner =
+                    when {
+                        r.banner != null -> " | ${r.banner}${if (r.bannerTruncated) "…" else ""}"
+                        r.bannerTruncated -> " | …"
+                        else -> ""
+                    }
+                appendLine("  ${r.port.toString().padEnd(6)} $service$banner")
+                r.tlsSubject?.let(TlsSubjectSanitizer::sanitize)?.takeIf(String::isNotBlank)?.let {
+                    appendLine("         TLS subject CN: $it")
+                }
+            }
+        } else {
+            appendLine("No open ports found.")
+        }
+    }
+
+/** Timeout slider positions snap to 100 ms steps between 200 and 10 000 ms. */
+private const val PORT_TIMEOUT_STEP_MS = 100
+private const val PORT_MIN_TIMEOUT_MS = 200
+private const val PORT_MAX_TIMEOUT_MS = 10_000
+
+internal fun roundTimeoutMs(value: Float): Int =
+    ((value / PORT_TIMEOUT_STEP_MS).roundToInt() * PORT_TIMEOUT_STEP_MS)
+        .coerceIn(PORT_MIN_TIMEOUT_MS, PORT_MAX_TIMEOUT_MS)

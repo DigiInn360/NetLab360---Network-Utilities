@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base app theme. The Compose theme is defined in Theme.kt -->
+    <!-- Transparent system bars so content drawn edge-to-edge is visible behind
+         them. Android 15 (API 35) makes the bars transparent and ignores these
+         attributes; they only matter on API 26-34, where the activities opt in
+         with WindowCompat.setDecorFitsSystemWindows(window, false).
+         Deliberately set here rather than through androidx.activity's
+         enableEdgeToEdge(), which uses APIs deprecated in Android 15. -->
+    <style name="Theme.NetLab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Cold-start splash theme (androidx.core:core-splashscreen).
+         MainActivity calls installSplashScreen(); postSplashScreenTheme
+         hands over to the regular theme once Compose content is up. -->
+    <style name="Theme.NetLab.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.NetLab</item>
+        <!-- Repeated from Theme.NetLab: this theme derives from
+             Theme.SplashScreen, not from Theme.NetLab, and it is the theme
+             MainActivity's window is created with. Relying on the
+             postSplashScreenTheme handover to land before the decor view reads
+             these attributes would leave opaque bars on API 26-34. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

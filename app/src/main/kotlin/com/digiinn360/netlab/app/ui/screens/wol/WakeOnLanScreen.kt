@@ -1,0 +1,711 @@
+package com.digiinn360.netlab.app.ui.screens.wol
+
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Router
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.digiinn360.netlab.app.R
+import com.digiinn360.netlab.app.platform.NetworkErrorKind
+import com.digiinn360.netlab.app.ui.components.HelpSection
+import com.digiinn360.netlab.app.ui.components.NetworkStatusBanner
+import com.digiinn360.netlab.app.ui.components.NetworkStatusScope
+import com.digiinn360.netlab.app.ui.components.ResultActionsRow
+import com.digiinn360.netlab.app.ui.components.ToolAnnouncementPhase
+import com.digiinn360.netlab.app.ui.components.ToolHelpSheet
+import com.digiinn360.netlab.app.ui.components.ToolHeroHeader
+import com.digiinn360.netlab.app.ui.components.ToolRetryButton
+import com.digiinn360.netlab.app.ui.components.ToolStateAnnouncer
+import com.digiinn360.netlab.app.ui.components.ToolTextField
+import com.digiinn360.netlab.app.ui.components.hapticAction
+import com.digiinn360.netlab.app.ui.components.rememberDismissKeyboard
+import com.digiinn360.netlab.app.ui.components.rememberLocalNetworkPermissionRequester
+import com.digiinn360.netlab.app.ui.i18n.ErrorTextMapper
+import com.digiinn360.netlab.app.ui.i18n.asString
+import com.digiinn360.netlab.app.ui.navigation.ToolSource
+import com.digiinn360.netlab.app.ui.theme.AppMotion
+import com.digiinn360.netlab.app.ui.theme.AppShapes
+import com.digiinn360.netlab.app.ui.theme.AppSpacing
+import com.digiinn360.netlab.app.ui.theme.MonoFamily
+import com.digiinn360.netlab.app.util.shareText
+import com.digiinn360.netlab.core.network.wol.WolBroadcastProblem
+import com.digiinn360.netlab.core.network.wol.WolMacProblem
+import java.time.Instant
+
+// ── Screen ────────────────────────────────────────────────────────────────────
+
+object WakeOnLanScreenTestTags {
+    const val SOURCE_CONTEXT = "wol_source_context"
+    const val INVALID_HANDOFF = "wol_invalid_handoff"
+    const val CLEAR_PREFILL_ACTION = "wol_clear_prefill_action"
+}
+
+internal val MinTouchTarget = 48.dp
+
+@Composable
+fun WakeOnLanScreen(viewModel: WakeOnLanViewModel = hiltViewModel()) {
+    val requestLocalNetworkPermission = rememberLocalNetworkPermissionRequester()
+    LaunchedEffect(Unit) { requestLocalNetworkPermission() }
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val networkStatus by viewModel.networkStatus.collectAsStateWithLifecycle()
+    val macAddress by viewModel.macAddress.collectAsStateWithLifecycle()
+    val macProblem by viewModel.macProblem.collectAsStateWithLifecycle()
+    val hasInvalidHandoff by viewModel.hasInvalidHandoff.collectAsStateWithLifecycle()
+    val sourceContext by viewModel.sourceContextState.collectAsStateWithLifecycle()
+    val broadcastAddress by viewModel.broadcastAddress.collectAsStateWithLifecycle()
+    val broadcastProblem by viewModel.broadcastProblem.collectAsStateWithLifecycle()
+    val broadcastFromNetwork by viewModel.broadcastFromNetwork.collectAsStateWithLifecycle()
+    val port by viewModel.port.collectAsStateWithLifecycle()
+    val portInvalid by viewModel.portInvalid.collectAsStateWithLifecycle()
+    val savedDevices by viewModel.savedDevices.collectAsStateWithLifecycle()
+    val deviceName by viewModel.deviceName.collectAsStateWithLifecycle()
+    val editingMac by viewModel.editingMac.collectAsStateWithLifecycle()
+    val saveConflict by viewModel.saveConflict.collectAsStateWithLifecycle()
+    val saveNotice by viewModel.saveNotice.collectAsStateWithLifecycle()
+    val announcementPhase = uiState.announcementPhase()
+    ToolStateAnnouncer(stringResource(R.string.wol_screen_title), announcementPhase)
+
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { visible = true }
+    var showHelp by remember { mutableStateOf(false) }
+    var pendingDelete by remember { mutableStateOf<WolSavedDevice?>(null) }
+    val isSending = uiState is WolUiState.Sending
+    val canSend = !isSending && macProblem == null && broadcastProblem == null && !portInvalid
+
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(AppMotion.enter(400)) + slideInVertically(AppMotion.enter(400)) { it / 4 },
+    ) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .verticalScroll(rememberScrollState())
+                    .padding(AppSpacing.screenPadding),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.cardGap),
+        ) {
+            ToolHeroHeader(
+                title = stringResource(R.string.wol_screen_title),
+                subtitle = stringResource(R.string.wol_screen_subtitle),
+                icon = Icons.Default.PowerSettingsNew,
+                onHelpClick = { showHelp = true },
+            )
+
+            NetworkStatusBanner(
+                status = networkStatus,
+                scope = NetworkStatusScope.LOCAL_NETWORK,
+                permissionDenied = (uiState as? WolUiState.Error)?.networkErrorKind == NetworkErrorKind.LOCAL_NETWORK_PERMISSION_DENIED,
+                onGrantPermission = requestLocalNetworkPermission,
+            )
+
+            if (sourceContext == ToolSource.LAN) {
+                WolSourceRow(
+                    isSending = isSending,
+                    onClear = viewModel::clearPrefill,
+                )
+            }
+            if (hasInvalidHandoff) {
+                Text(
+                    text = stringResource(R.string.wol_invalid_handoff),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag(WakeOnLanScreenTestTags.INVALID_HANDOFF),
+                )
+            }
+
+            WolInputCard(
+                macAddress = macAddress,
+                macProblem = macProblem,
+                broadcastAddress = broadcastAddress,
+                broadcastProblem = broadcastProblem,
+                broadcastFromNetwork = broadcastFromNetwork,
+                port = port,
+                portInvalid = portInvalid,
+                isSending = isSending,
+                canSend = canSend,
+                onMacChange = viewModel::onMacAddressChange,
+                onBroadcastChange = viewModel::onBroadcastAddressChange,
+                onPortChange = viewModel::onPortChange,
+                onSend = viewModel::send,
+                // Saving the MAC sits in the same card, so one form covers entering, sending and saving (PHB-16).
+                savedDevices = {
+                    WolSavedDevicesSection(
+                        devices = savedDevices,
+                        deviceName = deviceName,
+                        editingMac = editingMac,
+                        conflict = saveConflict,
+                        notice = saveNotice,
+                        canSave =
+                            macProblem == null && broadcastProblem == null && !portInvalid &&
+                                macAddress.isNotBlank() && !isSending,
+                        isSending = isSending,
+                        onNameChange = viewModel.savedDeviceEditor::onDeviceNameChange,
+                        onSave = viewModel.savedDeviceEditor::saveDevice,
+                        onCancelEdit = viewModel.savedDeviceEditor::cancelEdit,
+                        onUse = viewModel.savedDeviceEditor::useDevice,
+                        onWake = viewModel::wakeDevice,
+                        onEdit = viewModel.savedDeviceEditor::startEditDevice,
+                        onDelete = { pendingDelete = it },
+                    )
+                },
+            )
+
+            WolStateCard(
+                uiState = uiState,
+                onCancel = viewModel::stopSending,
+                onSendAgain = viewModel::send,
+                onRetry = viewModel::send,
+            )
+        }
+    }
+
+    pendingDelete?.let { device ->
+        WolDeleteDeviceDialog(
+            device = device,
+            onConfirm = {
+                viewModel.savedDeviceEditor.deleteDevice(device.mac)
+                pendingDelete = null
+            },
+            onDismiss = { pendingDelete = null },
+        )
+    }
+
+    if (showHelp) {
+        WolHelpSheet(onDismiss = { showHelp = false })
+    }
+}
+
+private fun WolUiState.announcementPhase(): ToolAnnouncementPhase? =
+    when (this) {
+        WolUiState.Idle -> null
+        WolUiState.Sending -> ToolAnnouncementPhase.RUNNING
+        is WolUiState.Success -> ToolAnnouncementPhase.FINISHED
+        is WolUiState.Error -> ToolAnnouncementPhase.ERROR
+    }
+
+@Composable
+private fun WolHelpSheet(onDismiss: () -> Unit) {
+    ToolHelpSheet(
+        title = stringResource(R.string.wol_screen_title),
+        conceptHeading = stringResource(R.string.help_wol_concept_heading),
+        conceptBody = stringResource(R.string.help_wol_concept_body),
+        sections =
+            listOf(
+                HelpSection(
+                    heading = stringResource(R.string.help_wol_mac_heading),
+                    body = stringResource(R.string.help_wol_mac_body),
+                ),
+                HelpSection(
+                    heading = stringResource(R.string.help_wol_requirements_heading),
+                    body = stringResource(R.string.help_wol_requirements_body),
+                ),
+                HelpSection(
+                    heading = stringResource(R.string.help_wol_broadcast_heading),
+                    body = stringResource(R.string.help_wol_broadcast_body),
+                ),
+            ),
+        onDismiss = onDismiss,
+    )
+}
+
+@Composable
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
+private fun WolSourceRow(
+    isSending: Boolean,
+    onClear: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.wol_source_lan),
+            color = MaterialTheme.colorScheme.secondary,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.testTag(WakeOnLanScreenTestTags.SOURCE_CONTEXT),
+        )
+        TextButton(
+            onClick = onClear,
+            enabled = !isSending,
+            modifier =
+                Modifier
+                    .heightIn(min = MinTouchTarget)
+                    .testTag(WakeOnLanScreenTestTags.CLEAR_PREFILL_ACTION),
+        ) {
+            Text(stringResource(R.string.clear))
+        }
+    }
+}
+
+@StringRes
+private fun WolMacProblem.messageRes(): Int =
+    when (this) {
+        WolMacProblem.BLANK -> R.string.err_mac_blank
+        WolMacProblem.LENGTH -> R.string.wol_mac_problem_length
+        WolMacProblem.CHARACTERS -> R.string.wol_mac_problem_characters
+        WolMacProblem.SEPARATORS -> R.string.wol_mac_problem_separators
+        WolMacProblem.MULTICAST -> R.string.wol_mac_problem_multicast
+        WolMacProblem.BROADCAST -> R.string.wol_mac_problem_broadcast
+        WolMacProblem.ZERO -> R.string.wol_mac_problem_zero
+    }
+
+// ── Input card ────────────────────────────────────────────────────────────────
+
+@Composable
+private fun WolInputCard(
+    macAddress: String,
+    macProblem: WolMacProblem?,
+    broadcastAddress: String,
+    broadcastProblem: WolBroadcastProblem?,
+    broadcastFromNetwork: Boolean,
+    port: String,
+    portInvalid: Boolean,
+    isSending: Boolean,
+    canSend: Boolean,
+    onMacChange: (String) -> Unit,
+    onBroadcastChange: (String) -> Unit,
+    onPortChange: (String) -> Unit,
+    onSend: () -> Unit,
+    savedDevices: @Composable () -> Unit,
+) {
+    val dismissKeyboard = rememberDismissKeyboard()
+    var showAdvanced by remember { mutableStateOf(false) }
+    // A problem in a hidden field would leave Send disabled with no visible reason; open the panel.
+    val advancedInvalid = broadcastProblem != null || portInvalid
+    LaunchedEffect(advancedInvalid) { if (advancedInvalid) showAdvanced = true }
+
+    val macError = macProblem?.takeIf { it != WolMacProblem.BLANK }
+
+    ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = AppShapes.large) {
+        Column(
+            modifier = Modifier.padding(AppSpacing.m),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.s + AppSpacing.xs),
+        ) {
+            ToolTextField(
+                value = macAddress,
+                onValueChange = onMacChange,
+                label = { Text(stringResource(R.string.wol_mac_label)) },
+                placeholder = { Text(stringResource(R.string.wol_mac_placeholder), fontFamily = MonoFamily) },
+                leadingIcon = { Icon(Icons.Default.Memory, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                isError = macError != null,
+                supportingText =
+                    if (macError != null) {
+                        { Text(stringResource(macError.messageRes())) }
+                    } else {
+                        null
+                    },
+                singleLine = true,
+                enabled = !isSending,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth(),
+                shape = AppShapes.medium,
+            )
+
+            // Advanced options (broadcast address + port)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TextButton(
+                    onClick = { showAdvanced = !showAdvanced },
+                    modifier = Modifier.heightIn(min = MinTouchTarget),
+                ) {
+                    Text(stringResource(R.string.wol_advanced_options))
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        imageVector = if (showAdvanced) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription =
+                            stringResource(
+                                if (showAdvanced) R.string.action_collapse else R.string.action_expand,
+                            ),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = showAdvanced) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.s + AppSpacing.xs)) {
+                    val broadcastError =
+                        when (broadcastProblem) {
+                            null -> null
+                            WolBroadcastProblem.BLANK -> R.string.err_broadcast_blank
+                            WolBroadcastProblem.NOT_IPV4 -> R.string.wol_broadcast_invalid
+                        }
+                    ToolTextField(
+                        value = broadcastAddress,
+                        onValueChange = onBroadcastChange,
+                        label = { Text(stringResource(R.string.wol_broadcast_label)) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Default.Router,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        isError = broadcastError != null,
+                        supportingText = {
+                            val hint =
+                                if (broadcastFromNetwork) R.string.wol_broadcast_own_network else R.string.wol_broadcast_hint
+                            Text(stringResource(broadcastError ?: hint))
+                        },
+                        singleLine = true,
+                        enabled = !isSending,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = AppShapes.medium,
+                    )
+                    ToolTextField(
+                        value = port,
+                        onValueChange = onPortChange,
+                        label = { Text(stringResource(R.string.wol_port_label)) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Default.Tune,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        supportingText = {
+                            Text(
+                                stringResource(
+                                    if (portInvalid) R.string.wol_port_invalid else R.string.wol_port_hint,
+                                ),
+                            )
+                        },
+                        isError = portInvalid,
+                        singleLine = true,
+                        enabled = !isSending,
+                        keyboardOptions =
+                            KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = AppShapes.medium,
+                    )
+                }
+            }
+
+            Button(
+                onClick =
+                    hapticAction {
+                        dismissKeyboard()
+                        onSend()
+                    },
+                enabled = canSend,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = MinTouchTarget),
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.wol_send_button))
+            }
+            HorizontalDivider()
+            savedDevices()
+        }
+    }
+}
+
+@Composable
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
+private fun WolStateCard(
+    uiState: WolUiState,
+    onCancel: () -> Unit,
+    onSendAgain: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    // The card sits below the saved devices list, so a send result would be off screen; bring it into view.
+    val inView = remember { BringIntoViewRequester() }
+    LaunchedEffect(uiState) {
+        if (uiState !is WolUiState.Idle) inView.bringIntoView()
+    }
+    AnimatedContent(
+        modifier = Modifier.bringIntoViewRequester(inView),
+        targetState = uiState,
+        transitionSpec = {
+            (fadeIn(AppMotion.enter(250)) + slideInVertically(AppMotion.enter(250)) { it / 6 }) togetherWith
+                fadeOut(AppMotion.exit(150))
+        },
+        label = "wol-state",
+    ) { state ->
+        when (state) {
+            is WolUiState.Idle -> {
+                Spacer(Modifier.height(0.dp))
+            }
+
+            is WolUiState.Sending -> {
+                WolSendingCard(onCancel = onCancel)
+            }
+
+            is WolUiState.Success -> {
+                WolSuccessCard(state, onSendAgain = onSendAgain)
+            }
+
+            is WolUiState.Error -> {
+                WolErrorCard(
+                    message = ErrorTextMapper.map(state.info, state.message).asString(),
+                    onRetry = onRetry,
+                )
+            }
+        }
+    }
+}
+
+// ── State cards ───────────────────────────────────────────────────────────────
+
+@Composable
+private fun WolSendingCard(onCancel: () -> Unit) {
+    val sendingLabel = stringResource(R.string.wol_sending)
+    ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = AppShapes.large) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(AppSpacing.l),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            CircularProgressIndicator(
+                modifier =
+                    Modifier
+                        .size(24.dp)
+                        .semantics { contentDescription = sendingLabel },
+            )
+            Spacer(Modifier.width(AppSpacing.m))
+            Text(
+                text = sendingLabel,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(
+                onClick = onCancel,
+                modifier = Modifier.heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.cancel))
+            }
+        }
+    }
+}
+
+@Composable
+private fun WolSuccessCard(
+    state: WolUiState.Success,
+    onSendAgain: () -> Unit,
+) {
+    val report = state.report
+    var iconReady by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { iconReady = true }
+    val iconScale by animateFloatAsState(
+        targetValue = if (iconReady) 1f else 0.3f,
+        animationSpec =
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow,
+            ),
+        label = "wol-success-icon",
+    )
+    val context = LocalContext.current
+    val shareSubject = stringResource(R.string.share_subject_wol, report.macAddress)
+
+    ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = AppShapes.large) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .padding(AppSpacing.l),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.s),
+        ) {
+            Box(
+                modifier =
+                    Modifier
+                        .scale(iconScale)
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.tertiary),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onTertiary,
+                    modifier = Modifier.size(32.dp),
+                )
+            }
+
+            Text(
+                text =
+                    stringResource(
+                        R.string.wol_success_title_device,
+                        state.deviceName ?: report.macAddress,
+                    ),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text =
+                    stringResource(
+                        R.string.wol_success_detail,
+                        report.macAddress,
+                        report.broadcastAddress,
+                        report.port,
+                        report.packetsSent,
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (state.sendNumber > 1) {
+                Text(
+                    text = pluralStringResource(R.plurals.wol_send_count, state.sendNumber, state.sendNumber),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            HorizontalDivider(Modifier.padding(vertical = AppSpacing.xs))
+
+            Text(
+                text = stringResource(R.string.wol_success_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+            ) {
+                Text(
+                    text = stringResource(R.string.wol_troubleshoot_title),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                listOf(
+                    R.string.wol_troubleshoot_firmware,
+                    R.string.wol_troubleshoot_windows,
+                    R.string.wol_troubleshoot_linux,
+                    R.string.wol_troubleshoot_network,
+                ).forEach { res ->
+                    Text(
+                        text = stringResource(res),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            ResultActionsRow(
+                copyText = buildWolShareText(report, Instant.now()),
+                onShare = { context.shareText(buildWolShareText(report, Instant.now()), shareSubject) },
+                extraActions = {
+                    TextButton(
+                        onClick = onSendAgain,
+                        modifier = Modifier.heightIn(min = MinTouchTarget),
+                    ) {
+                        Text(stringResource(R.string.wol_send_again))
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun WolErrorCard(
+    message: String,
+    onRetry: () -> Unit,
+) {
+    ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = AppShapes.large) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(AppSpacing.l),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.s),
+        ) {
+            Icon(
+                imageVector = Icons.Default.ErrorOutline,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(40.dp),
+            )
+            Text(
+                text = stringResource(R.string.wol_error_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            ToolRetryButton(text = stringResource(R.string.wol_retry_button), onClick = onRetry)
+        }
+    }
+}

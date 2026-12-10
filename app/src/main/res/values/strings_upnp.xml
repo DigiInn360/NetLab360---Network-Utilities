@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UPnP Scanner (route "upnp"). Kept in its own file so parallel tool work does not touch strings.xml. -->
+<resources>
+    <!-- Tool registry (NavRoutes.allTools) -->
+    <string name="upnp_tool_label">UPnP Scanner</string>
+    <string name="upnp_tool_short_label">UPnP</string>
+    <string name="upnp_tool_description">Find UPnP and DLNA devices on your network</string>
+
+    <!-- Hero and controls -->
+    <string name="upnp_title">UPnP Scanner</string>
+    <string name="upnp_subtitle">Find TVs, speakers, media servers and routers that announce themselves over UPnP and DLNA.</string>
+    <string name="upnp_scan_button">Scan network</string>
+    <string name="upnp_stop_button">Stop</string>
+    <string name="upnp_scan_again">Scan again</string>
+    <string name="upnp_retry">Try again</string>
+
+    <!-- Idle: teaches what the tool does -->
+    <string name="upnp_idle_title">What this finds</string>
+    <string name="upnp_idle_body">UPnP (Universal Plug and Play) and DLNA let smart TVs, speakers, media servers, printers and routers announce themselves, so apps can find them without any setup.</string>
+    <string name="upnp_idle_steps_heading">How it works</string>
+    <string name="upnp_idle_step_1">Tap Scan network. NetLab 360 sends a short search message to your whole local network.</string>
+    <string name="upnp_idle_step_2">Devices that support UPnP answer within a few seconds.</string>
+    <string name="upnp_idle_step_3">Each device\'s description is read to show its name, maker, model and services.</string>
+    <string name="upnp_idle_same_wifi">Stay on the same Wi-Fi as the devices you want to find. Guest networks and VPNs usually hide them.</string>
+    <string name="upnp_step_number">%1$d</string>
+
+    <!-- Scanning -->
+    <string name="upnp_scanning_title">Listening for devices…</string>
+    <plurals name="upnp_scanning_count">
+        <item quantity="one">%d device heard</item>
+        <item quantity="other">%d devices heard</item>
+    </plurals>
+    <string name="upnp_scanning_elapsed">%1$d s of %2$d s</string>
+    <string name="upnp_reading_details">Reading details…</string>
+
+    <!-- Results -->
+    <plurals name="upnp_results_heading">
+        <item quantity="one">%d device found</item>
+        <item quantity="other">%d devices found</item>
+    </plurals>
+    <string name="upnp_category_router">Routers and gateways</string>
+    <string name="upnp_category_access_point">Wi-Fi access points</string>
+    <string name="upnp_category_media_renderer">TVs and media players</string>
+    <string name="upnp_category_streaming">Streaming devices</string>
+    <string name="upnp_category_speaker">Speakers</string>
+    <string name="upnp_category_media_server">Media servers</string>
+    <string name="upnp_category_printer">Printers and scanners</string>
+    <string name="upnp_category_camera">Cameras</string>
+    <string name="upnp_category_smart_home">Smart home</string>
+    <string name="upnp_category_other">Other devices</string>
+    <string name="upnp_scanned_at">Scanned at %1$s</string>
+    <string name="upnp_showing_filtered">Showing %1$d of %2$d</string>
+
+    <!-- Singular kinds, used to name a device that did not name itself -->
+    <string name="upnp_kind_router">router</string>
+    <string name="upnp_kind_access_point">Wi-Fi access point</string>
+    <string name="upnp_kind_media_renderer">TV or media player</string>
+    <string name="upnp_kind_streaming">streaming device</string>
+    <string name="upnp_kind_speaker">speaker</string>
+    <string name="upnp_kind_media_server">media server</string>
+    <string name="upnp_kind_printer">printer</string>
+    <string name="upnp_kind_camera">camera</string>
+    <string name="upnp_kind_smart_home">smart home device</string>
+    <string name="upnp_kind_other">device</string>
+    <!-- "Sonos speaker": maker, then kind -->
+    <string name="upnp_name_maker_kind">%1$s %2$s</string>
+    <!-- "Unnamed speaker at 192.168.1.20": kind, then address -->
+    <string name="upnp_name_unnamed">Unnamed %1$s at %2$s</string>
+
+    <!-- Search -->
+    <string name="upnp_search_label">Search devices</string>
+    <string name="upnp_search_placeholder">Name, maker, model, IP or service</string>
+    <string name="upnp_no_match_title">No devices match</string>
+    <string name="upnp_no_match_body">Nothing found for “%1$s”. Try a shorter word or clear the search.</string>
+    <string name="upnp_no_match_clear">Clear search</string>
+
+    <!-- Copy and Share -->
+    <string name="upnp_share_subject">UPnP scan results</string>
+    <plurals name="upnp_share_count">
+        <item quantity="one">UPnP scan: %d device</item>
+        <item quantity="other">UPnP scan: %d devices</item>
+    </plurals>
+    <string name="upnp_share_filter">Filter: %1$s</string>
+    <string name="upnp_share_in_progress">Scan still running, so the list may be incomplete.</string>
+    <string name="upnp_share_stopped">Scan stopped early, so the list may be incomplete.</string>
+    <string name="upnp_share_complete">Scan complete.</string>
+    <string name="upnp_share_services">Services: %1$s</string>
+    <string name="upnp_share_port_mapping">Port mapping: on (apps on the network can ask this router to open ports)</string>
+    <string name="upnp_copy_details">Copy details</string>
+
+    <!-- Device card -->
+    <string name="upnp_maker_model">%1$s · %2$s</string>
+    <plurals name="upnp_services_heading">
+        <item quantity="one">%d service</item>
+        <item quantity="other">%d services</item>
+    </plurals>
+    <string name="upnp_no_services">No services listed.</string>
+    <string name="upnp_server_label">Server</string>
+    <string name="upnp_about_label">About</string>
+    <string name="upnp_open_web_page">Open web page</string>
+    <string name="upnp_port_mapping_chip">Port mapping on</string>
+    <string name="upnp_status_failed">This device answered the search, but its details could not be read.</string>
+    <string name="upnp_status_refused">This device pointed to a details page outside your local network, so it was not opened.</string>
+    <string name="upnp_status_mismatch">This device pointed to a details page on a different address, so it was not opened.</string>
+    <string name="upnp_status_no_location">This device answered but did not share a details page.</string>
+    <string name="upnp_state_expanded">Expanded</string>
+    <string name="upnp_state_collapsed">Collapsed</string>
+    <string name="upnp_a11y_device">%1$s, %2$s, at %3$s</string>
+    <string name="upnp_a11y_port_mapping">lets apps open ports</string>
+    <string name="upnp_a11y_reading">reading details</string>
+    <string name="upnp_a11y_expand">Show services and actions</string>
+    <string name="upnp_a11y_collapse">Hide services and actions</string>
+
+    <!-- Security observation -->
+    <string name="upnp_port_mapping_title">Your router lets apps open ports</string>
+    <string name="upnp_port_mapping_why">Any app on this network can open a way in from the internet without asking you. Games and video calls use this, but so could unwanted software.</string>
+    <string name="upnp_port_mapping_steps_heading">What to do</string>
+    <string name="upnp_port_mapping_step_1">Open your router\'s settings page.</string>
+    <string name="upnp_port_mapping_step_2">Find UPnP, usually under Advanced or NAT.</string>
+    <string name="upnp_port_mapping_step_3">Turn it off if you don\'t need it for games or video calls.</string>
+    <string name="upnp_open_router_page">Open router page</string>
+    <string name="upnp_port_mapping_device">%1$s at %2$s</string>
+
+    <!-- Empty -->
+    <string name="upnp_empty_title">No UPnP devices answered</string>
+    <string name="upnp_empty_body">That can be normal. Common reasons:</string>
+    <string name="upnp_empty_reason_isolation">You are on a guest network or one with client isolation, which hides other devices.</string>
+    <string name="upnp_empty_reason_vpn">A VPN is on and sends traffic away from your local network.</string>
+    <string name="upnp_empty_reason_disabled">UPnP is turned off on your router or devices.</string>
+    <string name="upnp_empty_reason_asleep">Devices are asleep or on standby and not answering yet.</string>
+
+    <!-- Notes -->
+    <string name="upnp_truncated_note">Showing the first %1$d devices. Others answered but were not listed.</string>
+    <string name="upnp_stopped_note">Scan stopped early. Devices heard so far are listed.</string>
+    <string name="upnp_network_changed_note">Your network changed, so earlier results were cleared.</string>
+
+    <!-- Errors -->
+    <string name="upnp_error_title">Scan failed</string>
+    <string name="upnp_error_permission">NetLab 360 needs local network access to search for devices.</string>
+    <string name="upnp_error_no_local_network">Connect to Wi-Fi or Ethernet. UPnP discovery does not work over mobile data or a VPN alone.</string>
+    <string name="upnp_error_network">The network stopped answering during the scan. Check your Wi-Fi and try again.</string>
+    <string name="upnp_error_general">Something went wrong while scanning. Try again.</string>
+
+    <!-- Help sheet -->
+    <string name="upnp_help_title">UPnP Scanner</string>
+    <string name="upnp_help_concept_heading">What is UPnP?</string>
+    <string name="upnp_help_concept_body">UPnP is a way for devices to find each other on a home network. Each device answers a search with a link to a short description of itself: its name, maker, model and the services it offers. DLNA builds on it for sharing photos, music and video.</string>
+    <string name="upnp_help_what_heading">What the scan does</string>
+    <string name="upnp_help_what_body">For about %1$d seconds the app sends SSDP searches to 239.255.255.250:1900 and listens for answers. It then reads each device\'s description over HTTP. Only private and link-local addresses are contacted, each description is limited to 64 KB, and nothing on any device is changed.</string>
+    <string name="upnp_help_results_heading">Reading the results</string>
+    <string-array name="upnp_help_results_bullets">
+        <item>Devices are grouped by type, such as routers, TVs and media servers.</item>
+        <item>Tap a device to see the services it offers and open its web page, if it has one.</item>
+        <item>Use Ping, Ports or HTTP to look at a device more closely.</item>
+        <item>A router that offers port mapping is flagged, because any app on the network can use it to open ports to the internet.</item>
+    </string-array>
+</resources>

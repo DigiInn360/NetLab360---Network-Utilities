@@ -1,0 +1,9 @@
+package com.digiinn360.netlab.app.ui.screens.dns
+
+import com.digiinn360.netlab.core.network.dns.DnsRecord
+
+/**
+ * Label drawn inside a record's type icon. Uses the type the server returned,
+ * so pseudo-records such as EDNS OPT are not shown under the TXT fallback.
+ */
+fun dnsRecordIconLabel(record: DnsRecord): String = record.rrTypeName

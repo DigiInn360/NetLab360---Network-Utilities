@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tool registry (NavRoutes.allTools) -->
+    <string name="watcher_tool_label">Watcher</string>
+    <string name="watcher_tool_short_label">Watcher</string>
+    <string name="watcher_tool_description">Keep an eye on hosts and sites, get told when one goes down</string>
+
+    <!-- Hero -->
+    <string name="watcher_screen_title">Watcher</string>
+    <string name="watcher_screen_subtitle">Checks your hosts and sites on a schedule and alerts you when one goes down or comes back.</string>
+
+    <!-- Loading / error -->
+    <string name="watcher_loading">Loading your watch list…</string>
+    <string name="watcher_load_error_title">Could not load the watch list</string>
+    <string name="watcher_load_error_body">The saved list could not be read. Try again.</string>
+    <string name="watcher_retry">Try again</string>
+
+    <!-- Empty state -->
+    <string name="watcher_empty_title">Nothing watched yet</string>
+    <string name="watcher_empty_step_1">Add a host, port or website you care about.</string>
+    <string name="watcher_empty_step_2">Pick how often to check it, from every minute to every hour.</string>
+    <string name="watcher_empty_step_3">Get an alert when it goes down, and again when it is back.</string>
+    <string name="watcher_empty_step_number">Step %1$d</string>
+    <string name="watcher_quick_router">Add your router</string>
+    <string name="watcher_quick_website">Add a website</string>
+    <string name="watcher_router_name">Router</string>
+
+    <!-- Summary strip -->
+    <string name="watcher_summary_up">%1$d up</string>
+    <string name="watcher_summary_down">%1$d down</string>
+    <string name="watcher_summary_unknown">%1$d not checked yet</string>
+    <string name="watcher_summary_paused">%1$d paused</string>
+    <string name="watcher_summary_separator">" · "</string>
+    <string name="watcher_background_next">Checks in the background about every 15 min · last run %1$s</string>
+    <string name="watcher_background_pending">Checks in the background about every 15 min · first run soon</string>
+    <string name="watcher_background_off">Background checks are off: no target is switched on</string>
+    <string name="watcher_check_all">Check all now</string>
+    <string name="watcher_add_target">Add host or site</string>
+    <string name="watcher_list_title">Watched</string>
+
+    <!-- Target card -->
+    <string name="watcher_state_up">Up</string>
+    <string name="watcher_state_down">Down</string>
+    <string name="watcher_state_unknown">Not checked yet</string>
+    <string name="watcher_state_checking">Checking</string>
+    <string name="watcher_state_paused">Paused</string>
+    <string name="watcher_latency_ms">%1$d ms</string>
+    <string name="watcher_latency_none">— ms</string>
+    <string name="watcher_uptime">%1$s%% up</string>
+    <string name="watcher_uptime_none">No history</string>
+    <string name="watcher_last_checked">Checked %1$s</string>
+    <string name="watcher_never_checked">Never checked</string>
+    <string name="watcher_every_interval">every %1$s</string>
+    <string name="watcher_unchecked_note">The first check runs shortly.</string>
+    <string name="watcher_card_open_details">Open details</string>
+
+    <!-- Relative time -->
+    <string name="watcher_time_just_now">just now</string>
+    <plurals name="watcher_time_minutes_ago">
+        <item quantity="one">%d min ago</item>
+        <item quantity="other">%d min ago</item>
+    </plurals>
+    <plurals name="watcher_time_hours_ago">
+        <item quantity="one">%d h ago</item>
+        <item quantity="other">%d h ago</item>
+    </plurals>
+    <plurals name="watcher_time_days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+
+    <!-- Methods and intervals -->
+    <string name="watcher_method_icmp">Ping</string>
+    <string name="watcher_method_tcp">Port check</string>
+    <string name="watcher_method_http">HTTP(S)</string>
+    <string name="watcher_method_tcp_chip">TCP %1$d</string>
+    <string name="watcher_interval_1">1 min</string>
+    <string name="watcher_interval_5">5 min</string>
+    <string name="watcher_interval_15">15 min</string>
+    <string name="watcher_interval_30">30 min</string>
+    <string name="watcher_interval_60">1 hour</string>
+    <string name="watcher_interval_screen_only">%1$s · screen open</string>
+
+    <!-- Failure reasons -->
+    <string name="watcher_failure_timeout">No answer in time</string>
+    <string name="watcher_failure_refused">Connection refused</string>
+    <string name="watcher_failure_unresolved">Name did not resolve</string>
+    <string name="watcher_failure_unreachable">Host unreachable</string>
+    <string name="watcher_failure_http_status">Unexpected status %1$d</string>
+    <string name="watcher_failure_http_status_unknown">Unexpected status</string>
+    <string name="watcher_failure_body">Expected text not found</string>
+    <string name="watcher_failure_tls">Secure connection failed</string>
+    <string name="watcher_failure_error">Check failed</string>
+
+    <!-- Add / edit form -->
+    <string name="watcher_form_add_title">Watch something new</string>
+    <string name="watcher_form_edit_title">Edit target</string>
+    <string name="watcher_form_name_label">Name (optional)</string>
+    <string name="watcher_form_name_placeholder">e.g. Office NAS</string>
+    <string name="watcher_form_presets_label">Quick picks</string>
+    <string name="watcher_preset_router">Your router</string>
+    <string name="watcher_preset_cloudflare">Cloudflare DNS</string>
+    <string name="watcher_preset_google_dns">Google DNS</string>
+    <string name="watcher_preset_google_web">google.com</string>
+    <string name="watcher_form_method_label">How to check</string>
+    <string name="watcher_form_host_label">Host or IP</string>
+    <string name="watcher_form_host_placeholder">192.168.1.1 or example.com</string>
+    <string name="watcher_form_port_label">Port</string>
+    <string name="watcher_form_url_label">URL</string>
+    <string name="watcher_form_url_placeholder">https://example.com/health</string>
+    <string name="watcher_form_url_hint">https:// is added if you leave it out</string>
+    <string name="watcher_form_status_min_label">Status from</string>
+    <string name="watcher_form_status_max_label">Status to</string>
+    <string name="watcher_form_status_hint">Counts as up when the status is in this range</string>
+    <string name="watcher_form_body_label">Page must contain (optional)</string>
+    <string name="watcher_form_body_hint">Not case-sensitive</string>
+    <string name="watcher_form_interval_label">Check every</string>
+    <string name="watcher_form_interval_background_note">In the background, Android allows a check at most every 15 minutes. Shorter intervals apply while this screen is open.</string>
+    <string name="watcher_form_enabled_label">Watching</string>
+    <string name="watcher_form_enabled_hint">Switch off to pause checks and alerts</string>
+    <string name="watcher_form_save">Save</string>
+    <string name="watcher_form_cancel">Cancel</string>
+    <string name="watcher_notice_added">Added. Checking now…</string>
+    <string name="watcher_notice_saved_checking">Saved. Checking now…</string>
+    <string name="watcher_notice_saved">Saved.</string>
+    <string name="watcher_problem_host_blank">Enter a host or IP address</string>
+    <string name="watcher_problem_host_invalid">That is not a valid host name or IP address</string>
+    <string name="watcher_problem_port_invalid">Enter a port from 1 to 65535</string>
+    <string name="watcher_problem_url_blank">Enter the address of the page</string>
+    <string name="watcher_problem_url_invalid">Use an http or https address, like https://example.com</string>
+    <string name="watcher_problem_status_invalid">Use status codes from 100 to 599, lowest first</string>
+
+    <!-- Detail sheet -->
+    <string name="watcher_detail_check_now">Check now</string>
+    <string name="watcher_detail_edit">Edit</string>
+    <string name="watcher_detail_delete">Delete</string>
+    <string name="watcher_detail_history">Recent checks</string>
+    <string name="watcher_detail_history_empty">No checks yet. Tap Check now to run the first one.</string>
+    <string name="watcher_detail_avg_latency">Average</string>
+    <string name="watcher_detail_uptime">Uptime</string>
+    <string name="watcher_detail_interval">Interval</string>
+    <string name="watcher_detail_expected_status">Expects %1$d–%2$d</string>
+    <string name="watcher_detail_body_contains">Contains \"%1$s\"</string>
+    <string name="watcher_history_row_up">Up, %1$s, %2$s</string>
+    <string name="watcher_history_row_down">Down, %1$s, %2$s</string>
+    <string name="watcher_detail_alerts_label">Alerts</string>
+    <string name="watcher_detail_alerts_hint">Notify me when this goes down or comes back. Checks continue either way.</string>
+    <string name="watcher_detail_alerts_muted">Muted</string>
+    <string name="watcher_detail_sound_link">Sound and vibration</string>
+    <string name="watcher_next_step_watch">Watch this</string>
+    <string name="watcher_delete_title">Stop watching %1$s?</string>
+    <string name="watcher_delete_body">Its check history will be removed too.</string>
+    <string name="watcher_delete_confirm">Delete</string>
+    <string name="watcher_delete_cancel">Keep</string>
+
+    <!-- Alerts permission -->
+    <string name="watcher_alerts_title">Get alerts when something changes</string>
+    <string name="watcher_alerts_body">Watcher can tell you when a target goes down or comes back, even when the app is closed. It only notifies on a change, never on every check.</string>
+    <string name="watcher_alerts_allow">Allow alerts</string>
+    <string name="watcher_alerts_not_now">Not now</string>
+    <string name="watcher_alerts_off_note">Alerts are off. Watcher still checks while this screen is open, and you can turn alerts on at any time.</string>
+    <string name="watcher_alerts_open_settings">Turn on</string>
+
+    <!-- Battery optimisation note -->
+    <string name="watcher_battery_body">Some phones pause background apps. If alerts arrive late, let NetLab 360 run in the background.</string>
+    <string name="watcher_battery_settings">Battery settings</string>
+    <string name="watcher_battery_dismiss">Dismiss</string>
+
+    <!-- Notifications -->
+    <string name="watcher_channel_name">Watcher alerts</string>
+    <string name="watcher_channel_description">Tells you when a watched host or site goes down or comes back.</string>
+    <string name="watcher_notify_down_title">%1$s is down</string>
+    <string name="watcher_notify_up_title">%1$s is back up</string>
+    <string name="watcher_notify_up_body">Answered in %1$d ms</string>
+    <string name="watcher_notify_up_body_plain">Answering again</string>
+    <plurals name="watcher_notify_summary">
+        <item quantity="one">%d Watcher alert</item>
+        <item quantity="other">%d Watcher alerts</item>
+    </plurals>
+
+    <!-- Help -->
+    <string name="watcher_help_concept_heading">What is monitoring?</string>
+    <string name="watcher_help_concept_body">Instead of checking a device by hand, Watcher checks it for you on a schedule and remembers the results, so you can see how reliable it is and hear about outages.</string>
+    <string name="watcher_help_methods_heading">Check methods</string>
+    <string name="watcher_help_methods_body">Ping sends an echo and waits for a reply. Port check opens a connection to one port, for example 22 for SSH. HTTP(S) loads a page and checks its status code, and optionally that the page contains some text.</string>
+    <string name="watcher_help_background_heading">Background checks</string>
+    <string name="watcher_help_background_body">While the app is closed, Android runs Watcher at most every 15 minutes and only when you are online. Alerts are sent only when a target changes between up and down.</string>
+</resources>
