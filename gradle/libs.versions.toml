@@ -28,7 +28,7 @@ okhttp = "5.5.0"
 kotlinxSerialization = "1.13.0"
 ktlintGradle = "14.2.0"
 ktlint = "1.8.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 
 [libraries]
 # AndroidX Core
